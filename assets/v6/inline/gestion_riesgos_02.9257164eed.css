@@ -1,0 +1,128 @@
+/* V6.1 · ARQ-07: extraído de gestion_riesgos (bloque inline) */
+
+:root{
+  --ban-1:#00529B; --ban-2:#003A70; --ban-3:#0A7ABF; --ban-4:#E30613;
+  --bg:#f8fafc; --text:#0f172a; --muted:#5b6b80; --card:#fff;
+  --border:#e2e8f0; --shadow:0 2px 8px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(90deg,var(--ban-2) 0%,var(--ban-1) 100%);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow);position:sticky;top:0;z-index:100}
+.logo{width:30px;height:30px;min-width:30px;border-radius:6px;display:grid;place-items:center;overflow:hidden;background:transparent}
+.logo img{width:30px;height:30px;object-fit:cover;display:block}
+h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.4px}
+.sub{font-size:11.5px;opacity:.9}
+.nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;text-decoration:none;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.26)}
+main{padding:20px 24px;max-width:1700px;margin:0 auto}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.card-header{padding:13px 16px;border-bottom:1px solid var(--border);background:#fafbfc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-header h2{margin:0;font-size:14px;font-weight:700;color:var(--ban-2)}
+.card-header .rc-nota{font-size:10.5px;color:var(--muted);font-weight:400}
+.card-body{padding:16px}
+
+/* ---------- A11y: foco visible y fila seleccionable por teclado ---------- */
+:focus-visible{outline:3px solid var(--ban-3);outline-offset:2px}
+.rc-fila-btn{font:inherit;font-weight:700;color:var(--ban-2);background:none;border:0;padding:0;cursor:pointer;text-align:left;white-space:nowrap;text-decoration:underline dotted;text-underline-offset:2px}
+.rc-fila-btn:hover{color:var(--ban-3)}
+.rc-fila-btn:focus{outline:3px solid var(--ban-3);outline-offset:2px;border-radius:3px}
+
+/* ---------- Aviso de modo / API ---------- */
+.rc-aviso{display:none;border:1px solid #fcd34d;background:#fffbeb;color:#78350f;border-radius:10px;padding:10px 13px;font-size:12px;line-height:1.5;margin-bottom:14px}
+.rc-aviso.error{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
+.rc-aviso.ok{border-color:#86efac;background:#f0fdf4;color:#166534}
+.rc-aviso code{background:rgba(0,0,0,.06);border-radius:4px;padding:1px 5px;font-size:11px}
+
+/* ---------- Tarjetas KPI ---------- */
+.rc-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.rc-kpi{background:#fff;border:1px solid var(--border);border-left:4px solid var(--ban-3);border-radius:11px;padding:13px 14px;box-shadow:var(--shadow)}
+.rc-kpi .lab{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.rc-kpi .val{font-size:20px;font-weight:800;color:var(--ban-1);line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.rc-kpi .sub2{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.rc-kpi.ok{border-left-color:#22c55e}.rc-kpi.warn{border-left-color:#f59e0b}.rc-kpi.bad{border-left-color:var(--ban-4)}
+
+/* ---------- Filtros y botones ---------- */
+.rc-filtros{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.rc-filter{font-size:12px;padding:5px 9px;border:1px solid var(--border);border-radius:7px;background:#fff;max-width:240px}
+.rc-filter:focus{outline:none;border-color:var(--ban-3);box-shadow:0 0 0 3px rgba(10,122,191,.15)}
+.rc-btn{font-size:12px;font-weight:600;padding:6px 12px;border-radius:7px;border:1px solid var(--border);background:#fff;color:var(--ban-2);cursor:pointer}
+.rc-btn:hover{border-color:var(--ban-3);background:#f0f7fc}
+.rc-btn.primary{background:var(--ban-1);border-color:var(--ban-1);color:#fff}
+.rc-btn.primary:hover{background:var(--ban-3)}
+.rc-btn:disabled{opacity:.55;cursor:not-allowed}
+.rc-spacer{flex:1}
+
+/* ---------- Tablas ---------- */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{background:#f0f4f8;color:var(--ban-2);font-size:10px;text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;z-index:2;white-space:nowrap}
+tbody tr:hover td{background:#f8fafc}
+tbody tr.sel td{background:#eff6ff}
+tbody tr{cursor:pointer}
+.scroll{max-height:460px;overflow:auto}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-id{font-weight:700;color:var(--ban-2);white-space:nowrap}
+.rc-proy{max-width:300px}
+.rc-proy small{display:block;color:var(--muted);font-size:10.5px;margin-top:1px}
+
+/* ---------- Badges ---------- */
+.rc-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap}
+.rc-verde{background:#dcfce7;color:#166534}
+.rc-amarillo{background:#fef3c7;color:#92400e}
+.rc-naranja{background:#ffedd5;color:#9a3412}
+.rc-rojo{background:#fee2e2;color:#991b1b}
+.rc-neutro{background:#e2e8f0;color:#334155}
+
+/* ---------- Rejilla de dos columnas ---------- */
+.rc-grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-bottom:16px}
+@media (max-width:1100px){.rc-grid2{grid-template-columns:1fr}.rc-kpis{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- Matriz de correlación ---------- */
+.rc-matriz{display:grid;gap:3px;font-size:11px;min-width:420px}
+.rc-matriz [role="row"]{display:contents}
+.rc-matriz .rc-mh,.rc-matriz .rc-mv{display:grid;place-items:center;font-size:9.5px;font-weight:700;color:var(--muted);text-align:center;padding:2px}
+.rc-matriz .rc-mv{justify-items:start;text-align:left;padding-left:4px;white-space:nowrap}
+.rc-matriz .rc-celda{display:grid;place-items:center;border-radius:6px;min-height:36px;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums}
+.rc-matriz .rc-diag{outline:2px solid var(--ban-2);outline-offset:-2px}
+.rc-pares{margin:12px 0 0;padding:0;list-style:none;font-size:11.5px;color:#334155}
+.rc-pares li{padding:5px 0;border-bottom:1px dashed var(--border);line-height:1.4}
+.rc-pares li:last-child{border-bottom:none}
+.rc-pares b{color:var(--ban-2)}
+
+/* ---------- Tornado ---------- */
+.rc-chart{position:relative;height:290px}
+.rc-chart canvas{max-height:290px}
+.rc-tornado-tabla td{font-size:11.5px}
+.rc-barra{display:flex;align-items:center;gap:7px;min-width:110px}
+.rc-barra .pista{flex:1;height:7px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.rc-barra .rel{display:block;height:100%;border-radius:4px;background:var(--ban-3)}
+.rc-barra .rel.adverso{background:#ef4444}
+
+/* ---------- Simulación ---------- */
+.rc-controles{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rc-controles label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.rc-probs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.rc-prob{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:10px 12px}
+.rc-prob .p-lab{font-size:10px;color:var(--muted);line-height:1.35;min-height:27px}
+.rc-prob .p-val{font-size:18px;font-weight:800;color:var(--ban-1);margin-top:3px;font-variant-numeric:tabular-nums}
+.rc-prob.bad .p-val{color:var(--ban-4)}
+.rc-chips{display:flex;gap:9px;flex-wrap:wrap;margin:2px 0 12px}
+.rc-chip{background:#eef2ff;border:1px solid #c7d2fe;color:var(--ban-1);border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700}
+.rc-chip b{color:var(--ban-2)}
+
+/* ---------- Detalle ---------- */
+.rc-detalle-vacio{padding:26px 14px;text-align:center;color:var(--muted);font-size:12.5px}
+.rc-detalle-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.rc-detalle-head h3{margin:0;font-size:14px;color:var(--ban-2)}
+.rc-det-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.rc-det-grid .rc-det-item{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:9px 11px}
+.rc-det-grid .lab{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.rc-det-grid .val{font-size:15px;font-weight:800;color:var(--ban-2);margin-top:2px;font-variant-numeric:tabular-nums}
+
+/* ---------- Metodología ---------- */
+.rc-supuestos{margin:0;padding-left:20px;font-size:12px;line-height:1.6;color:#334155}
+.rc-supuestos li{margin-bottom:5px}
+.rc-foot{font-size:11px;color:var(--muted);text-align:center;padding:4px 0 22px}
+.rc-vacio{padding:22px 12px;text-align:center;color:var(--muted);font-size:12px}

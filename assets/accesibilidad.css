@@ -1,0 +1,472 @@
+/* Accesibilidad WCAG 2.1 AA — correcciones transversales.
+ *
+ * Las vistas y el armazón (shell) se escribieron en V5. Tres problemas se
+ * repiten y se corrigen aquí, sin reescribir las 50 páginas:
+ *
+ * 1. Contraste: el texto secundario usaba #5b6b80 (2,56:1) y #cbd5e1 (1,48:1)
+ *    sobre fondo claro. Con #475569 se supera 4,5:1.
+ * 2. Foco poco visible: se impone un contorno de 3 px con separación.
+ * 3. Reflujo y movimiento: se permite envolver y se respeta la preferencia de
+ *    movimiento reducido.
+ *
+ * El nombre accesible de los controles y la jerarquía de encabezados los
+ * resuelve `accesibilidad.js`.
+ */
+
+/* 1. Contraste del texto secundario en superficies claras.
+   Se excluye la barra lateral (fondo azul oscuro) y el modo oscuro. */
+main :is(span, small, .sub, .l, .hint, .meta, .muted, .txt-muted, .detalle, .ayuda):not([class*="badge"]):not([class*="chip"]):not([class*="tag"]):not([class*="pill"]):not([class*="btn"]):not([class*="letra"]),
+.gestion-top :is(span, small, a, .gestion-crumbs, .gestion-user-meta, .gestion-search .st),
+.gestion-page-head :is(span, small, .sub),
+.gestion-ayuda-btn,
+.gestion-menu :is(span, small, button, .un, .ur),
+.gestion-pal-in input::placeholder {
+  color: #475569 !important;
+}
+
+/* la barra lateral mantiene su paleta: allí el texto claro sí contrasta */
+.rail .gestion-crumbs .sep { color: #cbd5e1 !important; }
+
+/* separador de migas: un paso más oscuro para llegar a 3:1 */
+.gestion-crumbs .sep { color: #5b6b80 !important; }
+
+
+/* 1b. Las vistas definen sus propias variables de color en un <style> previo.
+   Al recargar la hoja después, estos valores ganan y dejan el texto secundario
+   con contraste suficiente sobre el fondo del armazón (#f1f5f9). */
+:root, body {
+  --muted: #475569;
+  --text-dim: #475569;
+  --gris: #475569;
+  --texto-suave: #475569;
+}
+
+
+/* 1c. Pestañas superiores y celdas con contenido "vacío" o deshabilitado.
+   Eran los dos últimos pares por debajo de 4,5:1. */
+.gestion-tabsbar :is(a, span, .ctx-i, .gestion-tab),
+.gestion-tabsbar .gestion-tab.activo .ctx-i {
+  color: #475569 !important;
+}
+main td.d0,
+main td[class*="vacio"],
+main td[class*="sin-"] {
+  color: #5b6b80 !important;
+}
+
+
+/* 1d. Excepciones: los distintivos con fondo de color (chips, estados, botones)
+   conservan su color de texto, que ya venía calculado para ese fondo. */
+main :is(.chip, .badge, .tag, .pill, [class*="chip"], [class*="badge"],
+         [class*="estado"], [class*="tag"], [class*="pill"]) :is(span, small),
+main :is(.chip, .badge, .tag, .pill, [class*="chip"], [class*="badge"],
+         [class*="estado"], [class*="tag"], [class*="pill"]) {
+  color: inherit !important;
+}
+
+/* 2. Enlaces dentro del contenido. */
+main a:not([class*="btn"]):not(.btn):not([class*="chip"]):not([class*="tag"]):not([class*="pill"]):not([role="button"]) {
+  color: #00529B !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+main a:not([class*="btn"]):not(.btn):not([class*="chip"]):not([class*="tag"]):not([class*="pill"]):not([role="button"]):hover {
+  color: #003A70 !important;
+}
+
+/* 3. Foco visible en todo el contenido interactivo. */
+main :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.rail a:focus-visible,
+.nav a:focus-visible,
+.gestion-top a:focus-visible,
+.gestion-top button:focus-visible,
+header a:focus-visible {
+  outline: 3px solid #0A7ABF !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+
+/* 4. Enlace de salto: oculto hasta que recibe el foco. */
+a.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -56px;
+  z-index: 9999;
+  background: #003A70;
+  color: #ffffff !important;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top .15s ease;
+}
+a.skip-link:focus { top: 0; }
+
+/* 5. Reflujo: nada exige desplazamiento horizontal salvo tablas anchas,
+   que se desplazan dentro de su tarjeta. */
+main { min-width: 0; }
+.card, .card-body, .kpis, .grid, .row, .gestion-page-head { min-width: 0; }
+.card-body, .tabla-scroll { max-width: 100%; overflow-x: auto; }
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  /* La barra superior del shell NO debe envolver: su alto es fijo y el
+     contenido caería encima de la barra de pestañas (P1-09). Solo las
+     cabeceras propias de cada vista pueden envolver. */
+  header:not(.gestion-top) { flex-wrap: wrap; }
+  main { padding: 12px; }
+}
+
+/* 6. Encabezados: al reetiquetar h3 por h2 se conserva el tamaño de tarjeta. */
+.card-header h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ban-2, #003A70);
+}
+
+/* 7. Movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* 1e. Contraste cerrado en los últimos componentes que reportó axe-core.
+   Cada regla lleva el color y el fondo medidos, para que el cálculo sea
+   determinista y no dependa del ajuste en tiempo de ejecución. */
+button[data-p] > .n,
+button[data-f] > .n { color: #334155 !important; }
+a[data-kpi] .trend,
+a[data-kpi] .buena { color: #166534 !important; }
+button[data-f="todos"] > .n { color: #ffffff !important; }
+.colhead > .cc { color: #ffffff !important; }
+.completada.gate > .cod { color: #052e16 !important; }
+.nv-amarillo > .min,
+.nv-amarillo .min { color: #3f3f46 !important; }
+td .cal-dcab > .cal-dnum,
+td .cal-dcab .cal-dnum { color: #475569 !important; }
+
+/* 1f. Cierre de contraste en los indicadores con clase propia. */
+main a[data-kpi] :is(.trend, .buena, .sube) { color: #14532d !important; }
+/* P1-19: la opacidad reducida hacía fallar el contraste aunque el color
+   cumpliera. Los textos pequeños de los KPI se leen a opacidad plena. */
+main a[data-kpi] .trend,
+main a[data-kpi] .trend *,
+main a[data-kpi] .ciclos b,
+main a[data-kpi] .ciclos span { opacity: 1 !important; }
+main button[data-f="todos"] .n { color: #ffffff !important; }
+/* P1-19: los distintivos atenuados por opacidad no alcanzaban 4,5:1.
+   Se mantiene el matiz con fondo/borde, no bajando la opacidad del texto. */
+main .gate.zero { opacity: 1 !important; background: #f1f5f9 !important; }
+.colhead .cc { opacity: 1 !important; }
+main .colhead .cc { color: #ffffff !important; }
+main .nv-verde .min { color: #052e16 !important; }
+main .nv-amarillo .min { color: #3f3f46 !important; }
+main td .cal-dcab .cal-dnum,
+main .cal-dnum { color: #334155 !important; }
+
+/* ============================================================================
+   V6.1 · B4 · Utilidades de accesibilidad (aditivas, sin cambiar el aspecto)
+   Se añaden después de las reglas históricas para no alterar ninguna vista.
+   ============================================================================ */
+
+/* Texto solo para lectores de pantalla: sigue en el árbol de accesibilidad y
+   se oculta visualmente sin ocupar espacio ni romper el reflujo. */
+.sr-only,
+.cg-sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Campo con error: WCAG 1.4.1 no debe depender solo del color; se refuerza con
+   borde y el mensaje role="alert" que acompaña al formulario. */
+[aria-invalid="true"] {
+  border-color: #b91c1c !important;
+  box-shadow: 0 0 0 1px #b91c1c;
+}
+
+/* Los mensajes de error dentro de formularios deben poder leerse completos. */
+[role="alert"] { overflow-wrap: anywhere; }
+
+/* Foco del botón que recibe el foco por teclado en diálogos: contorno claro
+   sobre el fondo del propio diálogo, sin depender del color del shell. */
+dialog :is(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 3px solid #0A7ABF !important;
+  outline-offset: 2px !important;
+}
+
+/* Áreas desplazables: al recibir foco por teclado, el contorno no debe quedar
+   recortado por el propio contenedor. */
+main :is(.tabla-scroll, [role="region"][tabindex]):focus-visible {
+  outline: 3px solid #0A7ABF !important;
+  outline-offset: -3px !important;
+}
+
+/* ============================================================================
+   V6.1 · B4 · RQ-123 · correcciones de la auditoría manual (task-55)
+   Cierra H-01 (contraste en tema oscuro), H-02 (reflujo a 320 px) y H-03
+   (atajos de un solo carácter). Aditivas: el tema claro y la operación no
+   cambian.
+   ============================================================================ */
+
+/* --- H-01 · 1.4.3 contraste · tema oscuro ---------------------------------
+   Medición previa (estilos computados del cronograma en oscuro):
+     · Recalcular   #e2e8f0 sobre #0A7ABF = 3,74:1  (mínimo 4,5:1)
+     · contador <b> #00529B sobre #0e1a2b = 2,23:1
+     · contador .crit #E30613 sobre #0e1a2b = 3,58:1
+     · <kbd>        heredaba el texto claro de la tira y quedaba sobre su
+                    propio fondo claro (#f1f5f9): 1,09:1
+     · caption      heredaba #e6edf6 sobre el panel claro (#fff): 1,18:1
+   El primario oscuro usa el azul institucional #00529B (blanco = 7,85:1).
+   Se mantiene el matiz con borde #0A7ABF, no bajando el contraste. */
+body.dark .cg-btn.primary,
+body.dark .cg-btn.primary:hover,
+body.dark .cg-btn.primary:focus {
+  background: #00529B;
+  border-color: #0A7ABF;
+  color: #ffffff !important;
+}
+body.dark .cg-btn.primary:hover { background: #003A70; }
+body.dark .cg-counter b { color: #93c5fd !important; }
+body.dark .cg-counter .crit { color: #fca5a5 !important; }
+
+/* La tecla se dibuja como un chip claro en ambos temas: el texto debe ser
+   oscuro. No se hereda el color del contenedor (en oscuro es claro). */
+.cg-teclas kbd,
+#cg-atajos kbd {
+  color: #0f172a !important;
+  border-color: #5b6b80;
+}
+
+/* Captions de las tablas del cronograma: el panel de la tabla puede quedar
+   claro aunque el resto de la vista esté en oscuro. Se les da su propio fondo
+   y un texto que cumple AA sobre él. */
+body.dark #cg-tabla caption,
+body.dark .cg-dep-tabla caption,
+body.dark .cg-ver-tabla caption {
+  color: #cbd5e1 !important;
+  background: #0b1523;
+}
+
+/* --- H-02 · 1.4.10 reflujo · a 320 px la barra de herramientas envuelve ----
+   La barra .cg-tools ya usaba flex-wrap, pero los chips de estado
+   (white-space:nowrap, hasta 427 px) imponían su ancho intrínseco y el
+   documento llegaba a 447 px en un viewport de 320 px. */
+.cg-tools { min-width: 0; max-width: 100%; }
+.cg-tools > * { min-width: 0; max-width: 100%; }
+.cg-tools .cg-counter {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cg-tools .cg-seg { flex-wrap: wrap; max-width: 100%; }
+.cg-tools label { min-width: 0; max-width: 100%; }
+
+@media (max-width: 640px) {
+  .cg-head { padding-left: 12px; padding-right: 12px; }
+  .cg-main { padding-left: 12px; padding-right: 12px; }
+  .cg-tools .cg-counter { margin-left: 0; }
+  .cg-tools select,
+  .cg-tools input { min-width: 0; max-width: 100%; }
+  .cg-tools .cg-btn { white-space: normal; }
+}
+
+/* --- H-03 · 2.1.4 · interfaz de configuración de atajos -------------------- */
+.cg-teclas-estado { display: inline-block; margin-left: 6px; }
+.cg-enlace {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #00529B;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.cg-enlace:hover { color: #003A70; }
+.cg-enlace:focus-visible { outline: 3px solid #0A7ABF !important; outline-offset: 2px; }
+body.dark .cg-enlace { color: #93c5fd; }
+body.dark .cg-enlace:hover { color: #bfdbfe; }
+
+#cg-atajos { background: #ffffff; color: #0f172a; }
+#cg-atajos input[type="radio"] { width: 24px; height: 24px; flex: 0 0 24px; margin: 0; }
+#cg-atajos input[type="radio"] + span,
+#cg-atajos label { line-height: 1.4; }
+#cg-atajos .cg-atajo-input:focus-visible { outline: 2px solid #0A7ABF; outline-offset: 1px; }
+body.dark #cg-atajos { background: #111a2b; color: #e6edf6; }
+body.dark #cg-atajos :is(h2, legend, label, th, td, p, span, caption) { color: #e2e8f0 !important; }
+body.dark #cg-atajos h2 { color: #93c5fd !important; }
+body.dark #cg-atajos fieldset { border-color: #334155 !important; }
+body.dark #cg-atajos table caption,
+body.dark #cg-atajos th,
+body.dark #cg-atajos td { border-bottom-color: #1e293b !important; }
+body.dark #cg-atajos .cg-atajo-input {
+  background: #0b1523;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+body.dark #cg-atajos input[type="radio"] { accent-color: #60a5fa; }
+
+/* --- H-01 · contraste del armazón en tema oscuro ---------------------------
+   El ajuste global de texto secundario de arriba fija #475569 porque asume
+   superficie clara; sobre la barra superior y la de pestañas en oscuro
+   (#111a2b / #0b1220) no alcanza 4,5:1. Estas reglas solo aplican en oscuro. */
+body.dark .gestion-top :is(a, span, small, .gestion-crumbs, .gestion-user-meta, .gestion-search .st),
+body.dark #gestionAyudaBtn,
+body.dark #gestionAyudaBtn .lbl,
+body.dark .gestion-tabsbar :is(a, span, .ctx-i, .gestion-tab) {
+  color: #cbd5e1 !important;
+}
+body.dark .gestion-user-meta .un { color: #e2e8f0 !important; }
+body.dark .gestion-user-meta .ur { color: #5b6b80 !important; }
+
+/* Contraste de la barra superior y pestañas de área (medido en axe). */
+.gestion-top .gestion-search .st,
+.gestion-top .gestion-user-meta .ur,
+.gestion-tabsbar .gestion-tab .lbl,
+.gestion-tabsbar .gestion-tab .ctx-i { color:#475569 !important; }
+
+/* En móvil, las tablas y paneles heredados no deben forzar scroll horizontal
+   del documento; su propio contenedor conserva el desplazamiento. */
+@media (max-width: 600px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  main table, main .card, main .panel { max-width: 100%; }
+}
+
+/* ============================================================================
+   V6.1 · task-73 · ACCESIBILIDAD DE LA CAPA GLOBAL (aditivo)
+   Cierra los requisitos WCAG 2.2 que la capa de diseño global necesita:
+   foco visible único, tamaño de objetivo, espaciado de texto, contraste,
+   movimiento reducido y modo de alto contraste forzado.
+   ============================================================================ */
+
+/* 1. Foco visible en la capa de adopción y en los componentes nuevos.
+   Mismo anillo para todos: contorno + halo, sin depender del color de fondo. */
+:is(.uxm-banner, .uxm-panel, .uxm-fab, .gestion-top, .gestion-tabsbar)
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--uxm-foco, #0A7ABF) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+
+/* 2. Tamaño mínimo de objetivo (WCAG 2.2 · 2.5.8 · 24 × 24 px CSS).
+   Se aplica a los controles compactos del armazón, no a enlaces en prosa. */
+.gestion-rail-toggle,
+.gestion-burger,
+.gestion-banner__x,
+.gestion-panel__x,
+.uxm-fab,
+.gestion-menu .gestion-ux-entrada {
+  min-width: 24px;
+  min-height: 24px;
+}
+#gestionUxGuiaBtn { min-width: 30px; min-height: 30px; }
+
+/* 3. Espaciado de texto (WCAG 1.4.12): la capa no impone alturas rígidas. */
+.uxm-banner__txt,
+.uxm-banner__lista li,
+.uxm-panel__cuerpo,
+.uxm-paso__tit,
+.uxm-paso__des,
+.uxm-ayuda-lista li {
+  line-height: 1.5;
+}
+.uxm-banner__tit,
+.uxm-panel__tit { line-height: 1.3; }
+
+/* 4. No depender solo del color: el paso completado muestra su ✓ y el estado
+   se anuncia por aria-pressed; el color es un refuerzo, no la única señal. */
+
+/* 5. Movimiento reducido: además del bloque global de esta hoja, se garantiza
+   que los paneles nuevos no se desplacen al abrirse. */
+@media (prefers-reduced-motion: reduce) {
+  .uxm-banner,
+  .uxm-panel,
+  .uxm-fab,
+  .uxm-entra,
+  .uxm-pulso,
+  .gestion-menu.on,
+  .gestion-pal {
+    animation: none !important;
+    transform: none !important;
+  }
+  .uxm-banner,
+  .uxm-panel { transition: none !important; }
+}
+
+/* 6. Modo de alto contraste forzado (Windows): contornos y backplates. */
+@media (forced-colors: active) {
+  .uxm-banner,
+  .uxm-panel,
+  .uxm-fab,
+  .uxm-ayuda-lista li,
+  .uxm-paso,
+  .gestion-menu,
+  .gestion-pal {
+    border: 1px solid CanvasText;
+  }
+  .uxm-banner__x,
+  .uxm-panel__x,
+  .uxm-btn,
+  .uxm-paso__check {
+    border: 1px solid ButtonText;
+    forced-color-adjust: auto;
+  }
+  .uxm-paso__check[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+/* 7. Preferencia de más contraste: refuerza bordes sin cambiar la paleta. */
+@media (prefers-contrast: more) {
+  .uxm-banner,
+  .uxm-panel,
+  .uxm-fab,
+  .uxm-ayuda-lista li,
+  .gestion-menu,
+  .gestion-pal {
+    border-width: 2px;
+  }
+  .uxm-banner__lista li::before { font-weight: 900; }
+}
+
+/* 8. La capa de adopción no se imprime ni se anuncia como contenido. */
+@media print {
+  .uxm-banner,
+  .uxm-panel,
+  .uxm-fab,
+  .uxm-progreso,
+  .uxm-skip,
+  .uxm-migas-ng { display: none !important; }
+}
+
+/* ============================================================================
+   9. LEGIBILIDAD MÍNIMA DE METADATOS (docs/159 · H-05)
+   El producto usa mucho texto de 9–11 px en ayudas, notas y metadatos. Esta
+   regla fija 12 px como suelo para los nodos de texto de apoyo dentro del
+   contenido, sin tocar los distintivos (badges/chips) que llevan su propia
+   escala y contraste medidos. Se usa max(): nunca reduce el tamaño actual.
+   ============================================================================ */
+body.uxm-capa main :is(.hint, .nota, .meta, .ayuda, .sub)
+  :not(.badge):not(.chip):not(.tag):not(.pill):not(.uxm-chip) {
+  font-size: max(12px, 1em);
+}
+
+/* O-17: el contador de los chips de filtro activos va sobre azul institucional
+   (#00529B); en blanco alcanza 7,84:1 y en el gris heredado se quedaba en 3,6:1. */
+main button.chip[data-f] > .n,
+main button.chip[data-p] > .n,
+main a.chip[data-f] > .n,
+main a.chip[data-p] > .n,
+main button.chip[data-f] > span:not(.n),
+main button.chip[data-p] > span:not(.n) {
+  color: #ffffff !important;
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operación estratégica · Manual de Usuario · STRATGOB</title>
+<meta name="description" content="Centro de operación estratégica: pestañas, agentes IA, disparadores, capacidades, procesos impactados, controles y aceptación.">
+<meta name="author" content="STRATGOB">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003a70">
+<link rel="icon" type="image/png" href="../assets/marca/favicon.png">
+<link rel="stylesheet" href="assets/manual.css">
+<script>/* tema antes del primer pintado */(function(){try{var c=null;try{c=JSON.parse(localStorage.getItem("gestion_config")||"null")}catch(e){};var p=(c&&(c.tema==="oscuro"||c.tema==="claro"))?(c.tema==="oscuro"?"dark":"light"):(localStorage.getItem("manual-pmo-tema")||"auto");var d=p==="dark"||(p==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme", d?"dark":"light");}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/press.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/i18n-dom.js"></script>
+<link rel="stylesheet" href="assets/manual_v61.css">
+</head>
+<body class="br-body br-page-home" data-page="operacion" data-root="">
+<a class="br-skip" href="#br-main">Saltar al contenido</a>
+<header class="br-topbar">
+ <a class="br-brand" href="index.html" aria-label="Volver a la portada del manual">
+ <img src="../assets/marca/isotipo.png" alt="" width="34" height="34">
+ <span class="br-brand__txt"><span class="br-brand__n">Manual de Usuario</span><span class="br-brand__s">STRATGOB</span></span>
+</a>
+ <nav class="br-topnav" aria-label="Secciones del manual">
+ <a href="index.html">Portada</a>
+ <a href="catalogo37.html">50 procesos</a>
+ <a href="interfaces.html">Interfaces</a>
+ <a href="asistentes.html">Asistentes IA</a>
+ <a href="operacion_estrategica.html" aria-current="page">Operación estratégica</a>
+ <a href="gestion-datos.html">Gestión de datos</a>
+ <a href="glosario.html">Glosario</a>
+ <a href="anexos.html">Anexos</a>
+</nav>
+ <div class="br-actions"><a class="br-search-trigger" href="index.html">← Manual</a></div>
+</header>
+<main id="br-main" class="br-main" tabindex="-1">
+ <nav class="br-breadcrumb" aria-label="Ruta de navegación">Manual / Operación estratégica</nav>
+ <div class="br-page-head">
+ <p class="br-kicker">Capacidades de gestión</p>
+ <h1 class="br-title">Centro de operación estratégica</h1>
+ <p class="br-lead">Espacio integrado de planeación, seguimiento, analítica, proyectos, finanzas, colaboración, automatización, agentes IA y gobierno. El uso está guiado por las funciones y reglas de la plataforma; los datos sensibles requieren permisos y las acciones críticas mantienen aprobación humana.</p>
+ <div class="br-tags"><span class="br-pill br-pill--solid">8 pestañas</span><span class="br-pill br-pill--blue">12 accesos de menú</span><span class="br-pill br-pill--neutral">23 agentes IA</span><span class="br-pill br-pill--neutral">36 disparadores</span></div>
+</div>
+
+ <div class="br-doc">
+ <section class="br-section" id="alcance">
+ <h2 class="br-h2"><span class="br-h2__n">01</span><span class="br-h2__label">Propósito y alcance</span></h2>
+ <p>El <strong>Centro de operación estratégica</strong> reúne en una sola pantalla las capacidades de gobierno, análisis, ejecución y control que antes estaban distribuidas en varios módulos. Sirve a los perfiles de dirección, PMO, proyectos, finanzas, riesgo, datos y tecnología; cada perfil conserva sus permisos de lectura, edición y aprobación.</p>
+ <ul class="br-list">
+ <li><strong>Gobierno y decisiones:</strong> prioridades, compuertas, programas, cumplimiento regulatorio y seguimiento de compromisos.</li>
+ <li><strong>Control de gestión:</strong> visualizaciones, consultas ad hoc, exportaciones, calidad y linaje de datos.</li>
+ <li><strong>Proyectos y finanzas:</strong> WBS, metodologías, tareas, timesheets, cambios, presupuestos, forecast, CxC y tesorería.</li>
+ <li><strong>Operación asistida:</strong> agentes IA y disparadores supervisados, con salida en borrador y aprobación humana.</li>
+ <li><strong>Servicios transversales:</strong> seguridad, identidad, colaboración, portal externo, transparencia y movilidad.</li>
+ </ul>
+ <div class="br-callout br-callout--note"><div class="br-callout__body"><p class="br-callout__title">Principio de uso</p><p>Los agentes y automatizaciones proponen; la persona revisa, aprueba y firma. Ninguna función de esta pantalla sustituye la decisión del responsable del proceso ni la evidencia de aprobación.</p></div></div>
+ </section>
+
+ <section class="br-section" id="pestanas">
+ <h2 class="br-h2"><span class="br-h2__n">02</span><span class="br-h2__label">Pestañas y propósito</span></h2>
+ <div class="br-table-wrap">
+ <table class="br-table br-table--stack">
+ <thead><tr><th scope="col">Pestaña</th><th scope="col">Qué resuelve</th><th scope="col">Usuarios</th><th scope="col">Uso responsable</th></tr></thead>
+ <tbody>
+ <tr><td>Panel</td><td>Contexto de idioma, moneda y zona, Mi Día, onboarding, accesibilidad y acciones de gobierno, ESG y regulación.</td><td>Usuarios con acceso; edición según perfil</td><td>Mantener datos de contexto y publicaciones con evidencia.</td></tr>
+ <tr><td>Analítica</td><td>Visualizaciones, constructor ad-hoc, exportes, calidad, linaje, predicción, análisis causal y GIS.</td><td>PMO, datos, dirección</td><td>Validar las consultas y conservar la fuente y el filtro usados.</td></tr>
+ <tr><td>Proyectos y finanzas</td><td>WBS, metodología, métricas ágiles, Jira, timesheets, tareas, CCB, presupuesto, forecast, consolidación, estados, WIP, facturación, CxC, tesorería y cierre.</td><td>PMO, entrega, finanzas</td><td>Revisar la aprobación y la evidencia antes de cerrar o comprometer.</td></tr>
+ <tr><td>Colaboración</td><td>Chat, pizarras, wiki, reuniones, portal externo, PWA y correo.</td><td>Todos los perfiles; edición según perfil</td><td>No compartir información fuera del alcance autorizado.</td></tr>
+ <tr><td>Automatización e IA</td><td>IA generativa, RAG, OCR, formularios, webhooks, SLA, temporizadores, embeddings, gobierno y kill switch.</td><td>PMO, datos, TI, gobierno IA</td><td>Revisar el borrador y la aprobación antes de promover.</td></tr>
+ <tr><td>Agentes IA</td><td>Catálogo de 23 agentes y 50 procesos, ejecución por proceso, catálogo de 36 disparadores y simulación/ejecución supervisada.</td><td>PMO, entrega, datos, TI, gobierno IA</td><td>La ejecución produce un borrador; la bandeja conserva la decisión humana.</td></tr>
+ <tr><td>Seguridad e identidad</td><td>SAML/SCIM, estado de seguridad, respaldo/restore, residencia y prueba de carga.</td><td>TI, administración, seguridad</td><td>Las pruebas no sustituyen el UAT ni la certificación del cliente.</td></tr>
+ <tr><td>Verticales</td><td>Construcción (BIM, planos, RFI, cubicación, curva S, submittal), TI (roadmap, DevOps, ITSM, TBM, EA), manufactura y PSA.</td><td>PMO, negocios, TI, operaciones</td><td>Aplicar las reglas del negocio y la evidencia de aceptación.</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ <section class="br-section" id="agentes">
+ <h2 class="br-h2"><span class="br-h2__n">03</span><span class="br-h2__label">Agentes IA y disparadores</span></h2>
+ <p>La pestaña <strong>Agentes IA</strong> reúne el catálogo de los <strong>23 agentes</strong> y los <strong>50 procesos</strong>. Permite seleccionar un proceso, revisar los agentes que participan, ejecutar una instrucción y consultar el resultado como borrador. El catálogo de <strong>36 disparadores</strong> permite simular un plan y ejecutar el circuito de forma supervisada.</p>
+ <h3 class="br-h3">Cómo ejecutar un agente</h3>
+ <ol class="br-list">
+ <li>Seleccione el proceso en <strong>Agentes IA</strong>.</li>
+ <li>Revise el agente disponible y su límite de autonomía.</li>
+ <li>Escriba la instrucción con el alcance, el periodo y la evidencia esperada.</li>
+ <li>Ejecute y revise el resultado; la salida queda marcada como <strong>borrador no aprobado</strong>.</li>
+ <li>En la bandeja de borradores, una persona con permiso revisa, aprueba, descarta o promueve.</li>
+ </ol>
+ <h3 class="br-h3">Disparadores de la operación</h3>
+ <p>Los disparadores observan hechos de negocio y activan el mismo circuito de agentes. Con el router encendido, el hecho genera evento, borrador automático, notificación al autorizador y evidencia; con el router apagado, no genera borrador. El mismo hecho no se repite dentro de la ventana de deduplicación.</p>
+ <div class="br-table-wrap">
+ <table class="br-table br-table--stack">
+ <thead><tr><th scope="col">Disparador</th><th scope="col">Hecho observado</th><th scope="col">Agentes</th><th scope="col">Procesos</th></tr></thead>
+ <tbody>
+ <tr><td><code>calidad_regla_incumplida</code></td><td>Una regla de calidad detecta campos incompletos o inconsistencias.</td><td>AG-19, AG-11</td><td>O07, D06</td></tr>
+ <tr><td><code>cxc_vencida</code></td><td>Una factura o cuenta por cobrar supera el vencimiento.</td><td>AG-08, AG-17</td><td>N01, D07</td></tr>
+ <tr><td><code>sla_flujo_vencido</code></td><td>Un temporizador de flujo supera su SLA.</td><td>AG-18, AG-19</td><td>N08, D03</td></tr>
+ <tr><td><code>respaldo_fallido</code></td><td>Falla un respaldo lógico o un drill de restauración.</td><td>AG-16, AG-22</td><td>ADM-03, N09</td></tr>
+ <tr><td><code>rfi_creada</code></td><td>Se registra una solicitud de información de obra.</td><td>AG-06, AG-18</td><td>D08, D03</td></tr>
+ <tr><td><code>submittal_creado</code></td><td>Se registra un submittal de construcción.</td><td>AG-06, AG-19</td><td>D08, D06</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p>El catálogo completo suma <strong>36 disparadores</strong>. Los hechos nuevos se suman a los existentes de estrategia, portafolio, riesgo, compuertas, beneficio, integración, reunión y cierre.</p>
+ <div class="br-callout br-callout--control"><div class="br-callout__body"><p class="br-callout__title">Reglas que no cambian</p><p>El agente no aprueba, no firma, no escribe registros definitivos y no sustituye al responsable del proceso. El gobierno está en la torre de IA: un interruptor global, límite de eventos, deduplicación, autorizador y auditoría. El Action Gateway conserva las escrituras supervisadas.</p></div></div>
+ </section>
+
+ <section class="br-section" id="capacidades">
+ <h2 class="br-h2"><span class="br-h2__n">04</span><span class="br-h2__label">Capacidades y datos</span></h2>
+ <p>El catálogo de capacidades asciende a <strong>156 tipos</strong> y cubre estrategia, portafolio, proyectos, recursos, finanzas, riesgos, analítica, IA, seguridad, colaboración y verticales. La edición incorpora cinco tipos nuevos y 17 campos en tipos existentes.</p>
+ <div class="br-table-wrap">
+ <table class="br-table br-table--stack">
+ <thead><tr><th scope="col">Tipo nuevo</th><th scope="col">Uso</th><th scope="col">Campos principales</th></tr></thead>
+ <tbody>
+ <tr><td><code>acta_proyecto</code></td><td>Acta con participantes, decisiones, acuerdos y aceptación formal.</td><td>proyecto, fecha, participantes, decisiones, acuerdos, aceptación</td></tr>
+ <tr><td><code>wbs_elemento</code></td><td>Descomposición WBS/EDT con entregable, criterio de aceptación, peso y avance.</td><td>proyecto, padre, entregable, criterio de aceptación, responsable, peso, avance, costo</td></tr>
+ <tr><td><code>comentario</code></td><td>Comentario con autor, mención y adjunto asociado a una entidad.</td><td>entidad, referencia, autor, texto, menciona, adjunto</td></tr>
+ <tr><td><code>item_configuracion</code></td><td>Ítem de configuración con versión, línea base y responsable.</td><td>proyecto, nombre, versión, línea base, responsable, estado</td></tr>
+ <tr><td><code>registro_horas</code></td><td>Registro de horas por persona/proyecto con aprobación, facturabilidad y costo.</td><td>proyecto, persona, fecha, horas, facturable, aprobado, costo, actividad</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p>Campos nuevos en tipos existentes: <code>diagnostico.stakeholder</code>; <code>metodologia.estado</code> y <code>fase_actual</code>; <code>historia.campos</code> y <code>aceptacion</code>; <code>portal_externo.token</code>; <code>linea_presupuesto.objetivo</code>, <code>iniciativa</code> y <code>presupuesto</code>; <code>factura_cliente.contrato</code>, <code>avance</code>, <code>horas</code> y <code>tarifa</code>; <code>webhook.secreto</code>; <code>beneficio.programa</code> y <code>proyecto</code>; <code>presupuesto.objetivo</code>.</p>
+ <p>La pantalla <strong>Centro de capacidades</strong> permite consultar, crear y editar los registros dentro de los permisos del perfil. Los formularios y listas se generan desde el mismo catálogo; los conectores externos permanecen en modo simulado hasta que el cliente los active.</p>
+ </section>
+
+ <section class="br-section" id="procesos">
+ <h2 class="br-h2"><span class="br-h2__n">05</span><span class="br-h2__label">Procesos impactados</span></h2>
+ <p>La operación estratégica no crea procesos ni agentes nuevos. Mantiene <strong>50 procesos</strong> y <strong>23 agentes</strong>, y amplía la asignación tipo→proceso a <strong>315</strong> correspondencias. El impacto se concentra en cinco procesos directos, 40 de impacto alto y 5 de impacto medio.</p>
+ <div class="br-table-wrap">
+ <table class="br-table br-table--stack">
+ <thead><tr><th scope="col">Código</th><th scope="col">Proceso</th><th scope="col">Cambio principal</th></tr></thead>
+ <tbody>
+ <tr><td>D01</td><td>Movilización y charter</td><td>Acta de proyecto y WBS; metodología y aceptación.</td></tr>
+ <tr><td>D02</td><td>Planificación integrada</td><td>WBS, comentarios, campos personalizados y adjuntos en tareas.</td></tr>
+ <tr><td>D04</td><td>Gestión de cambios (CCB)</td><td>Ítem de configuración y flujo CCB con aprobación.</td></tr>
+ <tr><td>D09</td><td>Cierre, transición y lecciones aprendidas</td><td>Acta de proyecto y cierre con aceptación y lecciones.</td></tr>
+ <tr><td>N03</td><td>Capacidad, timesheets y forecast de recursos</td><td>Registro de horas, aprobación, forecast, HCM y capacidad.</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p>Los procesos de impacto alto usan las nuevas capacidades en portafolio, finanzas, entrega, analítica, IA, seguridad, colaboración o verticales. Los de impacto medio solo actualizan referencias de interfaz y permisos. La matriz completa de los 50 procesos se conserva en el tablero de trazabilidad y en la actualización del Manual de Procesos.</p>
+ <h3 class="br-h3">Actualización de roles y controles</h3>
+ <ul class="br-list">
+ <li>Revisar actividades, entradas, salidas y responsables en las fichas impactadas.</li>
+ <li>Actualizar la matriz RACI y las 315 asignaciones tipo→proceso.</li>
+ <li>Conservar aprobación humana en agentes, IA, cambios, cierres y acciones sensibles.</li>
+ <li>No declarar nuevos procesos ni agentes; el catálogo permanece en 50 procesos y 23 agentes.</li>
+ </ul>
+ </section>
+
+<details class="br-details">
+<summary>Detalle de los 50 procesos y su nivel de impacto</summary>
+<div class="br-table-wrap"><table class="br-table br-table--stack">
+<thead><tr><th scope="col">Código</th><th scope="col">Proceso</th><th scope="col">Nivel</th><th scope="col">Cambio y acción para el manual</th></tr></thead><tbody>
+<tr><td>A01</td><td>Discovery de producto</td><td>Alto</td><td>Descubrimiento con portafolio, verticales y hoja de ruta.</td></tr>
+<tr><td>A02</td><td>Backlog y refinamiento</td><td>Alto</td><td>Refinamiento con comentarios, campos y menciones.</td></tr>
+<tr><td>A03</td><td>Sprint e iteración</td><td>Alto</td><td>Sprint, métricas, Jira/ADO y timesheets.</td></tr>
+<tr><td>A04</td><td>Release y despliegue CI/CD</td><td>Alto</td><td>Release, Jira/ADO, PWA y notificaciones.</td></tr>
+<tr><td>A05</td><td>Incidentes y postmortem</td><td>Medio</td><td>Consume probabilidad/causalidad y calidad; sin cambio del flujo sustantivo.</td></tr>
+<tr><td>A06</td><td>Deuda técnica</td><td>Alto</td><td>Calidad de datos, linaje, modelos y deuda técnica.</td></tr>
+<tr><td>ADM-01</td><td>Administración de usuarios, perfiles y organizaciones</td><td>Medio</td><td>Nueva sección Centro de operación estratégica en los 7 perfiles; misma matriz de acciones que capacidades.</td></tr>
+<tr><td>ADM-02</td><td>Configuración general y del cronograma</td><td>Medio</td><td>Preferencias de idioma, moneda y zona; configuración general.</td></tr>
+<tr><td>ADM-03</td><td>Integraciones, IA, sincronización y firma/WORM</td><td>Alto</td><td>SAML/SCIM, webhooks, IA/OCR, seguridad y proveedores.</td></tr>
+<tr><td>ADM-04</td><td>Asistente, ayuda contextual y mi trabajo</td><td>Alto</td><td>Mi Día, onboarding, contexto de idioma/moneda y ayuda.</td></tr>
+<tr><td>D01</td><td>Movilización y charter</td><td>Directo</td><td>Nuevos objetos acta_proyecto y wbs_elemento; motor de metodología y acta de aceptación.</td></tr>
+<tr><td>D02</td><td>Planificación integrada</td><td>Directo</td><td>wbs_elemento, comentario, campos personalizados, menciones y adjuntos en tareas.</td></tr>
+<tr><td>D03</td><td>Ejecución y control de avance</td><td>Alto</td><td>Métricas ágiles, tareas, comentarios y campos personalizados.</td></tr>
+<tr><td>D04</td><td>Gestión de cambios (CCB)</td><td>Directo</td><td>Ítem de configuración y flujo CCB con aprobación.</td></tr>
+<tr><td>D05</td><td>Gestión de riesgos e issues</td><td>Alto</td><td>Heatmap de riesgos, analítica predictiva y calidad de datos.</td></tr>
+<tr><td>D06</td><td>Calidad y aseguramiento</td><td>Alto</td><td>Ejecución de reglas de calidad, hallazgos y linaje.</td></tr>
+<tr><td>D07</td><td>Proveedores y contratos</td><td>Alto</td><td>Facturación, CxC, ERP y control presupuestario.</td></tr>
+<tr><td>D08</td><td>Dependencias y arquitectura</td><td>Alto</td><td>Verticales TI/construcción, roadmap, EA y TBM.</td></tr>
+<tr><td>D09</td><td>Cierre, transición y lecciones aprendidas</td><td>Directo</td><td>acta_proyecto y cierre bloqueado hasta aceptación + lecciones.</td></tr>
+<tr><td>E01</td><td>Planificación estratégica y cascada</td><td>Alto</td><td>Diagnóstico↔stakeholder, benchmark y portafolio estratégico.</td></tr>
+<tr><td>E02</td><td>Gestión de demanda e intake</td><td>Alto</td><td>Intake con embeddings y notificación Teams.</td></tr>
+<tr><td>E03</td><td>Triaje y clasificación</td><td>Alto</td><td>Evaluación ponderada e incentivos.</td></tr>
+<tr><td>E04</td><td>Caso de negocio</td><td>Alto</td><td>Caso de negocio, presupuesto y estados financieros.</td></tr>
+<tr><td>E05</td><td>Priorización y aprobación del portafolio</td><td>Alto</td><td>Burbujas de portafolio y consolidación de programas.</td></tr>
+<tr><td>E06</td><td>Financiamiento y asignación de capacidad</td><td>Alto</td><td>Vínculo C3→presupuesto y rolling forecast.</td></tr>
+<tr><td>E07</td><td>Revisión y re-priorización trimestral</td><td>Alto</td><td>Informe plan vs real y reporte ESG.</td></tr>
+<tr><td>E08</td><td>Gestión de beneficios</td><td>Alto</td><td>Consolidación de beneficios y reportes.</td></tr>
+<tr><td>E09</td><td>Gestión de capacidad y recursos</td><td>Alto</td><td>Capacidad, timesheets, previsión y HCM.</td></tr>
+<tr><td>N01</td><td>Motor financiero y control de costos</td><td>Alto</td><td>C3, forecast, consolidación, estados, WIP, facturación, tesorería y cierre.</td></tr>
+<tr><td>N02</td><td>Diseño y operación de compuertas de decisión</td><td>Alto</td><td>Compuertas de metodología y C3.</td></tr>
+<tr><td>N03</td><td>Capacidad, timesheets y forecast de recursos</td><td>Directo</td><td>registro_horas (timesheets), aprobación, forecast, HCM y capacidad.</td></tr>
+<tr><td>N04</td><td>Medición y realización de beneficios</td><td>Alto</td><td>Medición, incentivos, informes plan vs real y ESG.</td></tr>
+<tr><td>N05</td><td>Riesgo cuantitativo de cartera</td><td>Alto</td><td>Riesgo cuantitativo, heatmap y modelos predictivos.</td></tr>
+<tr><td>N06</td><td>Analítica predictiva y señales tempranas</td><td>Alto</td><td>Embeddings, analítica, modelos, causal y GIS.</td></tr>
+<tr><td>N07</td><td>Intake configurable y triaje asistido</td><td>Alto</td><td>Intake con embeddings, Teams y evaluación.</td></tr>
+<tr><td>N08</td><td>Torre de control y gobierno de IA</td><td>Alto</td><td>IA generativa, RAG, OCR, gobierno IA, SLA y formularios.</td></tr>
+<tr><td>N09</td><td>Integraciones, identidad y conectores</td><td>Alto</td><td>SAML/SCIM, seguridad, respaldo y proveedor de IA.</td></tr>
+<tr><td>N10</td><td>Firma digital y evidencia WORM</td><td>Alto</td><td>Firma/WORM y evidencia de cierre.</td></tr>
+<tr><td>N11</td><td>Colaboración multiusuario y multiproyecto</td><td>Alto</td><td>Chat, pizarras, wiki, reuniones, portal externo y PWA.</td></tr>
+<tr><td>N12</td><td>Paquetes ejecutivos y reportes de portafolio</td><td>Alto</td><td>Informes y exportes PDF/XLSX/DOCX/PPTX/CSV/HTML.</td></tr>
+<tr><td>N13</td><td>Métricas ágiles Jira/ADO</td><td>Alto</td><td>Métricas ágiles y Jira/ADO.</td></tr>
+<tr><td>O01</td><td>Solicitudes de sucursales y regiones</td><td>Alto</td><td>Portal externo, transparencia y analítica territorial.</td></tr>
+<tr><td>O02</td><td>Cambios regulatorios SIB</td><td>Alto</td><td>Formatos regulatorios y portal de transparencia.</td></tr>
+<tr><td>O03</td><td>Evidencia y auditoría</td><td>Alto</td><td>ESG, calidad, linaje y evidencia de auditoría.</td></tr>
+<tr><td>O04</td><td>Capacitación y adopción</td><td>Medio</td><td>Onboarding/experiencia y portal de transparencia como referencia.</td></tr>
+<tr><td>O05</td><td>Comunicación y stakeholders</td><td>Alto</td><td>Chat, reuniones, portal, correo y notificaciones.</td></tr>
+<tr><td>O06</td><td>Operación de agentes IA</td><td>Alto</td><td>Agentes supervisados, IA generativa, RAG, OCR y kill switch.</td></tr>
+<tr><td>O07</td><td>Gobierno de datos y analítica</td><td>Alto</td><td>Calidad de datos, linaje, constructor ad-hoc y exportes.</td></tr>
+<tr><td>O08</td><td>Innovación y experimentación</td><td>Alto</td><td>Manufactura, PSA, construcción y TI E2E.</td></tr>
+<tr><td>O09</td><td>Continuidad de proyectos críticos</td><td>Medio</td><td>Continuidad y predicción/alertas como referencia; flujo sin cambio.</td></tr>
+</tbody></table></div></details>
+ <section class="br-section" id="administracion">
+ <h2 class="br-h2"><span class="br-h2__n">06</span><span class="br-h2__label">Administración, seguridad y continuidad</span></h2>
+ <ul class="br-list">
+ <li><strong>Esquema:</strong> la migración de la actualización crea siete tablas técnicas para identidad SCIM, embeddings, importación de mediciones, calidad, webhooks y temporizadores.</li>
+ <li><strong>Acceso:</strong> la sección visible <strong>Centro de operación estratégica</strong> conserva la matriz de permisos de los siete perfiles canónicos; dirección y gestión editan y aprueban según su perfil; datos y entrega editan; operación, control y mixto consultan.</li>
+ <li><strong>Identidad:</strong> SAML/SCIM, estado de seguridad, residencia y respaldo lógico cifrado; el restore drill es no destructivo. La activación con el IdP real requiere credenciales y aceptación del cliente.</li>
+ <li><strong>IA y OCR:</strong> proveedor, embeddings, costo y kill switch son configurables; los conectores sin credenciales se muestran como simulados. El router de disparadores se enciende en la torre de IA.</li>
+ <li><strong>Movilidad:</strong> PWA con cache offline, cola de captura, fotografía, geolocalización, QR y notificaciones; los límites de offline y los permisos se documentan en el procedimiento de movilidad.</li>
+ <li><strong>Continuidad:</strong> el respaldo lógico y el restore drill se complementan con la infraestructura del cliente; HA, PITR y DR real siguen siendo responsabilidad de infraestructura.</li>
+ </ul>
+ </section>
+
+ <section class="br-section" id="aceptacion">
+ <h2 class="br-h2"><span class="br-h2__n">07</span><span class="br-h2__label">Pruebas y aceptación</span></h2>
+ <p>La actualización se verificó con <strong>20 pruebas de la suite de operación estratégica</strong> y <strong>76 pruebas relevantes</strong> de cierre. La prueba de carga concurrente dio 200/200 respuestas correctas con p95 de 523,4 ms; la prueba de 200 usuarios sintéticos dio 200/200 con p95 de 76,12 ms.</p>
+ <p>La aceptación formal requiere UAT del cliente, activación de conectores reales y cierre de los 13 bloqueos de cliente. No se declara producción por la existencia de las pruebas de laboratorio.</p>
+ <div class="br-callout br-callout--warn"><div class="br-callout__body"><p class="br-callout__title">Límites vigentes</p><p>Sin credenciales del cliente no hay conexión productiva con IdP, ERP, HCM, BI, firma/WORM, M365/Teams, SMTP ni proveedor de IA/OCR. Los datos y conectores simulados se etiquetan como tales. La validación regulatoria, la auditoría de accesibilidad y la seguridad son responsabilidad del cliente.</p></div></div>
+ </section>
+
+ <section class="br-section" id="accesos">
+ <h2 class="br-h2"><span class="br-h2__n">08</span><span class="br-h2__label">Accesos de menú</span></h2>
+ <p>Los accesos visibles se distribuyen en los nueve propósitos del menú y se muestran igual en la navegación del shell y en la Tríada.</p>
+ <div class="br-table-wrap">
+ <table class="br-table br-table--stack">
+ <thead><tr><th scope="col">Propósito</th><th scope="col">Acceso visible</th><th scope="col">Destino</th></tr></thead>
+ <tbody>
+ <tr><td>Principal</td><td>Panel integrado de gestión</td><td><code>/ola7.html#panel-midia</code></td></tr>
+ <tr><td>Principal</td><td>Colaboración y reuniones</td><td><code>/ola7.html#colaboracion</code></td></tr>
+ <tr><td>Portafolio</td><td>Verticales de negocio</td><td><code>/ola7.html#verticales</code></td></tr>
+ <tr><td>Planificación</td><td>Estrategia y planificación</td><td><code>/ola7.html#panel-planificacion</code></td></tr>
+ <tr><td>Gobierno</td><td>Gobierno, ESG y regulación</td><td><code>/ola7.html#panel-gobierno</code></td></tr>
+ <tr><td>Riesgo y cambio</td><td>Riesgo, calidad y datos</td><td><code>/ola7.html#analitica-riesgo</code></td></tr>
+ <tr><td>Control</td><td>Analítica y control de gestión</td><td><code>/ola7.html#analitica-control</code></td></tr>
+ <tr><td>Finanzas</td><td>Finanzas y tesorería</td><td><code>/ola7.html#proyectos-finanzas</code></td></tr>
+ <tr><td>Gestión Proyectos</td><td>Proyectos y metodologías</td><td><code>/ola7.html#proyectos-gestion</code></td></tr>
+ <tr><td>Sistema</td><td>Automatización e IA</td><td><code>/ola7.html#automatizacion</code></td></tr>
+ <tr><td>Sistema</td><td>Agentes IA</td><td><code>/ola7.html#agentes</code></td></tr>
+ <tr><td>Sistema</td><td>Seguridad e identidad</td><td><code>/ola7.html#seguridad</code></td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p>La entrada base de la pantalla se muestra como <strong>Centro de operación estratégica</strong> dentro del propósito Sistema. La navegación conserva los nueve propósitos y no utiliza nombres de versiones, planes internos ni nombres de cliente.</p>
+ </section>
+
+ <section class="br-section" id="verificacion">
+ <h2 class="br-h2"><span class="br-h2__n">09</span><span class="br-h2__label">Verificación en la plataforma</span></h2>
+ <p>En la aplicación, abra el <strong>Centro de operación estratégica</strong> y recorra las pestañas; en <strong>Agentes IA</strong> seleccione un proceso, ejecute un agente y revise el borrador; en <strong>Disparadores de agentes</strong> simule un plan y, si corresponde, ejecute con confirmación. El router debe estar encendido en la torre de IA para que un hecho genere un borrador automático.</p>
+ <p>Los documentos de referencia para profundizar son <a href="asistentes.html">Asistentes IA</a>, <a href="interfaces.html">Interfaces de la plataforma</a> y <a href="gestion-datos.html">Gestión de datos y análisis</a>.</p>
+ </section>
+ </div>
+</main>
+<footer class="br-footer"><span>STRATGOB · Manual de Usuario · Uso interno</span><a href="asistentes.html">Asistentes IA</a> · <a href="index.html">Volver a la portada</a></footer>
+<script src="assets/manual.js"></script>
+<script src="assets/manual_busqueda.js"></script>
+<script src="assets/manual_extra.js?v=20261217c"></script>
+<script src="../assets/press.js" defer></script>
+<script src="../assets/ayuda_indice_local.js"></script>
+<script src="../assets/ayuda.js" defer></script>
+<script src="../assets/marca_agua.js"></script>
+</body>
+</html>

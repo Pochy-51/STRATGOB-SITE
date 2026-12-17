@@ -1,0 +1,322 @@
+/* Asistente PLATAFORMA · V6.1
+   Estilo alineado con la identidad del aplicativo (azul institucional, superficies
+   claras y foco visible). Se carga desde handlers.js en todas las vistas y de
+   forma directa en las páginas del asistente. */
+:root{
+  --asi-azul:#003a70;
+  --asi-azul-2:#0a7abf;
+  --asi-fondo:#f4f7fb;
+  --asi-panel:#ffffff;
+  --asi-borde:#d7e1ec;
+  --asi-texto:#1d2b3a;
+  --asi-suave:#5b6b7c;
+  --asi-ok:#166534;
+  --asi-alerta:#92400e;
+  --asi-error:#9a3412;
+  --asi-radio:14px;
+  --asi-sombra:0 10px 30px rgba(0,42,80,.14);
+}
+*{box-sizing:border-box}
+body.asi-pagina{margin:0;background:var(--asi-fondo);color:var(--asi-texto);
+  font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.asi-cabecera{background:linear-gradient(120deg,var(--asi-azul),#0b4f86);color:#fff;
+  padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  justify-content:space-between;box-shadow:var(--asi-sombra)}
+.asi-cabecera h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.2px}
+.asi-cabecera p{margin:2px 0 0;font-size:12.5px;opacity:.9}
+.asi-cabecera .asi-subtitulo{margin:2px 0 0;font-size:13px;font-weight:600;opacity:.96}
+.asi-cabecera a{color:#fff}
+.asi-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.asi-nav a,.asi-nav button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;padding:7px 14px;font-size:13px;text-decoration:none;cursor:pointer}
+.asi-nav a:hover,.asi-nav button:hover{background:rgba(255,255,255,.24)}
+.asi-contenedor{max-width:1120px;margin:0 auto;padding:22px 18px 40px}
+/* task-85 · Dos columnas: a la izquierda conversación y, debajo, archivos y
+   autorizaciones (sin ancho completo); a la derecha el panel «Tu asistente». */
+.asi-rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);
+  gap:18px;align-items:start}
+.asi-col-principal{display:flex;flex-direction:column;gap:18px;min-width:0}
+.asi-col-principal > .asi-panel{margin-top:0}
+/* ui_admin.css separa .asi-panel + .asi-panel con 16px; en la columna el
+   espaciado lo da el flex, así que se anula con especificidad suficiente. */
+body.asi-pagina.uia-admin .asi-col-principal > .asi-panel{margin-top:0}
+.asi-lateral{min-width:0}
+@media(max-width:980px){.asi-rejilla{grid-template-columns:1fr}}
+.asi-panel{background:var(--asi-panel);border:1px solid var(--asi-borde);border-radius:var(--asi-radio);
+  box-shadow:0 4px 14px rgba(0,42,80,.05)}
+.asi-panel-cabecera{padding:14px 18px;border-bottom:1px solid var(--asi-borde);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.asi-panel-cabecera h2{margin:0;font-size:15.5px;color:var(--asi-azul)}
+.asi-panel-cuerpo{padding:16px 18px}
+.asi-chat{height:min(62vh,560px);overflow-y:auto;padding:18px;background:#fbfdff;
+  display:flex;flex-direction:column;gap:14px}
+.asi-mensaje{max-width:88%;padding:11px 14px;border-radius:14px;font-size:14px;
+  white-space:pre-wrap;word-wrap:break-word}
+.asi-mensaje.usuario{align-self:flex-end;background:var(--asi-azul);color:#fff;
+  border-bottom-right-radius:4px}
+.asi-mensaje.asistente{align-self:flex-start;background:#fff;border:1px solid var(--asi-borde);
+  border-bottom-left-radius:4px}
+.asi-mensaje .asi-fuentes{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.asi-chip{display:inline-block;background:#eaf2fb;color:#083b66;border:1px solid #c9dcf0;
+  border-radius:999px;padding:2px 9px;font-size:11.5px}
+.asi-mensaje .asi-acciones{margin-top:8px;display:flex;gap:8px;align-items:center}
+.asi-mini{background:none;border:1px solid var(--asi-borde);border-radius:8px;color:var(--asi-suave);
+  font-size:12px;padding:2px 8px;cursor:pointer}
+.asi-mini:hover{border-color:var(--asi-azul-2);color:var(--asi-azul)}
+.asi-sugerencias{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px}
+.asi-sugerencias button{background:#eef5fc;border:1px solid #cfe0f2;color:#0a4a7d;
+  border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+.asi-sugerencias button:hover{background:#dcebfa}
+.asi-formulario{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--asi-borde);
+  background:#fff;border-radius:0 0 var(--asi-radio) var(--asi-radio)}
+.asi-formulario textarea{flex:1;resize:vertical;min-height:46px;max-height:140px;border:1px solid var(--asi-borde);
+  border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;color:var(--asi-texto)}
+.asi-formulario textarea:focus{outline:3px solid rgba(10,122,191,.25);border-color:var(--asi-azul-2)}
+.asi-boton{background:var(--asi-azul);color:#fff;border:0;border-radius:10px;padding:10px 18px;
+  font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.asi-boton:hover{background:#022f5c}
+.asi-boton:disabled{opacity:.55;cursor:not-allowed}
+.asi-boton.secundario{background:#fff;color:var(--asi-azul);border:1px solid var(--asi-borde)}
+.asi-boton.peligro{background:#fff;color:var(--asi-error);border:1px solid #e7c3b6}
+.asi-boton.pequeno{padding:6px 12px;font-size:12.5px;min-height:34px;border-radius:8px}
+.asi-estado{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--asi-suave)}
+.asi-badge{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 10px;
+  font-size:11.5px;font-weight:600;background:#eef5fc;color:#0a4a7d;border:1px solid #cfe0f2}
+.asi-badge.verde{background:#e9f7ef;color:var(--asi-ok);border-color:#bfe3cd}
+.asi-badge.ambar{background:#fdf3e7;color:var(--asi-alerta);border-color:#f0d3a8}
+.asi-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.asi-lista li{border:1px solid var(--asi-borde);border-radius:10px;padding:10px 12px;background:#fbfdff}
+.asi-lista .asi-meta{font-size:11.5px;color:var(--asi-suave);margin-top:4px}
+.asi-ancho{width:100%}
+/* task-85 · Nombre del asistente: campo editable en «Tu asistente». */
+.asi-nombre-form{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--asi-borde)}
+.asi-nombre-form .asi-campo{margin-bottom:0}
+.asi-nombre-fila{display:flex;gap:8px;align-items:center;margin-top:4px}
+.asi-nombre-fila input{flex:1;min-width:0}
+#asi-nombre-panel{font-weight:700;letter-spacing:.2px}
+@media(max-width:520px){.asi-nombre-fila{flex-wrap:wrap}}
+.asi-campo{margin-bottom:12px}
+.asi-campo label{display:block;font-weight:600;font-size:12.5px;margin-bottom:4px;color:#33465a}
+.asi-campo input:not([type="checkbox"]):not([type="radio"]),.asi-campo select,.asi-campo textarea{width:100%;border:1px solid var(--asi-borde);
+  border-radius:9px;padding:9px 11px;font:inherit;font-size:13.5px;color:var(--asi-texto);background:#fff}
+.asi-campo input:not([type="checkbox"]):not([type="radio"]):focus,.asi-campo select:focus,.asi-campo textarea:focus{
+  outline:3px solid rgba(10,122,191,.22);border-color:var(--asi-azul-2)}
+.asi-fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.asi-fila{grid-template-columns:1fr}}
+.asi-ayuda{font-size:11.5px;color:var(--asi-suave);margin-top:3px}
+.asi-tabla{width:100%;border-collapse:collapse;font-size:13px}
+.asi-tabla th{text-align:left;background:#eef5fc;color:#0a4a7d;padding:8px;border-bottom:1px solid var(--asi-borde)}
+.asi-tabla td{padding:8px;border-bottom:1px solid #eef2f7;vertical-align:top}
+.asi-vacio{color:var(--asi-suave);font-size:13px;padding:10px 0}
+.asi-aviso{border-left:4px solid var(--asi-azul-2);background:#eef6fd;padding:10px 12px;
+  border-radius:8px;font-size:12.5px;color:#123f66;margin-bottom:14px}
+.asi-aviso.error{border-color:var(--asi-error);background:#fdf1ed;color:#7a2d17}
+.asi-aviso.ok{border-color:var(--asi-ok);background:#eaf7ef;color:#14532d}
+.asi-oculto{display:none!important}
+.asi-cargando{display:inline-block;width:14px;height:14px;border:2px solid #c9dcf0;
+  border-top-color:var(--asi-azul);border-radius:50%;animation:asi-giro .8s linear infinite;
+  vertical-align:-2px;margin-right:6px}
+@keyframes asi-giro{to{transform:rotate(360deg)}}
+.asi-pie{text-align:center;color:var(--asi-suave);font-size:11.5px;margin-top:18px}
+/* Botón flotante global inyectado por handlers.js */
+.gestion-asistente-boton{position:fixed;right:22px;bottom:22px;z-index:900;display:inline-flex;
+  align-items:center;gap:8px;background:var(--asi-azul);color:#fff;text-decoration:none;
+  border-radius:999px;padding:12px 18px;font:600 13.5px Segoe UI,Roboto,Arial,sans-serif;
+  box-shadow:0 10px 24px rgba(0,42,80,.28);border:1px solid rgba(255,255,255,.25)}
+.gestion-asistente-boton:hover{background:#0a4f86}
+.gestion-asistente-boton:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.gestion-asistente-boton .gestion-asi-icono{font-size:16px;line-height:1}
+@media(max-width:640px){.gestion-asistente-boton{right:14px;bottom:14px;padding:10px 14px;font-size:12.5px}}
+
+/* Voz del asistente */
+.asi-mic{width:46px;height:46px;min-height:46px;border-radius:50%;border:1px solid var(--asi-borde);
+  background:#fff;color:var(--asi-azul);font-size:18px;cursor:pointer;flex:0 0 auto}
+.asi-mic:hover{border-color:var(--asi-azul-2);background:#eef5fc}
+.asi-mic:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.asi-mic:disabled{opacity:.45;cursor:not-allowed}
+.asi-mic.grabando{background:#9a3412;color:#fff;border-color:#9a3412;animation:asi-pulso 1.1s infinite}
+@keyframes asi-pulso{0%{box-shadow:0 0 0 0 rgba(154,52,18,.45)}70%{box-shadow:0 0 0 12px rgba(154,52,18,0)}100%{box-shadow:0 0 0 0 rgba(154,52,18,0)}}
+
+#asi-conversacion.activa{background:#166534;border-color:#166534;color:#fff}
+#asi-conversacion.activa:hover{background:#14532d}
+
+
+/* Alineación de casillas y etiquetas */
+.asi-campo input[type="checkbox"],.asi-campo input[type="radio"]{width:auto;flex:0 0 auto;
+  margin:0 8px 0 0;vertical-align:middle;accent-color:var(--asi-azul)}
+.asi-campo label{display:flex;align-items:center;flex-wrap:wrap}
+.asi-campo label > input[type="checkbox"],.asi-campo label > input[type="radio"]{margin-right:8px}
+.asi-campo .asi-ayuda{flex-basis:100%}
+
+/* B5 integración · accesibilidad de la pantalla del asistente ------------- */
+/* Skip link: oculto hasta recibir foco por teclado (primer Tab). */
+.asi-salto{position:absolute;left:-9999px;top:0;z-index:1200;background:var(--asi-azul);
+  color:#fff;padding:10px 16px;border-radius:0 0 10px 0;font-weight:700;
+  text-decoration:none;box-shadow:var(--asi-sombra)}
+.asi-salto:focus{left:0}
+.asi-salto:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+/* Foco visible homogéneo en enlaces, botones, campos y selector de autonomía. */
+.asi-pagina a:focus-visible,.asi-pagina button:focus-visible,
+.asi-pagina textarea:focus-visible,.asi-pagina input:focus-visible,
+.asi-pagina select:focus-visible,.asi-pagina summary:focus-visible{
+  outline:3px solid #ffbf47;outline-offset:2px}
+/* Main enfocable por el skip link, sin anillo al recibir foco programático. */
+#asi-contenido:focus{outline:none}
+/* Nota de integración B5 (ruta canónica, puerto 8134 y no producción). */
+.asi-integracion{margin:0 0 14px;padding:10px 14px;border:1px solid var(--asi-borde);
+  border-left:4px solid var(--asi-azul-2);border-radius:8px;background:#eef5fc;
+  color:#123f66;font-size:12.5px;line-height:1.55}
+.asi-integracion code{background:#fff;border:1px solid #c9dcf0;border-radius:5px;
+  padding:1px 5px;font-size:12px}
+
+/* Móvil: el panel de chat y la tabla no deben desbordar el viewport. */
+@media (max-width: 520px) {
+  .asi-panel, .asi-panel-cabecera, .asi-chat, .asi-sugerencias { width:100% !important; max-width:100% !important; min-width:0 !important; }
+  .asi-estado { max-width:100% !important; }
+  .asi-tabla { display:block; width:100% !important; overflow-x:auto; }
+}
+
+/* ------------------------------------------------------------------ */
+/* task-81 · Archivos del asistente: carga, lectura e importación      */
+/* ------------------------------------------------------------------ */
+/* Utilidad accesible: oculta a la vista pero deja el control al lector
+   de pantalla y al teclado (el input de archivos sigue siendo enfocable). */
+.asi-solo-lectura{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* task-85 · las dos secciones de archivos viven en la columna izquierda,
+   debajo de Conversación: el espacio lo da el flex de .asi-col-principal. */
+.asi-archivos{margin-top:0}
+.asi-archivos-cargados{margin-top:0}
+.asi-archivos-cargados .asi-vacio{margin:6px 0 0}
+.asi-archivos-cargados .asi-archivos-cabecera-lista{margin:0}
+.asi-archivos h3{margin:0 0 8px;font-size:14px;color:var(--asi-azul)}
+.asi-archivos-cargados h3{margin:0 0 8px;font-size:14px;color:var(--asi-azul)}
+.asi-archivos-disposicion{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+@media(max-width:760px){.asi-archivos-disposicion{grid-template-columns:1fr}}
+
+/* Zona de carga / arrastrar y soltar */
+.asi-drop{border:2px dashed #b9cfe6;border-radius:12px;background:#f8fbff;padding:20px 16px;
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;
+  transition:background .15s ease,border-color .15s ease;cursor:pointer}
+.asi-drop:hover{border-color:var(--asi-azul-2);background:#eef6fd}
+.asi-drop:focus-within{outline:3px solid rgba(10,122,191,.35);outline-offset:2px}
+.asi-drop.asi-drop-activo{border-color:var(--asi-azul-2);background:#eaf4fd}
+.asi-drop.asi-drop-degradado{border-style:solid;border-color:#e7c3b6;background:#fdf6f3;cursor:default}
+.asi-drop.asi-drop-degradado:hover{border-color:#e7c3b6;background:#fdf6f3}
+.asi-drop-icono{font-size:22px;line-height:1;color:var(--asi-azul-2)}
+.asi-drop-titulo{margin:0;font-weight:600;font-size:14px;color:var(--asi-azul)}
+.asi-drop-ayuda{margin:0;font-size:12px;color:var(--asi-suave)}
+.asi-drop-nota{margin:2px 0 0;font-size:11px;color:var(--asi-suave);max-width:44ch}
+.asi-drop label.asi-boton{cursor:pointer}
+.asi-drop.asi-drop-degradado label.asi-boton{opacity:.5;pointer-events:none}
+.asi-archivos-carga .asi-ayuda{margin:6px 0 0}
+
+/* Tipos permitidos y capacidades (lectura vs importación) */
+.asi-archivos-tipos{background:#f8fbff;border:1px solid var(--asi-borde);border-radius:12px;padding:12px 14px}
+.asi-archivos-capacidad{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:start;margin-top:8px}
+.asi-archivos-capacidad .asi-badge{margin-top:2px}
+.asi-archivos-capacidad .asi-ayuda{margin:0}
+.asi-archivos-tipos > .asi-ayuda{margin:10px 0 0}
+.asi-archivos-tipos b{color:#33465a}
+
+/* Estado de carga / error (aria-live) */
+.asi-archivos-estado{border-left:4px solid var(--asi-azul-2);background:#eef6fd;color:#123f66;
+  border-radius:8px;padding:8px 12px;font-size:12.5px;margin:12px 0}
+.asi-archivos-estado.error{border-color:var(--asi-error);background:#fdf1ed;color:#7a2d17}
+.asi-archivos-estado.ok{border-color:var(--asi-ok);background:#eaf7ef;color:#14532d}
+.asi-archivos-estado.cargando{border-color:#f0d3a8;background:#fdf3e7;color:var(--asi-alerta)}
+.asi-archivos-estado .asi-cargando{margin-right:2px}
+
+/* Cabecera de la lista y acciones sobre el archivo seleccionado */
+.asi-archivos-cabecera-lista{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  flex-wrap:wrap;margin:18px 0 8px;border-top:1px solid var(--asi-borde);padding-top:14px}
+.asi-archivos-cabecera-lista h3{margin:0}
+.asi-archivos-acciones,.asi-importacion .asi-acciones{display:flex;gap:8px;align-items:center;
+  flex-wrap:wrap;margin:8px 0}
+.asi-archivos-cabecera-lista .asi-acciones{display:flex;gap:8px;align-items:center}
+.asi-archivos-acciones .asi-boton:disabled{opacity:.5}
+.asi-archivos-tabla[hidden]{display:none !important}
+.asi-archivos-tabla-caja{overflow-x:auto}
+.asi-archivos-tabla-caja:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.asi-archivos-tabla td,.asi-archivos-tabla th{font-size:12.5px}
+.asi-archivos-tabla .asi-archivo-nombre{font-weight:600;word-break:break-word}
+.asi-archivos-tabla .asi-archivo-meta{color:var(--asi-suave);font-size:11.5px;margin-top:2px}
+.asi-archivo-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.asi-archivo-chips .asi-badge{font-size:10.5px;padding:1px 7px}
+.asi-archivo-seleccion{display:flex;justify-content:center;cursor:pointer}
+.asi-archivo-seleccion input{accent-color:var(--asi-azul);width:18px;height:18px;cursor:pointer}
+
+/* Vista previa de importación */
+.asi-importacion{margin-top:18px;border:1px solid var(--asi-borde);border-left:4px solid var(--asi-azul-2);
+  border-radius:12px;background:#fbfdff;padding:14px 16px}
+.asi-importacion-cabecera{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  flex-wrap:wrap;margin-bottom:6px}
+.asi-importacion-cabecera h3{margin:0}
+.asi-importacion-bloque{margin-top:10px;font-size:12.5px;color:#33465a}
+.asi-importacion-tabla-caja{overflow-x:auto;margin-top:10px}
+.asi-importacion .asi-campo{margin-top:12px;margin-bottom:0}
+.asi-importacion-confirmaciones{display:flex;flex-direction:column;gap:6px;margin:12px 0;
+  font-size:12.5px;color:#33465a}
+.asi-importacion-confirmaciones label{display:flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer}
+.asi-importacion-confirmaciones label[hidden]{display:none}
+.asi-importacion-confirmaciones input{accent-color:var(--asi-azul);width:18px;height:18px;
+  margin-top:2px;flex:0 0 auto;cursor:pointer}
+.asi-importacion-resultado{margin-top:10px;font-size:12.5px}
+.asi-importacion-resultado.ok{color:#14532d}
+.asi-importacion-resultado.error{color:#7a2d17}
+.asi-lista-validacion{margin:6px 0 0 18px;padding:0;font-size:12.5px}
+.asi-lista-validacion.error{color:#7a2d17}
+.asi-lista-validacion.aviso{color:var(--asi-alerta)}
+.asi-importacion .asi-vacio{margin:6px 0 0}
+.asi-importacion-caption{font-size:11.5px;color:var(--asi-suave);margin-top:6px}
+
+/* En pantallas pequeñas la tabla de archivos se desplaza en horizontal. */
+@media (max-width: 520px) {
+  .asi-archivos-tabla{display:table !important;min-width:620px}
+  .asi-archivos-tabla-caja{overflow-x:auto}
+  .asi-archivos-cabecera-lista{align-items:flex-start}
+}
+
+/* Respeta la preferencia de movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  .asi-drop{transition:none}
+  .asi-archivos-estado .asi-cargando{animation:none}
+}
+
+/* ------------------------------------------------------------------ */
+/* task-83 · Autorización de archivos grandes (50 MB / 500 MB)        */
+/* ------------------------------------------------------------------ */
+.asi-archivos-estado.aviso{border-color:#f0d3a8;background:#fdf3e7;color:var(--asi-alerta)}
+.asi-badge.rojo{background:#fdecec;color:#991b1b;border-color:#f3c4c4}
+
+.asi-autorizaciones{margin-top:0}
+.asi-autorizaciones h3{margin:14px 0 6px;font-size:13.5px;color:var(--asi-azul)}
+.asi-autorizaciones-cabecera{display:flex;justify-content:space-between;align-items:center;
+  gap:10px;flex-wrap:wrap;margin-top:14px}
+.asi-autorizaciones-cabecera h3{margin:0}
+.asi-autorizaciones-bandeja{margin-top:18px;border-top:1px solid var(--asi-borde);padding-top:6px}
+.asi-autorizaciones-bandeja .asi-ayuda{margin:2px 0 8px}
+.asi-autorizaciones-tabla[hidden]{display:none !important}
+.asi-autorizaciones-tabla td,.asi-autorizaciones-tabla th{font-size:12.5px}
+.asi-autorizaciones-tabla .asi-archivo-nombre{font-weight:600;word-break:break-word}
+.asi-autorizaciones-tabla .asi-archivo-meta{color:var(--asi-suave);font-size:11.5px;margin-top:2px}
+.asi-autorizacion-comentario{width:100%;min-width:150px;border:1px solid var(--asi-borde);
+  border-radius:8px;padding:6px 8px;font:inherit;font-size:12.5px;color:var(--asi-texto);
+  background:#fff}
+.asi-autorizacion-comentario:focus{outline:3px solid rgba(10,122,191,.22);
+  border-color:var(--asi-azul-2)}
+.asi-autorizacion-comentario[aria-invalid="true"]{border-color:#b91c1c;
+  background:#fdf1ed;outline:3px solid rgba(185,28,28,.2)}
+.asi-autorizacion-acciones{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.asi-autorizacion-acciones .asi-boton{min-height:32px}
+.asi-autorizaciones .asi-vacio{margin:6px 0 0}
+
+@media (max-width: 520px) {
+  .asi-autorizaciones-tabla{display:table !important;min-width:720px}
+  .asi-autorizaciones .asi-archivos-tabla-caja{overflow-x:auto}
+  .asi-autorizaciones-cabecera{align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce) {
+  .asi-autorizaciones .asi-cargando{animation:none}
+}

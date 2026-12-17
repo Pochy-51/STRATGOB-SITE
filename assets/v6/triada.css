@@ -1,0 +1,218 @@
+/* ============================================================================
+   V6.0 · Tríada — capa de cobertura (directorio + Ctrl K)
+   Solo presentación: no modifica datos ni contratos de API.
+   ============================================================================ */
+
+.gestion-triada-velo{
+  position:fixed; inset:0; z-index:9000; background:rgba(11,37,69,.55);
+  display:flex; align-items:flex-start; justify-content:center;
+  padding:6vh 20px 20px; -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+}
+.gestion-triada-velo[hidden]{display:none}
+
+.gestion-triada{
+  width:min(1120px,100%); max-height:84vh; display:flex; flex-direction:column;
+  background:#fff; border-radius:14px; overflow:hidden;
+  box-shadow:0 24px 60px rgba(11,37,69,.35);
+  font-family:"Segoe UI",system-ui,sans-serif; color:#0f172a;
+}
+
+/* cabecera con el buscador */
+.gestion-triada-cab{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #e2e8f0}
+.gestion-triada-cab .lupa{font-size:15px;color:#5b6b80}
+.gestion-triada-buscar{
+  flex:1;border:0;outline:0;font-size:15px;font-family:inherit;color:#0f172a;background:transparent;
+}
+.gestion-triada-buscar::placeholder{color:#5b6b80}
+.gestion-triada-kbd{display:flex;gap:4px}
+.gestion-triada-kbd span{
+  font-size:10px;font-weight:800;color:#5b6b80;background:#f8fafc;border:1px solid #e2e8f0;
+  border-bottom-width:2px;border-radius:5px;padding:2px 6px
+}
+.gestion-triada-cerrar{
+  border:0;background:#f1f5f9;color:#475569;border-radius:7px;font-size:12px;font-weight:700;
+  padding:6px 10px;cursor:pointer;font-family:inherit
+}
+.gestion-triada-cerrar:hover{background:#e2e8f0}
+
+/* resumen de cobertura */
+.gestion-triada-resumen{
+  display:flex;align-items:center;gap:14px;padding:9px 18px;background:#0b2545;color:#e2e8f0;
+  font-size:11.5px
+}
+.gestion-triada-resumen b{color:#86efac;font-size:13px;font-weight:800}
+.gestion-triada-resumen .sep{opacity:.35}
+.gestion-triada-resumen .der{margin-left:auto;color:#93c5fd;font-weight:700}
+
+/* cuerpo en columnas por grupo */
+.gestion-triada-cuerpo{
+  overflow:auto;padding:16px 18px 20px;
+  columns:4; column-gap:16px;
+}
+.gestion-triada-grupo{break-inside:avoid;margin-bottom:16px}
+.gestion-triada-grupo h4{
+  margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;
+  color:#5b6b80;display:flex;align-items:center;gap:6px
+}
+.gestion-triada-grupo h4 .n{
+  font-size:9.5px;font-weight:800;color:#0a7abf;background:#eff6ff;border-radius:999px;padding:1px 7px
+}
+.gestion-triada-item{
+  display:flex;align-items:baseline;gap:7px;width:100%;text-align:left;border:0;background:transparent;
+  font-family:inherit;font-size:12px;color:#334155;padding:4px 6px;border-radius:6px;cursor:pointer;
+  line-height:1.35
+}
+.gestion-triada-item:hover,.gestion-triada-item.sel{background:#eff6ff;color:#00529b}
+.gestion-triada-item .punto{width:5px;height:5px;border-radius:50%;background:#cbd5e1;flex:0 0 auto;position:relative;top:-2px}
+.gestion-triada-item.ok .punto{background:#059669}
+.gestion-triada-item.n3 .punto{background:#5b6b80}
+.gestion-triada-item.retirada{color:#5b6b80;text-decoration:line-through;cursor:default}
+.gestion-triada-item.retirada .punto{background:#e30613}
+.gestion-triada-item .tag{
+  margin-left:auto;font-size:9px;font-weight:800;color:#5b6b80;letter-spacing:.4px
+}
+.gestion-triada-vacio{padding:34px 18px;text-align:center;color:#5b6b80;font-size:13px}
+
+/* pie */
+.gestion-triada-pie{
+  display:flex;align-items:center;gap:14px;padding:9px 18px;border-top:1px solid #e2e8f0;
+  font-size:10.5px;color:#5b6b80;background:#f8fafc
+}
+.gestion-triada-pie .llave{display:flex;align-items:center;gap:5px}
+
+/* botón de apertura en la barra superior */
+.gestion-triada-btn{
+  display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:7px;
+  border:1px solid #e2e8f0;background:#fff;color:#475569;font-size:11px;font-weight:700;
+  font-family:inherit;cursor:pointer
+}
+.gestion-triada-btn:hover{background:#f1f5f9;color:#00529b}
+.gestion-triada-btn kbd{
+  font-size:9px;font-weight:800;color:#475569;border:1px solid #e2e8f0;border-radius:4px;padding:0 4px
+}
+
+@media (max-width:1200px){.gestion-triada-cuerpo{columns:3}}
+@media (max-width:900px){.gestion-triada-cuerpo{columns:2}}
+@media (max-width:620px){.gestion-triada-cuerpo{columns:1}}
+@media print{.gestion-triada-velo{display:none !important}}
+
+/* ============================================================================
+   Capa 1 · rail de 9 propósitos (sustituye al rail de la V5.1 con bandera on)
+   ============================================================================ */
+.gestion-rail-triada{
+  display:flex; flex-direction:column; gap:1px; padding:4px 8px 12px;
+  max-height:calc(100vh - 190px); overflow-y:auto; overflow-x:hidden;
+  scrollbar-width:thin;
+}
+.gestion-rail-triada::-webkit-scrollbar{width:6px}
+.gestion-rail-triada::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+
+.rt-item{
+  display:flex; align-items:center; gap:9px; padding:8px 9px; border-radius:8px;
+  color:#cbd5e1; text-decoration:none; font-size:12px; font-weight:600; line-height:1.2;
+}
+.rt-item:hover{background:rgba(255,255,255,.08); color:#fff}
+.rt-item.act{background:#0a7abf; color:#fff}
+.rt-item .ic{font-size:13px; width:16px; text-align:center; flex:0 0 auto}
+.rt-item .tx{min-width:0}
+.rt-item .rt-sub{display:block; font-size:9.5px; font-weight:500; opacity:.75;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rt-item.rt-retomar{border:1px dashed rgba(147,197,253,.35)}
+
+.rt-sep{
+  font-size:8.5px; font-weight:800; letter-spacing:1.1px; text-transform:uppercase;
+  color:#5d80a6; padding:12px 9px 5px;
+}
+
+.rt-grupo{margin-bottom:1px}
+.rt-cab{
+  display:flex; align-items:center; gap:8px; width:100%; padding:7px 9px; border:0;
+  background:transparent; color:#cbd5e1; font-family:inherit; font-size:12px; font-weight:600;
+  border-radius:8px; cursor:pointer; text-align:left;
+}
+.rt-cab:hover{background:rgba(255,255,255,.08); color:#fff}
+.rt-grupo.abierto > .rt-cab{background:rgba(255,255,255,.10); color:#fff}
+.rt-cab .rt-n{
+  font-size:9px; font-weight:800; color:#93c5fd; background:rgba(147,197,253,.14);
+  border-radius:999px; padding:1px 6px; flex:0 0 auto; min-width:18px; text-align:center;
+}
+.rt-cab .rt-g{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rt-cab .rt-flecha{font-size:11px; opacity:.6; transition:transform .16s ease}
+.rt-grupo.abierto > .rt-cab .rt-flecha{transform:rotate(90deg); opacity:1}
+
+.rt-lista{display:none; padding:2px 0 6px 12px; border-left:1px solid rgba(147,197,253,.16); margin-left:14px}
+.rt-grupo.abierto > .rt-lista{display:block}
+.rt-fn{
+  display:flex; align-items:center; gap:6px; padding:5px 7px; border-radius:6px;
+  color:#a9bbd0; text-decoration:none; font-size:11px; line-height:1.25;
+}
+.rt-fn:hover{background:rgba(255,255,255,.08); color:#fff}
+.rt-fn.act{background:#00529b; color:#fff; font-weight:700}
+.rt-fn .rt-fn-t{flex:1; min-width:0}
+.rt-fn .rt-fn-n{font-size:8px; font-weight:800; letter-spacing:.5px; opacity:1}
+
+.rt-pie{padding:12px 4px 0; margin-top:6px; border-top:1px solid rgba(147,197,253,.14)}
+.rt-btn{
+  display:flex; align-items:center; gap:7px; width:100%; padding:8px 9px; border-radius:8px;
+  border:1px solid rgba(147,197,253,.3); background:rgba(255,255,255,.06); color:#e2e8f0;
+  font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer;
+}
+.rt-btn:hover{background:rgba(255,255,255,.13); color:#fff}
+.rt-btn .ic{font-size:12px}
+.rt-btn kbd{
+  margin-left:auto; font-size:8.5px; font-weight:800; color:#93c5fd;
+  border:1px solid rgba(147,197,253,.35); border-radius:4px; padding:1px 5px;
+}
+
+/* Señal de trabajo pendiente por propósito (dato del propio producto) */
+.rt-senal{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:16px; height:16px; padding:0 5px; border-radius:999px;
+  background:#E30613; color:#fff; font-size:9px; font-weight:800;
+  letter-spacing:.2px; flex:0 0 auto; line-height:1;
+}
+.rt-item .rt-senal{margin-left:auto}
+
+/* Subnivel del rail: funciones que cuelgan de una entrada del grupo */
+.rt-sub{margin-top:4px;border-top:1px dashed rgba(148,163,184,.3)}
+.rt-sub-cab{display:flex;align-items:center;gap:7px;width:100%;background:none;border:0;
+  padding:7px 9px 7px 4px;cursor:pointer;font-family:inherit;text-align:left;color:#cbd5e1}
+.rt-sub-cab:hover{color:#fff}
+.rt-sub-cab .rt-flecha{font-size:12px;transition:transform .15s;flex:0 0 auto}
+.rt-sub.abierto > .rt-sub-cab .rt-flecha{transform:rotate(90deg)}
+.rt-sub-cab .rt-sub-t{font-size:10.5px;font-weight:700;letter-spacing:.2px;flex:1;min-width:0}
+.rt-sub-cab .rt-n{background:rgba(148,163,184,.22);color:#e2e8f0;font-size:9px;
+  font-weight:800;border-radius:999px;padding:1px 6px;flex:0 0 auto}
+.rt-sub-lista{display:none;padding-left:7px}
+.rt-sub.abierto > .rt-sub-lista{display:block}
+.rt-sub-lista .rt-fn{font-size:10.5px;padding-top:4px;padding-bottom:4px}
+@media print{.rt-sub{display:none !important}}
+
+
+/* ============================================================================
+   Capa 3 · órbita del objeto (banda sobre la pantalla existente)
+   ============================================================================ */
+.gestion-orbita{
+  display:flex; align-items:center; gap:4px; flex-wrap:wrap;
+  background:#fff; border:1px solid #e2e8f0; border-radius:10px;
+  padding:7px 10px; margin-bottom:14px; box-shadow:0 1px 3px rgba(15,23,42,.06);
+  font-family:"Segoe UI","Segoe UI",system-ui,sans-serif;
+}
+.gestion-orbita .gestion-orbita-etq{
+  font-size:8.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase;
+  color:#5b6b80; margin:0 8px 0 2px;
+}
+.gestion-orbita a{
+  font-size:11.5px; font-weight:700; color:#475569; text-decoration:none;
+  padding:5px 11px; border-radius:7px;
+}
+.gestion-orbita a:hover{background:#f1f5f9; color:#00529B}
+.gestion-orbita a.on{background:#00529B; color:#fff}
+.gestion-orbita .gestion-orbita-up{margin-left:auto; font-size:10.5px; color:#5b6b80; max-width:46%}
+.gestion-orbita .gestion-orbita-up a{color:#00529B; font-weight:700; text-decoration:none; padding:0}
+.gestion-orbita .gestion-orbita-up a:hover{text-decoration:underline; background:none}
+.gestion-orbita .gestion-orbita-sin{color:#5b6b80; font-weight:700}
+@media print{.gestion-orbita{display:none !important}}
+
+
+

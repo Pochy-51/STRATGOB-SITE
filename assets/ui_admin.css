@@ -1,0 +1,1289 @@
+/* ============================================================================
+   UI de administración, IA e integraciones · task-78 (V6.1)
+   Capa de presentación propia de las páginas admin_* / agentes_ia / asistente.
+
+   · No reemplaza el sistema de diseño global (shell.css / asistente.css): lo
+     complementa y moderniza el contenido de estas pantallas.
+   · Todo está acotado a `body.uia-admin`, de modo que ningún otro grupo de
+     páginas se ve afectado.
+   · Piezas nuevas: hero de página, subnavegación, tarjetas, formularios en
+     secciones, tablas, KPIs, estados vacío/carga, guía de primeros pasos,
+     consolas y barras de acciones.
+   ========================================================================== */
+
+body.uia-admin {
+  --uia-azul: #003a70;
+  --uia-azul-2: #00529b;
+  --uia-azul-3: #0a7abf;
+  --uia-oro: #b58b2a;
+  --uia-fondo: #f4f7fb;
+  --uia-superficie: #ffffff;
+  --uia-superficie-2: #f8fbff;
+  --uia-borde: #d9e3ef;
+  --uia-borde-suave: #e8eef6;
+  --uia-tinta: #12233a;
+  --uia-suave: #5b6b82;
+  --uia-ok: #166534;
+  --uia-ok-bg: #e9f7ef;
+  --uia-aviso: #92400e;
+  --uia-aviso-bg: #fdf3e7;
+  --uia-error: #991b1b;
+  --uia-error-bg: #fdecec;
+  --uia-info-bg: #eaf2fb;
+  --uia-radio: 14px;
+  --uia-radio-sm: 10px;
+  --uia-sombra: 0 10px 30px -18px rgba(0, 30, 60, .35);
+  --uia-sombra-alta: 0 18px 44px -22px rgba(0, 30, 60, .45);
+  --uia-anillo: 0 0 0 3px rgba(10, 122, 191, .22);
+}
+
+/* --------------------------------------------------------------------------
+   1. Estructura general
+   -------------------------------------------------------------------------- */
+body.uia-admin .asi-contenedor,
+body.uia-admin .ia-wrap,
+body.uia-admin main.uia-main {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 20px 56px;
+}
+
+body.uia-admin main > .card,
+body.uia-admin .asi-panel,
+body.uia-admin .ia-card {
+  border: 1px solid var(--uia-borde);
+  border-radius: var(--uia-radio);
+  box-shadow: var(--uia-sombra);
+  background: var(--uia-superficie);
+  overflow: hidden;
+}
+
+body.uia-admin .asi-panel + .asi-panel,
+body.uia-admin .ia-card + .ia-card {
+  margin-top: 16px;
+}
+
+body.uia-admin .asi-panel-cabecera,
+body.uia-admin .ia-card h2,
+body.uia-admin .card-h {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--uia-borde-suave);
+  background: linear-gradient(180deg, #fbfdff, #f6f9fd);
+}
+
+body.uia-admin .asi-panel-cabecera h2,
+body.uia-admin .ia-card h2,
+body.uia-admin .card-h h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: .1px;
+  color: var(--uia-azul);
+}
+
+body.uia-admin .asi-panel-cuerpo,
+body.uia-admin .ia-body,
+body.uia-admin .card-b {
+  padding: 18px;
+}
+
+body.uia-admin .ia-card h2 { padding: 14px 18px; }
+
+/* Cabecera de página de las vistas del asistente/integraciones. */
+body.uia-admin .asi-cabecera {
+  background: linear-gradient(112deg, #002b55, #003a70 58%, #0a5c96);
+  padding: 16px 22px;
+  box-shadow: 0 12px 30px -18px rgba(0, 30, 60, .55);
+}
+body.uia-admin .asi-cabecera h1 { font-size: clamp(18px, 1.4vw + 12px, 22px); letter-spacing: .2px; }
+body.uia-admin .asi-cabecera p { font-size: 12.5px; opacity: .82; max-width: 78ch; }
+body.uia-admin .asi-nav a,
+body.uia-admin .asi-nav button {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .28);
+  font-size: 13px;
+  padding: 6px 13px;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+body.uia-admin .asi-nav a:hover,
+body.uia-admin .asi-nav button:hover {
+  background: rgba(255, 255, 255, .22);
+  border-color: rgba(255, 255, 255, .5);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero de página (páginas de la familia "shell")
+   -------------------------------------------------------------------------- */
+.uia-hero {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 22px 24px;
+  border-radius: var(--uia-radio);
+  border: 1px solid rgba(255, 255, 255, .12);
+  background:
+    radial-gradient(900px 220px at 12% -30%, rgba(10, 122, 191, .55), transparent 62%),
+    linear-gradient(112deg, #002b55, #003a70 58%, #0a5c96);
+  color: #fff;
+  box-shadow: var(--uia-sombra-alta);
+  overflow: hidden;
+}
+.uia-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -60px -90px auto;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(181, 139, 42, .3), transparent 65%);
+  pointer-events: none;
+}
+.uia-hero .uia-migas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .72);
+  margin-bottom: 8px;
+}
+.uia-migas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .78);
+  margin-bottom: 8px;
+}
+.uia-migas a,
+.uia-hero .uia-migas a { color: #dbeafe; text-decoration: none; }
+.uia-migas a:hover,
+.uia-hero .uia-migas a:hover { text-decoration: underline; }
+.uia-migas .sep,
+.uia-hero .uia-migas .sep { opacity: .5; }
+.uia-hero h1,
+.uia-hero h2 {
+  margin: 0;
+  font-size: clamp(21px, 1.5vw + 13px, 27px);
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+.uia-hero p.uia-lema {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .86);
+  max-width: 88ch;
+}
+.uia-hero .uia-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.uia-hero .uia-badges .uia-chip { background: rgba(255, 255, 255, .14); color: #eaf4ff; border-color: rgba(255, 255, 255, .26); }
+.uia-hero .uia-acciones-hero { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.uia-hero .uia-cuerpo-hero { display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+.uia-hero .uia-cuerpo-hero > div:first-child { min-width: 0; flex: 1 1 420px; }
+
+/* Subnavegación de secciones (anclas internas). */
+.uia-subnav {
+  position: sticky;
+  top: 8px;
+  z-index: 40;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px;
+  margin: 0 0 16px;
+  border: 1px solid var(--uia-borde);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--uia-sombra);
+}
+.uia-subnav a {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #33465a;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.uia-subnav a:hover { background: var(--uia-info-bg); color: var(--uia-azul); border-color: #cfe0f2; }
+
+/* --------------------------------------------------------------------------
+   3. KPIs
+   -------------------------------------------------------------------------- */
+.uia-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.uia-kpi {
+  position: relative;
+  padding: 14px 16px;
+  border: 1px solid var(--uia-borde);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #fafdff);
+  box-shadow: var(--uia-sombra);
+}
+.uia-kpi .uia-kpi-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--uia-suave);
+}
+.uia-kpi .uia-kpi-valor {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--uia-azul);
+  font-variant-numeric: tabular-nums;
+}
+.uia-kpi .uia-kpi-detalle { margin-top: 5px; font-size: 11.5px; color: var(--uia-suave); line-height: 1.4; }
+.uia-kpi.uia-kpi--ok .uia-kpi-valor { color: var(--uia-ok); }
+.uia-kpi.uia-kpi--aviso .uia-kpi-valor { color: var(--uia-aviso); }
+.uia-kpi.uia-kpi--error .uia-kpi-valor { color: var(--uia-error); }
+.uia-kpi--acento { border-top: 3px solid var(--uia-azul-3); }
+
+/* KPIs existentes (.ia-kpi, .kpi) con la misma lectura visual. */
+body.uia-admin .ia-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+body.uia-admin .ia-kpi,
+body.uia-admin .kpi {
+  padding: 13px 15px;
+  border: 1px solid var(--uia-borde);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #fafdff);
+  box-shadow: var(--uia-sombra);
+}
+body.uia-admin .ia-kpi b,
+body.uia-admin .kpi .v {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--uia-azul);
+  font-variant-numeric: tabular-nums;
+}
+body.uia-admin .ia-kpi span,
+body.uia-admin .kpi .l {
+  margin-top: 4px;
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--uia-suave);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   4. Tarjetas y secciones
+   -------------------------------------------------------------------------- */
+.uia-card {
+  border: 1px solid var(--uia-borde);
+  border-radius: var(--uia-radio);
+  background: var(--uia-superficie);
+  box-shadow: var(--uia-sombra);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.uia-card-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--uia-borde-suave);
+  background: linear-gradient(180deg, #fbfdff, #f6f9fd);
+}
+.uia-card-cabecera .uia-titulo { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--uia-azul); }
+.uia-card-cabecera .uia-sub { margin: 3px 0 0; font-size: 12px; color: var(--uia-suave); }
+.uia-card-cabecera .uia-acciones { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.uia-card-cuerpo { padding: 18px; }
+.uia-card-cuerpo.uia-sin-relleno { padding: 0; }
+.uia-card-pie { padding: 12px 18px; border-top: 1px solid var(--uia-borde-suave); background: #fbfdff; color: var(--uia-suave); font-size: 11.5px; }
+
+.uia-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--uia-azul-2);
+}
+.uia-eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--uia-oro); display: inline-block; }
+
+/* --------------------------------------------------------------------------
+   5. Formularios
+   -------------------------------------------------------------------------- */
+body.uia-admin label { color: #33465a; }
+body.uia-admin input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.uia-admin select,
+body.uia-admin textarea {
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--uia-borde);
+  border-radius: var(--uia-radio-sm);
+  background: #fff;
+  color: var(--uia-tinta);
+  font: inherit;
+  font-size: 13.5px;
+  width: 100%;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+body.uia-admin input:focus,
+body.uia-admin select:focus,
+body.uia-admin textarea:focus {
+  outline: none;
+  border-color: var(--uia-azul-3);
+  box-shadow: var(--uia-anillo);
+}
+body.uia-admin input[disabled],
+body.uia-admin select[disabled],
+body.uia-admin textarea[disabled] { background: #f1f5f9; color: #5b6b80; cursor: not-allowed; }
+body.uia-admin textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+body.uia-admin input[type="checkbox"],
+body.uia-admin input[type="radio"] { accent-color: var(--uia-azul-2); width: 16px; height: 16px; }
+
+.uia-form-seccion { margin: 0 0 20px; padding: 0; border: 0; }
+.uia-form-seccion > legend,
+.uia-form-seccion > .uia-legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 0 0 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--uia-borde-suave);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--uia-azul);
+}
+.uia-form-seccion > .uia-hint { margin: -4px 0 12px; }
+.uia-campos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.uia-campos.uia-campos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.uia-campo { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.uia-campo.uia-ancho { grid-column: 1 / -1; }
+.uia-campo > label,
+.uia-campo > .uia-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #33465a;
+}
+.uia-campo .uia-obligatorio { color: var(--uia-error); margin-left: 2px; }
+.uia-hint { font-size: 11.5px; line-height: 1.45; color: var(--uia-suave); }
+.uia-hint code,
+.uia-aviso code { background: #fff; border: 1px solid var(--uia-borde); border-radius: 5px; padding: 0 5px; font-size: 12px; }
+.uia-campo-error { font-size: 11.5px; font-weight: 700; color: var(--uia-error); }
+.uia-campo.uia-invalido input,
+.uia-campo.uia-invalido select,
+.uia-campo.uia-invalido textarea { border-color: #dc8b8b; box-shadow: 0 0 0 3px rgba(153, 27, 27, .12); }
+
+/* Casillas con apariencia de tarjeta. */
+.uia-check-tarjeta {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--uia-borde);
+  border-radius: var(--uia-radio-sm);
+  background: var(--uia-superficie-2);
+  font-size: 12.5px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.uia-check-tarjeta:hover { border-color: #93b8dc; background: #f3f9ff; }
+.uia-check-tarjeta input { margin-top: 1px; flex: 0 0 auto; }
+.uia-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+
+/* Barra de acciones fija al pie de una tarjeta / formulario. */
+.uia-barra-acciones {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px -18px -18px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--uia-borde);
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(6px);
+}
+/* Si la barra no cierra su contenedor (hay contenido después), se comporta
+   como una fila de acciones normal para no tapar tablas ni listas. */
+body.uia-admin .asi-panel-cuerpo > .uia-barra-acciones:not(:last-child),
+body.uia-admin .uia-card-cuerpo > .uia-barra-acciones:not(:last-child),
+body.uia-admin .ia-body > .uia-barra-acciones:not(:last-child),
+body.uia-admin .card-b > .uia-barra-acciones:not(:last-child) {
+  position: static;
+  margin: 14px 0 8px;
+  padding: 0;
+  border-top: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.uia-barra-acciones .uia-separador { flex: 1 1 auto; }
+.uia-contador-cambios {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--uia-aviso);
+}
+.uia-contador-cambios.visible { display: inline-flex; }
+
+/* --------------------------------------------------------------------------
+   6. Botones
+   -------------------------------------------------------------------------- */
+body.uia-admin .btn,
+body.uia-admin .asi-boton,
+body.uia-admin .ia-btn,
+body.uia-admin .fw-btn,
+body.uia-admin .sy-btn,
+body.uia-admin .a12-bot,
+.uia-admin .uia-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: var(--uia-radio-sm);
+  font: 700 13px/1.15 "Segoe UI", Roboto, Arial, sans-serif;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform .12s ease, box-shadow .15s ease, background .15s ease;
+  text-decoration: none;
+}
+body.uia-admin .btn,
+body.uia-admin .asi-boton,
+body.uia-admin .ia-btn,
+body.uia-admin .uia-btn--primario {
+  background: linear-gradient(180deg, #00529b, #003a70);
+  color: #fff;
+  box-shadow: 0 8px 18px -12px rgba(0, 82, 155, .9);
+}
+body.uia-admin .btn:hover,
+body.uia-admin .asi-boton:hover,
+body.uia-admin .ia-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgba(0, 82, 155, .95); }
+body.uia-admin .btn:active,
+body.uia-admin .asi-boton:active { transform: translateY(0); }
+body.uia-admin .btn.gris,
+body.uia-admin .asi-boton.secundario,
+body.uia-admin .ia-btn.sec,
+body.uia-admin .fw-btn,
+body.uia-admin .sy-btn,
+body.uia-admin .a12-bot,
+.uia-admin .uia-btn--sec {
+  background: #fff;
+  color: var(--uia-azul);
+  border-color: var(--uia-borde);
+  box-shadow: none;
+}
+body.uia-admin .btn.gris:hover,
+body.uia-admin .asi-boton.secundario:hover,
+body.uia-admin .fw-btn:hover,
+body.uia-admin .sy-btn:hover { background: var(--uia-info-bg); border-color: #9cc3e2; }
+body.uia-admin .btn.rojo,
+body.uia-admin .ia-btn.ia-peligro,
+body.uia-admin .asi-boton.peligro,
+body.uia-admin .uia-btn--peligro {
+  background: linear-gradient(180deg, #c22b3a, #9f1239);
+  color: #fff;
+  border-color: transparent;
+}
+body.uia-admin .btn.mini,
+body.uia-admin .btn-h,
+body.uia-admin .asi-boton.pequeno,
+body.uia-admin .fw-btn.pequeno,
+.uia-admin .uia-btn--mini { min-height: 32px; padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+body.uia-admin button:disabled,
+body.uia-admin .btn:disabled,
+body.uia-admin .asi-boton:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+body.uia-admin :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.uia-admin :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #f2b23c;
+  outline-offset: 2px;
+}
+.uia-btn-cargando::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: uia-giro .8s linear infinite;
+}
+@keyframes uia-giro { to { transform: rotate(360deg); } }
+
+/* --------------------------------------------------------------------------
+   7. Barra de herramientas y buscador
+   -------------------------------------------------------------------------- */
+.uia-toolbar {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--uia-borde-suave);
+  background: #fbfdff;
+}
+.uia-toolbar .uia-separador { flex: 1 1 auto; }
+body.uia-admin .uia-toolbar select,
+body.uia-admin .uia-toolbar input:not([type="checkbox"]) {
+  min-height: 38px;
+  width: auto;
+  min-width: 170px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  flex: 0 0 auto;
+}
+.uia-buscador { position: relative; display: inline-flex; align-items: center; flex: 0 1 auto; }
+body.uia-admin .uia-toolbar .uia-buscador { flex: 0 0 auto; }
+body.uia-admin .uia-buscador input { padding-left: 34px !important; width: 280px; min-width: 200px; }
+.uia-buscador::before {
+  content: "⌕";
+  position: absolute;
+  left: 11px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--uia-suave);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. Tablas
+   -------------------------------------------------------------------------- */
+.uia-tabla-scroll {
+  width: 100%;
+  overflow: auto;
+  max-height: min(66vh, 640px);
+  border: 1px solid var(--uia-borde-suave);
+  border-radius: 12px;
+  background: #fff;
+}
+body.uia-admin table { width: 100%; border-collapse: separate; border-spacing: 0; }
+body.uia-admin .ia-tabla,
+body.uia-admin .asi-tabla,
+body.uia-admin .fw-tabla,
+body.uia-admin .a12-tabla,
+body.uia-admin .sy-tab,
+body.uia-admin .mx,
+body.uia-admin .table,
+.uia-admin .uia-tabla {
+  font-size: 12.5px;
+}
+body.uia-admin .ia-tabla th,
+body.uia-admin .asi-tabla th,
+body.uia-admin .fw-tabla th,
+body.uia-admin .a12-tabla th,
+body.uia-admin .sy-tab th,
+body.uia-admin .mx th,
+body.uia-admin .table th,
+.uia-admin .uia-tabla th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 12px;
+  background: #f1f6fb;
+  color: var(--uia-azul);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: 1px solid var(--uia-borde);
+}
+body.uia-admin .ia-tabla td,
+body.uia-admin .asi-tabla td,
+body.uia-admin .fw-tabla td,
+body.uia-admin .a12-tabla td,
+body.uia-admin .sy-tab td,
+body.uia-admin .mx td,
+body.uia-admin .table td,
+.uia-admin .uia-tabla td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--uia-borde-suave);
+  vertical-align: middle;
+}
+body.uia-admin .ia-tabla tbody tr:hover,
+body.uia-admin .asi-tabla tbody tr:hover,
+body.uia-admin .fw-tabla tbody tr:hover,
+body.uia-admin .a12-tabla tbody tr:hover,
+body.uia-admin .sy-tab tbody tr:hover,
+body.uia-admin .mx tbody tr:hover,
+body.uia-admin .table tbody tr:hover,
+.uia-admin .uia-tabla tbody tr:hover { background: #f5faff; }
+body.uia-admin .ia-tabla tbody tr:last-child td,
+body.uia-admin .asi-tabla tbody tr:last-child td,
+body.uia-admin .mx tbody tr:last-child td { border-bottom: 0; }
+body.uia-admin .ia-tabla input,
+body.uia-admin .ia-tabla select,
+body.uia-admin .ia-tabla textarea { min-height: 32px; padding: 5px 8px; font-size: 12px; }
+body.uia-admin .ia-tabla textarea { min-height: 58px; }
+body.uia-admin .ia-scroll { max-height: min(66vh, 640px); overflow: auto; border: 1px solid var(--uia-borde); border-radius: 12px; }
+
+/* Celda de identidad (código + nombre + detalle). */
+.uia-celda-id .uia-codigo,
+.uia-celda-id .uia-nombre,
+.uia-celda-id .uia-detalle { display: block; }
+.uia-celda-id .uia-codigo { font-family: Consolas, "Courier New", monospace; font-weight: 800; color: var(--uia-azul-2); font-size: 11.5px; letter-spacing: .02em; }
+.uia-celda-id .uia-nombre { font-weight: 700; color: var(--uia-tinta); margin-top: 1px; }
+.uia-celda-id .uia-detalle { font-size: 11px; color: var(--uia-suave); margin-top: 1px; }
+
+/* --------------------------------------------------------------------------
+   9. Chips, píldoras y etiquetas de estado
+   -------------------------------------------------------------------------- */
+.uia-chip,
+body.uia-admin .ia-chip,
+body.uia-admin .a12-chip,
+body.uia-admin .pill,
+body.uia-admin .asi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--uia-borde);
+  background: #eef4fb;
+  color: #14507e;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+body.uia-admin .ia-chip.ok,
+body.uia-admin .pill.on,
+body.uia-admin .asi-badge.verde,
+body.uia-admin .a12-chip.verde,
+.uia-admin .uia-chip--ok { background: var(--uia-ok-bg); color: var(--uia-ok); border-color: #bfe3cd; }
+body.uia-admin .ia-chip.pend,
+body.uia-admin .asi-badge.ambar,
+body.uia-admin .a12-chip.ambar,
+.uia-admin .uia-chip--aviso { background: var(--uia-aviso-bg); color: var(--uia-aviso); border-color: #f0d3a8; }
+body.uia-admin .ia-chip.err,
+body.uia-admin .pill.off,
+body.uia-admin .a12-chip.rojo,
+.uia-admin .uia-chip--error { background: var(--uia-error-bg); color: var(--uia-error); border-color: #f2c4c4; }
+.uia-admin .uia-chip--info { background: var(--uia-info-bg); color: #0a4a7d; border-color: #cfe0f2; }
+body.uia-admin .a12-chip.azul { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+body.uia-admin .a12-chip.gris { background: #eef2f7; color: #334155; border-color: #dbe3ec; }
+.uia-punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   10. Avisos y guías
+   -------------------------------------------------------------------------- */
+.uia-aviso,
+body.uia-admin .asi-aviso,
+body.uia-admin .fw-aviso,
+body.uia-admin .sy-aviso {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px 14px;
+  border: 1px solid #cfe0f2;
+  border-left: 4px solid var(--uia-azul-3);
+  border-radius: var(--uia-radio-sm);
+  background: var(--uia-info-bg);
+  color: #123f66;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+body.uia-admin .asi-aviso.ok,
+body.uia-admin .uia-aviso--ok { border-left-color: var(--uia-ok); background: var(--uia-ok-bg); color: #14532d; border-color: #bfe3cd; }
+body.uia-admin .asi-aviso.error,
+body.uia-admin .fw-aviso.fw-error,
+body.uia-admin .sy-aviso.sy-error,
+body.uia-admin .uia-aviso--error { border-left-color: var(--uia-error); background: var(--uia-error-bg); color: #7a2d17; border-color: #f2c4c4; }
+body.uia-admin .fw-aviso { display: block; margin-bottom: 14px; }
+body.uia-admin .ia-aviso { font-size: 12px; color: var(--uia-suave); line-height: 1.55; }
+.uia-aviso--aviso { border-left-color: var(--uia-oro); background: var(--uia-aviso-bg); color: #6b3f08; border-color: #f0d3a8; }
+.uia-aviso .uia-aviso-icono { flex: 0 0 auto; font-size: 15px; line-height: 1.3; }
+
+/* --------------------------------------------------------------------------
+   11. Estados vacíos, carga y esqueletos
+   -------------------------------------------------------------------------- */
+.uia-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 30px 20px;
+  text-align: center;
+  border: 1px dashed #c6d7e8;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fbfdff, #f6faff);
+  color: var(--uia-suave);
+}
+.uia-vacio .uia-vacio-icono {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #eaf2fb;
+  color: var(--uia-azul-2);
+  font-size: 19px;
+}
+.uia-vacio .uia-vacio-titulo { font-size: 13.5px; font-weight: 800; color: #33465a; }
+.uia-vacio .uia-vacio-detalle { font-size: 12px; max-width: 60ch; line-height: 1.55; }
+.uia-vacio .uia-vacio-acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+body.uia-admin .empty,
+body.uia-admin .asi-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 26px 18px;
+  text-align: center;
+  color: var(--uia-suave);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.uia-esqueleto {
+  position: relative;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #e9f0f7;
+  height: 13px;
+}
+.uia-esqueleto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent);
+  animation: uia-brillo 1.35s infinite;
+}
+@keyframes uia-brillo { 100% { transform: translateX(100%); } }
+.uia-esqueleto--fila { display: grid; grid-template-columns: 1.2fr 1fr 1fr .7fr; gap: 14px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--uia-borde-suave); }
+.uia-esqueleto--fila .uia-esqueleto:nth-child(2) { width: 80%; }
+.uia-esqueleto--fila .uia-esqueleto:nth-child(3) { width: 65%; }
+.uia-esqueleto--fila .uia-esqueleto:nth-child(4) { width: 45%; }
+.uia-esqueleto--kpi { height: 76px; border-radius: 12px; }
+.uia-esqueleto-bloque { display: grid; gap: 10px; padding: 6px 0; }
+
+.uia-cargando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 22px 14px;
+  color: var(--uia-suave);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.uia-cargando::before,
+body.uia-admin .asi-cargando {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid #c9dcf0;
+  border-top-color: var(--uia-azul-2);
+  border-radius: 50%;
+  animation: uia-giro .8s linear infinite;
+  flex: 0 0 auto;
+}
+[aria-busy="true"] { cursor: progress; }
+
+/* --------------------------------------------------------------------------
+   12. Guía de primeros pasos (onboarding)
+   -------------------------------------------------------------------------- */
+.uia-onb {
+  margin: 0 0 16px;
+  border: 1px solid #cfe0f2;
+  border-left: 4px solid var(--uia-oro);
+  border-radius: 12px;
+  background: linear-gradient(120deg, #fffdf7, #ffffff 55%);
+  box-shadow: var(--uia-sombra);
+  overflow: hidden;
+}
+.uia-onb[hidden] { display: none !important; }
+.uia-onb-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #f1e2c0;
+}
+.uia-onb-icono {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: #fdf3e7;
+  color: #8a5a08;
+  font-size: 16px;
+}
+.uia-onb-cabecera h2,
+.uia-onb-cabecera h3 { margin: 0; font-size: 14px; font-weight: 800; color: #5a4520; }
+.uia-onb-cabecera p { margin: 3px 0 0; font-size: 12px; color: #6b5a38; line-height: 1.5; }
+.uia-onb-cerrar {
+  margin-left: auto;
+  border: 1px solid #e8d5a8;
+  background: #fff;
+  color: #6b4a10;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font: 700 11.5px/1.2 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+}
+.uia-onb-cerrar:hover { background: #fdf3e7; }
+.uia-onb-pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
+  padding: 14px 16px;
+  margin: 0;
+  list-style: none;
+  counter-reset: uia-paso;
+}
+.uia-onb-pasos li {
+  counter-increment: uia-paso;
+  position: relative;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid #eee2c6;
+  border-radius: var(--uia-radio-sm);
+  background: #fff;
+}
+.uia-onb-pasos li::before {
+  content: counter(uia-paso);
+  position: absolute;
+  left: 11px;
+  top: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fdf3e7;
+  border: 1px solid #eedaae;
+  color: #8a5a08;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.uia-onb-pasos b { display: block; font-size: 12.5px; color: #4b3a16; }
+.uia-onb-pasos span { display: block; margin-top: 2px; font-size: 11.5px; color: #6b5a38; line-height: 1.45; }
+.uia-onb-pasos a { font-size: 11.5px; font-weight: 700; color: #0a4a7d; }
+
+/* --------------------------------------------------------------------------
+   13. Consolas, pestañas, conectores e interruptores
+   -------------------------------------------------------------------------- */
+body.uia-admin .ia-pre,
+body.uia-admin .a12-pre,
+body.uia-admin .uia-consola {
+  background: #0b1b2e;
+  color: #dbeafe;
+  border: 1px solid #17334f;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font: 12px/1.6 Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 380px;
+  overflow: auto;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+body.uia-admin .ia-pre:focus-visible { outline: 3px solid #f2b23c; outline-offset: 2px; }
+.uia-consola-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--uia-suave);
+}
+
+body.uia-admin .ia-tabs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 7px;
+  margin: 16px 0;
+  border: 1px solid var(--uia-borde);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: var(--uia-sombra);
+}
+body.uia-admin .ia-tab {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font: 700 12.5px/1.2 "Segoe UI", Arial, sans-serif;
+  color: #42566e;
+  background: transparent;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+body.uia-admin .ia-tab:hover { background: var(--uia-info-bg); color: var(--uia-azul); }
+body.uia-admin .ia-tab.activo,
+body.uia-admin .ia-tab[aria-selected="true"] {
+  background: linear-gradient(180deg, #00529b, #003a70);
+  border-color: #003a70;
+  color: #fff;
+  box-shadow: 0 8px 18px -12px rgba(0, 82, 155, .9);
+}
+body.uia-admin .ia-panel { animation: uia-aparecer .22s ease-out; }
+@keyframes uia-aparecer { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+body.uia-admin .ptabs { gap: 8px; }
+body.uia-admin .ptab {
+  background: #fff;
+  border: 1px solid var(--uia-borde);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #33465a;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+body.uia-admin .ptab:hover { border-color: #93b8dc; background: #f7fbff; }
+body.uia-admin .ptab.on {
+  background: linear-gradient(180deg, #00529b, #003a70);
+  border-color: #003a70;
+  color: #fff;
+  box-shadow: 0 8px 18px -12px rgba(0, 82, 155, .9);
+}
+
+body.uia-admin .eco-card {
+  border: 1px solid var(--uia-borde);
+  border-radius: 12px;
+  padding: 16px;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  box-shadow: var(--uia-sombra);
+}
+body.uia-admin .eco-card h3 { font-size: 14.5px; font-weight: 800; color: var(--uia-azul); }
+body.uia-admin .eco-card .eco-sub { font-size: 12px; color: var(--uia-suave); margin: 2px 0 12px; }
+body.uia-admin .eco-card label { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; }
+body.uia-admin .eco-card input,
+body.uia-admin .eco-card select { min-height: 36px; font-size: 12.5px; }
+body.uia-admin .eco-card .eco-estado { float: right; padding: 3px 9px; font-size: 10px; border: 1px solid var(--uia-borde); }
+body.uia-admin .eco-card .eco-resultado { font-size: 12px; color: var(--uia-suave); }
+body.uia-admin .eco-btn {
+  border: 1px solid var(--uia-borde);
+  background: #fff;
+  color: var(--uia-azul);
+  border-radius: 8px;
+  min-height: 34px;
+  padding: 6px 12px;
+  font: 700 12px/1.2 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+}
+body.uia-admin .eco-btn:hover { background: var(--uia-info-bg); border-color: #9cc3e2; }
+body.uia-admin .eco-badge,
+body.uia-admin .asi-badge { font-weight: 800; }
+
+/* Interruptor de multiorganización. */
+body.uia-admin .track { width: 58px; height: 30px; border: 1px solid #c9d8e8; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .06); }
+body.uia-admin .track.on { background: linear-gradient(180deg, #1f9d55, #157347); border-color: #157347; }
+body.uia-admin .track .knob { width: 24px; height: 24px; top: 2px; left: 2px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+body.uia-admin .track.on .knob { transform: translateX(27px); }
+body.uia-admin .track:focus-visible { outline: 3px solid #f2b23c; outline-offset: 2px; }
+
+/* Modal (familia shell). */
+body.uia-admin .modal { border-radius: var(--uia-radio); box-shadow: 0 32px 80px -24px rgba(0, 20, 40, .55); }
+body.uia-admin .modal-h { background: linear-gradient(180deg, #fbfdff, #f6f9fd); }
+body.uia-admin .modal-h h3 { color: var(--uia-azul); font-size: 16px; }
+body.uia-admin .modal-f { background: #fbfdff; }
+
+/* --------------------------------------------------------------------------
+   14. Responsive y accesibilidad
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  body.uia-admin .ia-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  body.uia-admin .asi-rejilla { grid-template-columns: 1fr; }
+  .uia-campos,
+  .uia-campos.uia-campos--2 { grid-template-columns: 1fr; }
+  .uia-hero { padding: 18px; }
+  .uia-hero .uia-acciones-hero { margin-left: 0; }
+  body.uia-admin .sy-grid { grid-template-columns: 1fr; }
+  body.uia-admin .fw-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  body.uia-admin .asi-contenedor,
+  body.uia-admin .ia-wrap,
+  body.uia-admin main.uia-main { padding: 14px 12px 44px; }
+  .uia-kpis { grid-template-columns: 1fr 1fr; }
+  .uia-kpi .uia-kpi-valor { font-size: 22px; }
+  .uia-toolbar > * { flex: 1 1 100%; min-width: 0; }
+  body.uia-admin .uia-toolbar .uia-buscador { flex: 1 1 100%; width: 100%; }
+  body.uia-admin .uia-buscador input { width: 100% !important; min-width: 0; }
+  .uia-toolbar select,
+  .uia-toolbar input:not([type="checkbox"]) { width: 100%; }
+  .uia-buscador input { min-width: 0; width: 100%; }
+  body.uia-admin .fw-grid,
+  body.uia-admin .a12-grid,
+  body.uia-admin .eco-grid { grid-template-columns: 1fr; }
+  body.uia-admin .ia-kpis { grid-template-columns: 1fr 1fr; }
+  .uia-onb-pasos { grid-template-columns: 1fr; }
+  .uia-barra-acciones { position: static; margin: 14px -14px -14px; }
+  body.uia-admin .asi-cabecera { padding: 14px; }
+  body.uia-admin .asi-nav { gap: 6px; }
+  body.uia-admin .asi-nav a,
+  body.uia-admin .asi-nav button { padding: 5px 10px; font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.uia-admin .ia-panel,
+  .uia-esqueleto::after,
+  .uia-btn-cargando::after,
+  .uia-cargando::before,
+  body.uia-admin .asi-cargando { animation: none !important; }
+  .uia-hero::after { display: none; }
+}
+@media (forced-colors: active) {
+  .uia-esqueleto { background: Canvas; border: 1px solid CanvasText; }
+  .uia-kpi,
+  .uia-card,
+  .uia-onb { border: 1px solid CanvasText; }
+}
+/* --------------------------------------------------------------------------
+   16. Sincronización y mapeo (admin_sincronizacion)
+   -------------------------------------------------------------------------- */
+body.uia-admin .sy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 16px;
+  align-items: start;
+}
+body.uia-admin .sy-perfil {
+  border: 1px solid var(--uia-borde);
+  border-left: 3px solid var(--uia-azul-3);
+  border-radius: var(--uia-radio-sm);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: var(--uia-superficie-2);
+}
+body.uia-admin .sy-perfil h4 { margin: 0 0 4px; font-size: 13.5px; color: var(--uia-azul); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+body.uia-admin .sy-meta { font-size: 11.5px; color: var(--uia-suave); margin-bottom: 8px; line-height: 1.5; }
+body.uia-admin .sy-acciones { display: flex; gap: 7px; flex-wrap: wrap; }
+body.uia-admin .sy-nota { font-size: 12px; color: var(--uia-suave); line-height: 1.55; margin-top: 6px; }
+body.uia-admin table.sy-tab { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+body.uia-admin table.sy-tab td { padding: 8px 10px; }
+body.uia-admin table.sy-tab td code { font-size: 11px; word-break: break-all; }
+@media (max-width: 980px) {
+  body.uia-admin .sy-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body.uia-admin .sy-grid { gap: 12px; }
+}
+
+/* --------------------------------------------------------------------------
+   17. Legibilidad y micro-tipografía (auditoría 159 · H-05)
+   Ningún texto operativo por debajo de 11 px; ayudas y metadatos a 12 px.
+   -------------------------------------------------------------------------- */
+body.uia-admin .titulo-header {
+  font-size: 15.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+body.uia-admin table th,
+body.uia-admin .ia-tabla th,
+body.uia-admin .asi-tabla th,
+body.uia-admin .fw-tabla th,
+body.uia-admin .a12-tabla th,
+body.uia-admin .sy-tab th,
+body.uia-admin .mx th,
+body.uia-admin .table th,
+.uia-admin .uia-tabla th { font-size: 12px; letter-spacing: .04em; }
+body.uia-admin .ia-tabla td,
+body.uia-admin .asi-tabla td,
+body.uia-admin .fw-tabla td,
+body.uia-admin .a12-tabla td,
+body.uia-admin .sy-tab td,
+body.uia-admin .mx td,
+body.uia-admin .table td { font-size: 12.5px; }
+body.uia-admin .ia-campo label,
+body.uia-admin .fld label,
+body.uia-admin .eco-card label,
+body.uia-admin .fw-campo label,
+body.uia-admin .uia-campo > label,
+body.uia-admin .uia-campo > .uia-label { font-size: 12px; }
+body.uia-admin .ia-sub,
+body.uia-admin .fw-nota,
+body.uia-admin .sy-meta,
+body.uia-admin .asi-ayuda,
+body.uia-admin .uia-hint,
+body.uia-admin .uia-onb-pasos span,
+body.uia-admin .ia-aviso { font-size: 12px; }
+body.uia-admin .ia-chip,
+body.uia-admin .a12-chip,
+body.uia-admin .pill,
+body.uia-admin .asi-badge,
+body.uia-admin .chip,
+body.uia-admin .uia-chip,
+body.uia-admin .sec-tipo { font-size: 12px; }
+body.uia-admin .uia-kpi-etiqueta { font-size: 12px; }
+body.uia-admin .uia-kpi-detalle { font-size: 12px; }
+body.uia-admin .ia-tab { font-size: 13px; }
+body.uia-admin .ia-head p { font-size: 12.5px; }
+body.uia-admin .ia-hash { font-size: 11px; }
+body.uia-admin .ia-codigo,
+body.uia-admin .uia-celda-id .uia-codigo { font-size: 12px; }
+body.uia-admin .uia-celda-id .uia-detalle { font-size: 12px; }
+body.uia-admin .pbox { font-size: 12px; width: 28px; height: 24px; }
+body.uia-admin .ptab .n { font-size: 12px; }
+body.uia-admin .uia-contador-cambios { font-size: 12px; }
+body.uia-admin .asi-pie { font-size: 12px; }
+body.uia-admin .uia-migas,
+body.uia-admin .uia-hero .uia-migas { font-size: 12px; }
+body.uia-admin .asi-cargando,
+body.uia-admin .uia-cargando,
+body.uia-admin .empty,
+body.uia-admin .asi-vacio { font-size: 12.5px; }
+body.uia-admin .ia-pre,
+body.uia-admin .a12-pre,
+body.uia-admin .uia-consola { font-size: 12.5px; }
+body.uia-admin textarea,
+body.uia-admin select,
+body.uia-admin input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { font-size: 13.5px; }
+
+/* Componentes heredados de las consolas: mínimo 12 px. */
+body.uia-admin .fw-evi,
+body.uia-admin .fw-evi code,
+body.uia-admin .fw-evi strong,
+body.uia-admin .fw-card .l,
+body.uia-admin .fw-campo,
+body.uia-admin .fw-campo label,
+body.uia-admin .fw-nota,
+body.uia-admin .fw-tabla td,
+body.uia-admin .fw-tabla th { font-size: 12px; }
+body.uia-admin .a12-lista,
+body.uia-admin .a12-lista dt,
+body.uia-admin .a12-lista dd,
+body.uia-admin .a12-bloqueos,
+body.uia-admin .a12-form label,
+body.uia-admin .a12-resultado,
+body.uia-admin .a12-tabla .a12-bot { font-size: 12px; }
+body.uia-admin .edo-estado,
+body.uia-admin .eco-estado,
+body.uia-admin .eco-card .eco-sub,
+body.uia-admin .eco-resultado,
+body.uia-admin .badge,
+body.uia-admin .asi-meta,
+body.uia-admin .asi-lista .asi-meta,
+body.uia-admin .uia-onb-cerrar { font-size: 12px; }
+
+/* --------------------------------------------------------------------------
+   18. Utilidades y mensajes de estado
+   -------------------------------------------------------------------------- */
+.uia-oculto-visual {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.uia-oculto { display: none !important; }
+/* El atributo hidden debe ganar a los display de los componentes. */
+body.uia-admin [hidden] { display: none !important; }
+
+body.uia-admin .ia-msg,
+body.uia-admin .msg {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: var(--uia-radio-sm);
+  border: 1px solid #cfe0f2;
+  border-left: 4px solid var(--uia-azul-3);
+  background: var(--uia-info-bg);
+  color: #123f66;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  display: none;
+}
+body.uia-admin .ia-msg.ok,
+body.uia-admin .msg.ok { display: block; border-left-color: var(--uia-ok); background: var(--uia-ok-bg); color: #14532d; border-color: #bfe3cd; }
+body.uia-admin .ia-msg.err,
+body.uia-admin .msg.err { display: block; border-left-color: var(--uia-error); background: var(--uia-error-bg); color: #7a2d17; border-color: #f2c4c4; }
+body.uia-admin .ia-msg.info { display: block; }
+body.uia-admin .msg { display: none; }
+body.uia-admin .msg.show { display: block; }
+body.uia-admin .msg.show.ok { border-left-color: var(--uia-ok); background: var(--uia-ok-bg); color: #14532d; }
+body.uia-admin .msg.show.err { border-left-color: var(--uia-error); background: var(--uia-error-bg); color: #7a2d17; }
+
+/* Enlace de "volver" del shell y migas internas. */
+.uia-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--uia-azul-2);
+  text-decoration: none;
+}
+.uia-volver:hover { text-decoration: underline; }
+
+/* Saltar al contenido: visible solo con teclado (páginas sin asistente.css). */
+.asi-salto {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1200;
+  background: var(--uia-azul);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 0 0 10px 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+.asi-salto:focus { left: 0; }
+.asi-salto:focus-visible { outline: 3px solid #f2b23c; outline-offset: 2px; }
+
+/* Detalle de la bitácora y salidas de consola. */
+body.uia-admin .ia-hash { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; color: #475569; word-break: break-all; }
+body.uia-admin .ia-sub { font-size: 11px; color: var(--uia-suave); }
+
+/* En pantallas táctiles pequeñas, la tabla mantiene su scroll horizontal. */
+@media (max-width: 640px) {
+  .uia-tabla-scroll { max-height: none; }
+  body.uia-admin .ia-tabla,
+  body.uia-admin .asi-tabla,
+  body.uia-admin .fw-tabla,
+  body.uia-admin .a12-tabla,
+  body.uia-admin .sy-tab { min-width: 620px; }
+}
+
+
+@media print {
+  .uia-hero, .uia-onb, .uia-subnav, .uia-barra-acciones, .uia-toolbar { display: none !important; }
+  body.uia-admin .asi-panel,
+  .uia-card { box-shadow: none; border-color: #cbd5e1; }
+}

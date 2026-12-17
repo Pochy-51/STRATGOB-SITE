@@ -1,0 +1,70 @@
+{
+  "version": "6.0.0-f3",
+  "nota": "Registro de objetos de la Tríada. Un objeto es una entidad con clave propia, ficha y órbita de pestañas. Lo que no es objeto se declara transversal.",
+  "tipos": [
+    {
+      "tipo": "objetivo",
+      "etiqueta": "Objetivo estratégico",
+      "clave": "codigo",
+      "pagina": "/objeto.html?tipo=objetivo&clave={clave}",
+      "fuente": "/api/estrategia",
+      "nivel": 2,
+      "pestanas": [
+        { "id": "resumen", "titulo": "Resumen", "fuente": "objetivo" },
+        { "id": "iniciativas", "titulo": "Iniciativas", "fuente": "objetivo.iniciativas" },
+        { "id": "valor", "titulo": "Valor", "fuente": "objetivo.beneficios" },
+        { "id": "riesgos", "titulo": "Riesgos", "fuente": "riesgos por objetivo_codigo" }
+      ],
+      "sube_a": null,
+      "baja_a": ["proyecto"]
+    },
+    {
+      "tipo": "programa",
+      "etiqueta": "Programa",
+      "clave": "codigo",
+      "pagina": "/objeto.html?tipo=programa&clave={clave}",
+      "fuente": "/api/estrategia",
+      "nivel": 2,
+      "pestanas": [
+        { "id": "resumen", "titulo": "Resumen", "fuente": "programa" },
+        { "id": "iniciativas", "titulo": "Iniciativas", "fuente": "iniciativas por programa_codigo" },
+        { "id": "proyectos", "titulo": "Proyectos", "fuente": "proyectos de sus iniciativas" }
+      ],
+      "sube_a": "objetivo",
+      "baja_a": ["proyecto"]
+    },
+    {
+      "tipo": "proyecto",
+      "etiqueta": "Expediente de proyecto",
+      "clave": "pid",
+      "pagina": "/proyecto.html?id={clave}",
+      "fuente": "/api/cronograma",
+      "nivel": 3,
+      "pestanas": [
+        { "id": "resumen", "titulo": "Resumen", "pagina": "/proyecto.html?id={clave}" },
+        { "id": "decision", "titulo": "Decisión", "pagina": "/proyecto.html?id={clave}#gates", "seccion": "Flujo de compuertas del proyecto" },
+        { "id": "plan", "titulo": "Plan", "pagina": "/gestion/cronograma.html?proyecto={clave}" }
+      ],
+      "fuera_de_orbita": [
+        { "pagina": "/evm.html", "motivo": "Evalúa el proyecto activo y no acepta identificador: vista transversal" }
+      ],
+      "sube_a": "objetivo",
+      "baja_a": []
+    }
+  ],
+  "transversales": [
+    { "ruta": "/gestion/gantt_maestro.html", "motivo": "Vista de toda la cartera, no de un objeto" },
+    { "ruta": "/gestion/multiproyecto.html", "motivo": "CPM entre proyectos" },
+    { "ruta": "/gestion/capacidad_nivelacion.html", "motivo": "Nivelación de capacidad de la cartera" },
+    { "ruta": "/gestion/capacidad.html", "motivo": "Capacidad agregada" },
+    { "ruta": "/portal.html", "motivo": "Matriz de gobierno" },
+    { "ruta": "/gestion/gobernanza.html", "motivo": "Compuertas de todos los proyectos" },
+    { "ruta": "/gestion/optimizador_exacto.html", "motivo": "Optimización de la cartera" },
+    { "ruta": "/gestion/optimizador_multiobjetivo.html", "motivo": "Optimización multiobjetivo" },
+    { "ruta": "/gestion/escenarios_portafolio.html", "motivo": "Escenarios de cartera" },
+    { "ruta": "/gestion/escenarios.html", "motivo": "Comparación de escenarios" },
+    { "ruta": "/reportes.html", "motivo": "Reportes ejecutivos" },
+    { "ruta": "/gestion/planificacion_estrategica.html", "motivo": "Plan completo, no un objetivo" },
+    { "ruta": "/mi_dia.html", "motivo": "Bandeja transversal del día" }
+  ]
+}

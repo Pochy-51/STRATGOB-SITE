@@ -1,0 +1,177 @@
+/* V6.1 · ARQ-07: extraído de gestion_costos (bloque inline) */
+
+:root{
+  --ban-1:#00529B; --ban-2:#003A70; --ban-3:#0A7ABF; --ban-4:#E30613;
+  --bg:#f8fafc; --text:#0f172a; --muted:#5b6b80; --card:#fff;
+  --border:#e2e8f0; --shadow:0 2px 8px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(90deg,var(--ban-2) 0%,var(--ban-1) 100%);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow);position:sticky;top:0;z-index:100}
+.logo{width:30px;height:30px;min-width:30px;border-radius:6px;display:grid;place-items:center;overflow:hidden;background:transparent}
+.logo img{width:30px;height:30px;object-fit:cover;display:block}
+h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.4px}
+.sub{font-size:12px;opacity:.9}
+.nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;text-decoration:none;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.26)}
+main{padding:20px 24px;max-width:1700px;margin:0 auto}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.card-header{padding:13px 16px;border-bottom:1px solid var(--border);background:#fafbfc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-header h3{margin:0;font-size:14px;font-weight:700;color:var(--ban-2)}
+.card-body{padding:16px}
+
+/* ---------- Tarjetas EVM: primarias + secundarias ---------- */
+.ct-fila{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.ct-fila-sec{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.ct-tarjeta{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--border);border-radius:11px;padding:14px 15px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.ct-tarjeta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.10)}
+.ct-tarjeta .ct-lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.ct-tarjeta .ct-val{font-size:26px;font-weight:800;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums;color:var(--ban-1)}
+.ct-tarjeta .ct-sub2{font-size:12px;color:var(--muted);margin-top:3px}
+.ct-tarjeta.ct-sec{padding:11px 13px}
+.ct-tarjeta.ct-sec .ct-val{font-size:18px}
+.ct-tarjeta.ct-sec .ct-lab{font-size:12px}
+/* Semántica: verde / ámbar / rojo */
+.ct-tarjeta.ok{border-left-color:#22c55e;background:#f6fef9}
+.ct-tarjeta.warn{border-left-color:#f59e0b;background:#fffdf5}
+.ct-tarjeta.bad{border-left-color:var(--ban-4);background:#fef7f7}
+.ct-tarjeta.ok .ct-val{color:#15803d}
+.ct-tarjeta.warn .ct-val{color:#b45309}
+.ct-tarjeta.bad .ct-val{color:var(--ban-4)}
+.ct-tarjeta.neutro .ct-val{color:var(--ban-1)}
+
+.ct-semaforo{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;padding:2px 7px;border-radius:999px;margin-top:7px}
+.ct-semaforo.ok{background:#dcfce7;color:#166534}
+.ct-semaforo.warn{background:#fef3c7;color:#92400e}
+.ct-semaforo.bad{background:#fee2e2;color:#991b1b}
+.ct-semaforo.neutro{background:#e2e8f0;color:#334155}
+
+/* ---------- Gráficos ---------- */
+.ct-graficos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px}
+.ct-chart{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+.ct-chart h4{margin:0 0 10px;font-size:12px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ct-chart .ct-nota{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+canvas{max-height:290px}
+
+/* ---------- Tabla de fases ---------- */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{background:#f0f4f8;color:var(--ban-2);font-size:12px;text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;z-index:2}
+tbody tr:hover td{background:#f8fafc}
+.scroll{max-height:430px;overflow:auto}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.ct-barra{display:flex;align-items:center;gap:7px;min-width:130px}
+.ct-barra .pista{flex:1;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.ct-barra .relleno{display:block;height:100%;border-radius:3px;background:var(--ban-3)}
+.ct-barra .relleno.ok{background:#22c55e}
+.ct-barra .relleno.warn{background:#f59e0b}
+.ct-barra .relleno.bad{background:var(--ban-4)}
+.badge{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;display:inline-block}
+.b-ok{background:#dcfce7;color:#166534}
+.b-warn{background:#fef3c7;color:#92400e}
+.b-bad{background:#fee2e2;color:#991b1b}
+.b-neutro{background:#e2e8f0;color:#334155}
+.ct-crit{color:var(--ban-4);font-weight:800}
+
+/* ---------- Bloque «Qué significa» ---------- */
+.ct-significa{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.ct-sig{border:1px solid var(--border);border-radius:10px;padding:11px 13px;background:var(--card)}
+.ct-sig .ct-sig-t{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.ct-sig .ct-sig-k{font-size:12px;font-weight:800;color:var(--ban-2);font-family:"Consolas",monospace}
+.ct-sig .ct-sig-formula{font-size:12px;color:var(--muted);font-family:"Consolas",monospace}
+.ct-sig .ct-sig-d{font-size:12px;line-height:1.5;color:var(--text)}
+
+/* ---------- Responsive 1500 / 1250 / 900 ---------- */
+@media (max-width:1500px){
+  .ct-fila-sec{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:1250px){
+  .ct-fila{grid-template-columns:repeat(3,1fr)}
+  .ct-fila-sec{grid-template-columns:repeat(2,1fr)}
+  .ct-graficos{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  main{padding:14px}
+  .ct-fila{grid-template-columns:1fr}
+  .ct-fila-sec{grid-template-columns:repeat(2,1fr)}
+  .ct-tarjeta .ct-val{font-size:22px}
+}
+
+/* Encabezados de tarjeta y títulos de gráfico legibles en modo oscuro
+   (el color --ban-2 es azul muy oscuro y desaparece sobre fondo oscuro). */
+body.dark .card-header h3{color:#93c5fd}
+body.dark h1{color:#e6edf6}
+body.dark .ct-chart h4,body.dark .lk-ppc h4{color:#5b6b80}
+body.dark .ct-sig .ct-sig-k{color:#93c5fd}
+body.dark .ct-tarjeta .ct-lab{color:#5b6b80}
+body.dark .lk-sem-h strong{color:#93c5fd}
+body.dark .kanban-col-h{color:#cbd5e1}
+body.dark .lk-anillo .lk-cap{color:#5b6b80}
+/* ---------- Modo oscuro ---------- */
+body.dark{--bg:#0b1220;--text:#e6edf6;--muted:#5b6b80;--card:#111a2b;--border:#1f2b3d;--shadow:0 2px 10px rgba(0,0,0,.45)}
+body.dark .card-header,body.dark .ct-chart h4{background:#0f1826}
+body.dark .ct-tarjeta.ok{background:#0d1f14}
+body.dark .ct-tarjeta.warn{background:#241d08}
+body.dark .ct-tarjeta.bad{background:#25121a}
+body.dark th{background:#16213a;color:#93c5fd}
+body.dark tbody tr:hover td{background:#152033}
+body.dark .ct-barra .pista{background:#1f2b3d}
+body.dark .filter,body.dark select{background:#0d1624;color:var(--text);border-color:var(--border)}
+body.dark .b-ok{background:#12351f;color:#86efac}
+body.dark .b-warn{background:#3a2c07;color:#fcd34d}
+body.dark .b-bad{background:#3b1117;color:#fca5a5}
+body.dark .b-neutro{background:#1b2637;color:#cbd5e1}
+body.dark .ct-semaforo.ok{background:#12351f;color:#86efac}
+body.dark .ct-semaforo.warn{background:#3a2c07;color:#fcd34d}
+body.dark .ct-semaforo.bad{background:#3b1117;color:#fca5a5}
+body.dark .ct-semaforo.neutro{background:#1b2637;color:#cbd5e1}
+.filter{font-size:12px;padding:5px 9px;border:1px solid var(--border);border-radius:7px;background:#fff;max-width:320px}
+
+/* ---------- A3 TCO, tarifas por rol y conciliación ERP ---------- */
+.a3-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.a3-aviso{border-left:3px solid var(--ban-3);background:#eff6ff;padding:9px 12px;border-radius:8px;font-size:12px;color:#1e3a8a;margin-bottom:14px}
+.a3-error{border-left-color:var(--ban-4);background:#fef7f7;color:#991b1b}
+.a3-link{background:none;border:none;color:var(--ban-1);font:600 12px "Segoe UI",Arial,sans-serif;cursor:pointer;padding:0;text-decoration:underline}
+.a3-link:hover{color:var(--ban-3)}
+.a3-moneda{font-weight:800;color:var(--ban-2)}
+.a3-subtabla{font-size:12px;font-weight:700;color:var(--ban-2);margin:10px 0 8px;padding-top:10px;border-top:1px solid var(--border)}
+@media (max-width:1500px){.a3-kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1250px){.a3-kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.a3-kpis{grid-template-columns:1fr 1fr}}
+body.dark .a3-aviso{background:#0d1624;color:#bfdbfe;border-left-color:var(--ban-3)}
+body.dark .a3-error{background:#25121a;color:#fca5a5;border-left-color:var(--ban-4)}
+body.dark .a3-subtabla{color:#93c5fd}
+body.dark .a3-link{color:#93c5fd}
+body.dark .a3-moneda{color:#93c5fd}
+
+/* ---------- A3 v2 · configuración de umbrales, exportación y asientos ---------- */
+.a3-form{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.a3-campo{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--ban-2);text-transform:uppercase;letter-spacing:.2px}
+.a3-campo input{width:110px;padding:7px 9px;border:1px solid var(--border);border-radius:7px;font:600 13px "Segoe UI",Arial,sans-serif;color:var(--text);background:var(--card)}
+.a3-campo input:invalid{border-color:var(--ban-4);background:#fef7f7}
+.a3-campo input:disabled{opacity:.6;cursor:not-allowed}
+.a3-umbral-mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.a3-umbral-chip{font:600 12px "Segoe UI",Arial,sans-serif;border-radius:999px;padding:4px 10px;border:1px solid transparent}
+.a3-umbral-chip.ok{background:#e8f7ee;color:#166534;border-color:#b9e6c9}
+.a3-umbral-chip.warn{background:#fef3c7;color:#92400e;border-color:#f6d97a}
+.a3-umbral-chip.bad{background:#fde8e8;color:#991b1b;border-color:#f3b6b6}
+.a3-msg{font-size:12px;font-weight:600;margin-top:10px;min-height:18px}
+.a3-msg.ok{color:#166534}
+.a3-msg.error{color:#991b1b}
+.a3-msg.neutro{color:var(--muted)}
+.a3-cuadre{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.a3-cuadre .badge{font-size:12px}
+.a3-num-tot{font-weight:800;color:var(--ban-2)}
+tr.a3-abono td{background:#fff8ec}
+body.dark tr.a3-abono td{background:#1d1710}
+body.dark .a3-campo{color:#93c5fd}
+body.dark .a3-campo input{background:#0b1220;color:#e6edf6;border-color:#1f2b3d}
+body.dark .a3-msg.ok{color:#86efac}
+body.dark .a3-msg.error{color:#fca5a5}
+body.dark .a3-num-tot{color:#93c5fd}
+/* Legibilidad mínima 12 px en el módulo de finanzas (clases de interfaz.css). */
+body.fin-page :is(.ux-small, .ux-btn-sm, small) { font-size: 12px; }
+body.fin-page .ux-table thead th { font-size: 12px; }
+body.fin-page .ux-table { font-size: 12.5px; }

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integraciones, IA, sincronización y firma/WORM · Manual de STRATGOB</title>
+<meta name="description" content="Proceso 26 del Manual de STRATGOB: Integraciones, IA, sincronización y firma/WORM">
+<meta name="author" content="STRATGOB">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003a70">
+<link rel="icon" type="image/png" href="../../assets/marca/favicon.png">
+<link rel="stylesheet" href="../assets/manual.css">
+<script>/* tema antes del primer pintado (evita destello) */(function(){try{var c=null;try{c=JSON.parse(localStorage.getItem("gestion_config")||"null")}catch(e){};var p=(c&&(c.tema==="oscuro"||c.tema==="claro"))?(c.tema==="oscuro"?"dark":"light"):(localStorage.getItem("manual-pmo-tema")||"auto");var d=p==="dark"||(p==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme", d?"dark":"light");}catch(e){}})();</script>
+<link rel="stylesheet" href="../../assets/press.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/i18n-dom.js"></script>
+<link rel="stylesheet" href="../assets/manual_v61.css"></head>
+<body class="br-body br-page-proceso" data-page="proceso" data-root="../" data-proceso="26">
+<a class="br-skip" href="#br-main">Saltar al contenido</a>
+<div class="br-progress" aria-hidden="true"><div class="br-progress__bar" data-progress></div></div>
+
+<header class="br-topbar">
+ <button type="button" class="br-iconbtn br-rail-toggle" data-rail-toggle aria-expanded="false" aria-controls="br-rail" aria-label="Abrir el menú de navegación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <a class="br-brand" href="../index.html" aria-label="Manual de Usuario · STRATGOB — volver a la portada">
+ <img src="../../assets/marca/isotipo.png" alt="" width="34" height="34" decoding="async">
+ <span class="br-brand__txt">
+ <span class="br-brand__n">Manual de Usuario</span>
+ <span class="br-brand__s">STRATGOB</span>
+</span>
+</a>
+ <nav class="br-topnav" aria-label="Secciones del manual">
+ <a href="../index.html" data-nav="inicio">Portada</a>
+ <a href="../index.html#procesos" data-nav="procesos">Guías</a>
+ <a href="../catalogo37.html" data-nav="catalogo37">Catálogo (50 procesos)</a>
+ <a href="../interfaces.html" data-nav="interfaces">Interfaces</a>
+ <a href="../asistentes.html" data-nav="asistentes">Asistentes IA</a>
+ <a href="../operacion_estrategica.html" data-nav="operacion">Operación estratégica</a>
+ <a href="../perfiles.html" data-nav="perfiles">Perfiles</a>
+ <a href="../cadena.html" data-nav="cadena">Cadena</a>
+ <a href="../glosario.html" data-nav="glosario">Glosario</a>
+ <a href="../anexos.html" data-nav="anexos">Anexos</a>
+</nav>
+ <div class="br-actions">
+ <button type="button" class="br-search-trigger" data-search-open aria-label="Buscar en el manual (Ctrl K)">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span>Buscar</span><kbd>Ctrl K</kbd>
+</button>
+ <button type="button" class="br-iconbtn" data-theme-toggle aria-pressed="false" aria-label="Activar tema oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-print aria-label="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 17h10v4H7z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-help-open aria-label="Atajos de teclado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4"/><path d="M12 17h.01"/></svg></button>
+</div>
+</header>
+
+<div class="br-scrim" data-scrim hidden></div>
+
+<aside class="br-rail" id="br-rail" data-rail aria-label="Índice del manual">
+ <div class="br-rail__head">
+ <span>Contenido</span>
+ <button type="button" class="br-iconbtn" data-rail-close aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <nav class="br-rail__nav" data-rail-nav aria-label="Procesos, interfaces y referencia"></nav>
+ <div class="br-rail__foot">
+ <strong>STRATGOB</strong>
+ Manual de Usuario<br>
+ Confidencial · uso interno · STRATGOB · 16/12/2026
+</div>
+</aside>
+
+<div class="br-layout">
+ <main id="br-main" class="br-main" tabindex="-1">
+<nav class="br-breadcrumb" data-breadcrumb aria-label="Ruta de navegación"></nav>
+<div class="br-print-only br-print-header"><span>Plataforma de Planificación y Gestión Estratégica  · Manual de Usuario</span><span>Proceso 26 · Integraciones, IA, sincronización y firma/WORM</span></div>
+<div class="br-callout br-callout--note"><div class="br-callout__body"><p class="br-callout__title">Guía de proceso · modelo híbrido humano + IA</p><p>Esta guía agrupa uno o varios de los 33 procesos operativos. La IA analiza, redacta y verifica; la decisión, aprobación y firma son humanas. El inventario completo de <b>50 procesos</b> —50 procesos— está en <a href="../catalogo37.html">el catálogo</a>.</p></div></div>
+<div class="br-callout br-callout--warn" id="cadena-proceso"><div class="br-callout__body"><p class="br-callout__title">Cadena de valor · CAD-SOP-04 · paso 4 de 4</p><p><b><b>Sin proceso previo: inicia esta cadena.</b></b></p><p><b><b>Proceso final de la cadena.</b></b></p><p><b>Handoff:</b> Asistencia, ayuda y bandeja personal para los usuarios de la cadena.</p></div></div>
+<div class="br-page-head">
+<p class="br-kicker">Guía de proceso 26 · Administración y configuración</p>
+<h1 class="br-title"><span class="br-title__num">26</span> Integraciones, IA, sincronización y firma/WORM</h1>
+<p class="br-lead">Configura y monitorea conectores externos (Jira, Azure DevOps, ERP, HR, BI, LDAP), motor de IA, sincronización de campos y firma digital/WORM. Ningún conector debe activarse sin credenciales y prueba de conectividad.</p>
+<div class="br-tags"><span class="br-pill br-pill--warn">CAD-SOP-04 · 4/4</span><span class="br-pill br-pill--solid">Administración y configuración</span><span class="br-pill br-pill--neutral">6 pasos</span><span class="br-pill br-pill--neutral">4 capturas</span><span class="br-pill br-pill--neutral">3 asistentes IA</span><span class="br-pill br-pill--warn">Híbrido</span></div>
+</div>
+<dl class="br-meta"><div><dt>Área</dt><dd>Administración y configuración</dd></div><div><dt>Guía</dt><dd>26 de 28</dd></div><div><dt>Pasos documentados</dt><dd>6</dd></div><div><dt>Capturas</dt><dd>4</dd></div><div><dt>Asistentes IA</dt><dd>3</dd></div><div><dt>Edición</dt><dd>A · doc. 1.0</dd></div></dl>
+<div class="br-doc"><div data-toc-source>
+<section class="br-section" aria-labelledby="s1"><h2 class="br-h2" id="s1"><span class="br-h2__n">01</span><span class="br-h2__label">Diagrama de flujo</span></h2><p>La siguiente figura resume la secuencia del proceso. Los nodos de decisión indican puntos donde el proceso puede detenerse, devolverse o requerir aprobación humana.</p>
+<div class="br-figure-grid"><button type="button" class="br-figure br-figure--diagram" data-lb-src="../assets/diagramas/hib_integraciones.png" data-lb-title="Figura · Integraciones, IA, sincronización y firma/WORM" data-lb-cap="Integraciones, IA, sincronización y firma/WORM" aria-label="Ampliar diagrama"><span class="br-figure__media"><img src="../assets/diagramas/hib_integraciones.png" alt="Diagrama de flujo: Integraciones, IA, sincronización y firma/WORM" loading="lazy" decoding="async" width="1600" height="900"><span class="br-figure__zoom">Ampliar</span></span><span class="br-figure__cap"><b>Figura · Flujo del proceso 26</b> · Integraciones, IA, sincronización y firma/WORM</span></button></div></section>
+<section class="br-section" aria-labelledby="s2"><h2 class="br-h2" id="s2"><span class="br-h2__n">02</span><span class="br-h2__label">Propósito, alcance y cuándo usarlo</span></h2><p><b>Propósito.</b> Configura y monitorea conectores externos (Jira, Azure DevOps, ERP, HR, BI, LDAP), motor de IA, sincronización de campos y firma digital/WORM. Ningún conector debe activarse sin credenciales y prueba de conectividad.</p><p><b>Cuándo usarlo.</b> Úselo al habilitar una integración, al cambiar credenciales, al revisar un error de sincronización o al configurar firma institucional.</p><div class="br-callout br-callout--note"><div class="br-callout__body"><p class="br-callout__title">Antes de empezar</p><p>Confirme que tiene el rol habilitado, el periodo correcto y la fuente de datos vigente. Registre la evidencia de cada decisión.</p></div></div></section>
+<section class="br-section" aria-labelledby="s3"><h2 class="br-h2" id="s3"><span class="br-h2__n">03</span><span class="br-h2__label">Roles, entradas y salidas</span></h2><table class="br-table"><caption>Elementos del proceso</caption><thead><tr><th scope="col">Elemento</th><th scope="col">Descripción</th></tr></thead><tbody><tr><td><b>Roles</b></td><td>TI, Arquitectura, Seguridad, PLATAFORMA y Cumplimiento.</td></tr><tr><td><b>Entradas</b></td><td>URL, credenciales, mapeo de campos, frecuencia, proveedor de firma y destino WORM.</td></tr><tr><td><b>Salidas</b></td><td>Conector activo, evidencia de sincronización, estado de firma y errores monitoreados.</td></tr></tbody></table></section>
+<section class="br-section" aria-labelledby="s4"><h2 class="br-h2" id="s4"><span class="br-h2__n">04</span><span class="br-h2__label">Paso a paso</span></h2>
+<ol class="br-steps">
+<li class="br-step"><span class="br-step__n">1</span><div><h3 class="br-step__title">Registre el conector</h3><p>En Integraciones seleccione el sistema, URL y credenciales. Use el gestor de secretos del cliente.</p></div></li>
+<li class="br-step"><span class="br-step__n">2</span><div><h3 class="br-step__title">Pruebe la conexión</h3><p>Ejecute la prueba de conectividad y permisos. No active un conector que no responda.</p></div></li>
+<li class="br-step"><span class="br-step__n">3</span><div><h3 class="br-step__title">Mapee campos</h3><p>En Sincronización defina origen, destino, transformación y frecuencia. Valide con una muestra.</p></div></li>
+<li class="br-step"><span class="br-step__n">4</span><div><h3 class="br-step__title">Configure IA</h3><p>En Motor de IA revise proveedor, modelo, privacidad y autonomía. No habilite escrituras automáticas sin control.</p></div></li>
+<li class="br-step"><span class="br-step__n">5</span><div><h3 class="br-step__title">Configure firma/WORM</h3><p>En Firma digital y WORM registre proveedor y destino. Sin proveedor real se muestra modo simulado.</p></div></li>
+<li class="br-step"><span class="br-step__n">6</span><div><h3 class="br-step__title">Monitoree y documente</h3><p>Revise errores, reintentos y evidencia. Registre el cambio y su responsable.</p></div></li>
+</ol></section>
+<section class="br-section" aria-labelledby="s5"><h2 class="br-h2" id="s5"><span class="br-h2__n">05</span><span class="br-h2__label">Capturas de la interfaz</span></h2>
+<figure class="br-figure-grid"><button type="button" class="br-figure" data-lb-src="../assets/capturas/admin_integraciones_detalle.jpg" data-lb-title="Captura · Integraciones, IA, sincronización y firma/WORM" data-lb-cap="Integraciones del ecosistema y estado de conectores." aria-label="Ampliar captura"><span class="br-figure__media"><img src="../assets/capturas/admin_integraciones_detalle.jpg" alt="Integraciones del ecosistema y estado de conectores." loading="lazy" decoding="async"><span class="br-figure__zoom">Ampliar</span></span><span class="br-figure__cap"><b>Captura 1.</b> Integraciones del ecosistema y estado de conectores.</span></button></figure>
+<figure class="br-figure-grid"><button type="button" class="br-figure" data-lb-src="../assets/capturas/admin_motor_ia_detalle.jpg" data-lb-title="Captura · Integraciones, IA, sincronización y firma/WORM" data-lb-cap="Administración del motor de IA: proveedor, modelo y autonomía." aria-label="Ampliar captura"><span class="br-figure__media"><img src="../assets/capturas/admin_motor_ia_detalle.jpg" alt="Administración del motor de IA: proveedor, modelo y autonomía." loading="lazy" decoding="async"><span class="br-figure__zoom">Ampliar</span></span><span class="br-figure__cap"><b>Captura 2.</b> Administración del motor de IA: proveedor, modelo y autonomía.</span></button></figure>
+<figure class="br-figure-grid"><button type="button" class="br-figure" data-lb-src="../assets/capturas/admin_sincronizacion_detalle.jpg" data-lb-title="Captura · Integraciones, IA, sincronización y firma/WORM" data-lb-cap="Sincronización y mapeo de campos." aria-label="Ampliar captura"><span class="br-figure__media"><img src="../assets/capturas/admin_sincronizacion_detalle.jpg" alt="Sincronización y mapeo de campos." loading="lazy" decoding="async"><span class="br-figure__zoom">Ampliar</span></span><span class="br-figure__cap"><b>Captura 3.</b> Sincronización y mapeo de campos.</span></button></figure>
+<figure class="br-figure-grid"><button type="button" class="br-figure" data-lb-src="../assets/capturas/admin_firma_worm_detalle.jpg" data-lb-title="Captura · Integraciones, IA, sincronización y firma/WORM" data-lb-cap="Firma digital y WORM con evidencias y verificación." aria-label="Ampliar captura"><span class="br-figure__media"><img src="../assets/capturas/admin_firma_worm_detalle.jpg" alt="Firma digital y WORM con evidencias y verificación." loading="lazy" decoding="async"><span class="br-figure__zoom">Ampliar</span></span><span class="br-figure__cap"><b>Captura 4.</b> Firma digital y WORM con evidencias y verificación.</span></button></figure>
+</section>
+<section class="br-section" aria-labelledby="s6"><h2 class="br-h2" id="s6"><span class="br-h2__n">06</span><span class="br-h2__label">Controles, validaciones y errores</span></h2><div class="br-callout br-callout--warn"><div class="br-callout__body"><p class="br-callout__title">Controles del proceso</p><ul>
+<li>Las credenciales no se muestran en la interfaz ni se guardan en texto plano.</li>
+<li>Una integración no se activa sin prueba de conexión.</li>
+<li>La firma real requiere proveedor autorizado; si no está configurado, el modo es simulado.</li>
+<li>Los errores de sincronización deben tener reintento y alerta.</li>
+</ul></div></div></section>
+<section class="br-section" id="s-detalle" aria-labelledby="s-detalle"><h2 class="br-h2" id="s-detalle-h"><span class="br-h2__n">D</span><span class="br-h2__label">Detalle operativo y handoff</span></h2><div class="br-grid br-grid--2"><div class="br-card"><div class="br-card__bd"><h3 class="br-card__title">Qué incluye</h3><ul><li><b>Registre el conector.</b> En Integraciones seleccione el sistema, URL y credenciales. Use el gestor de secretos del cliente.</li><li><b>Pruebe la conexión.</b> Ejecute la prueba de conectividad y permisos. No active un conector que no responda.</li><li><b>Mapee campos.</b> En Sincronización defina origen, destino, transformación y frecuencia. Valide con una muestra.</li><li><b>Configure IA.</b> En Motor de IA revise proveedor, modelo, privacidad y autonomía. No habilite escrituras automáticas sin control.</li><li><b>Configure firma/WORM.</b> En Firma digital y WORM registre proveedor y destino. Sin proveedor real se muestra modo simulado.</li><li><b>Monitoree y documente.</b> Revise errores, reintentos y evidencia. Registre el cambio y su responsable.</li></ul></div></div><div class="br-card"><div class="br-card__bd"><h3 class="br-card__title">Decisiones y evidencia</h3><ul><li>Las credenciales no se muestran en la interfaz ni se guardan en texto plano.</li><li>Una integración no se activa sin prueba de conexión.</li><li>La firma real requiere proveedor autorizado; si no está configurado, el modo es simulado.</li><li>Los errores de sincronización deben tener reintento y alerta.</li></ul><h3 class="br-card__title" style="margin-top:12px">Artefactos de salida</h3><ul><li>Conector activo</li><li>evidencia de sincronización</li><li>estado de firma y errores monitoreados.</li></ul></div></div></div><div class="br-card br-card--flat" style="margin-top:12px"><div class="br-card__bd"><p><b>Cadena:</b> CAD-SOP-04 · paso 4 de 4 · Soporte.</p><p><b>Handoff:</b> Asistencia, ayuda y bandeja personal para los usuarios de la cadena.</p></div></div></section>
+<section class="br-section" aria-labelledby="s7"><h2 class="br-h2" id="s7"><span class="br-h2__n">07</span><span class="br-h2__label">Asistentes IA en este proceso</span></h2><div class="br-callout br-callout--warn"><div class="br-callout__body"><p class="br-callout__title">Modelo de ejecución: híbrido</p><p>El proceso es <b>híbrido</b>: hay pasos ejecutados por asistentes IA y pasos de decisión, aprobación o firma que permanecen en personas. El diagrama y la tabla siguiente muestran qué agentes participan y con qué límite de autonomía.</p></div></div><p>Los asistentes de IA apoyan este proceso con análisis, borradores y verificaciones. El nivel máximo habilitado en Edición A es <strong>proponer</strong>: ningún asistente aprueba, firma o escribe registros definitivos sin confirmación humana.</p><table class="br-table br-table--agents"><caption>Asistentes que participan en el proceso</caption><thead><tr><th scope="col">Agente</th><th scope="col">Responsabilidad en el proceso</th><th scope="col">Perfil diseñado</th><th scope="col">Límite de autonomía</th></tr></thead><tbody>
+<tr><td data-label="Agente"><a href="../asistentes.html#AG-01"><strong>AG-01</strong><br>Orquestador PLATAFORMA</a></td><td data-label="Responsabilidad en el proceso">Selecciona herramientas y coordina la respuesta del asistente.</td><td data-label="Perfil diseñado"><span class="br-pill br-pill--blue">Orquestador con escalamiento</span></td><td data-label="Límite de autonomía">Puede asignar tareas, preparar borradores y convocar validaciones; no aprueba, no firma y no modifica datos definitivos.</td></tr>
+<tr><td data-label="Agente"><a href="../asistentes.html#AG-15"><strong>AG-15</strong><br>Archivista del Conocimiento</a></td><td data-label="Responsabilidad en el proceso">Mantiene la base de conocimiento y definiciones.</td><td data-label="Perfil diseñado"><span class="br-pill br-pill--blue">Redactor y archivista</span></td><td data-label="Límite de autonomía">Redacta y clasifica; el responsable humano revisa y firma.</td></tr>
+<tr><td data-label="Agente"><a href="../asistentes.html#AG-22"><strong>AG-22</strong><br>Guardián de Datos y Ética</a></td><td data-label="Responsabilidad en el proceso">Revisa privacidad y límites de autonomía.</td><td data-label="Perfil diseñado"><span class="br-pill br-pill--blue">Guardián de privacidad y ética</span></td><td data-label="Límite de autonomía">Revisa, alerta y escala; puede recomendar bloqueo hasta corrección, la decisión final es humana.</td></tr>
+</tbody></table></section>
+<section class="br-section" aria-labelledby="s8"><h2 class="br-h2" id="s8"><span class="br-h2__n">08</span><span class="br-h2__label">Definiciones y siglas del proceso</span></h2>
+<div class="br-deflist">
+<div class="br-deflist__row"><dt>Conector</dt><dd>Configuración que permite intercambiar datos con un sistema externo.</dd></div>
+<div class="br-deflist__row"><dt>servicio de integración</dt><dd>Capa que permite el intercambio de datos entre sistemas.</dd></div>
+<div class="br-deflist__row"><dt>Token</dt><dd>Credencial de acceso a un servicio.</dd></div>
+<div class="br-deflist__row"><dt>Mapeo</dt><dd>Correspondencia entre campos de origen y destino.</dd></div>
+<div class="br-deflist__row"><dt>WORM</dt><dd>Almacenamiento inmutable de evidencias.</dd></div>
+<div class="br-deflist__row"><dt>OIDC</dt><dd>Protocolo de identidad federada basado en OpenID Connect.</dd></div>
+</div></section>
+<section class="br-section" aria-labelledby="s9"><h2 class="br-h2" id="s9"><span class="br-h2__n">09</span><span class="br-h2__label">Interfaces relacionadas</span></h2>
+<p>Abra la ficha de cada interfaz para ver su captura y propósito dentro del manual.</p><div class="br-grid br-grid--auto">
+<a class="br-card br-card--flat" href="../interfaces.html#asistente"><span class="br-card__bd"><b>Asistente</b><br><span class="br-muted">asistente.html</span></span></a>
+<a class="br-card br-card--flat" href="../interfaces.html#mi_asistente"><span class="br-card__bd"><b>Mi Asistente</b><br><span class="br-muted">mi_asistente.html</span></span></a>
+<a class="br-card br-card--flat" href="../interfaces.html#ayuda"><span class="br-card__bd"><b>Ayuda</b><br><span class="br-muted">ayuda.html</span></span></a>
+<a class="br-card br-card--flat" href="../interfaces.html#mi_trabajo"><span class="br-card__bd"><b>Mi Trabajo</b><br><span class="br-muted">mi_trabajo.html</span></span></a>
+</div></section>
+</div>
+<aside class="br-toc" data-toc aria-label="Secciones del proceso"><p class="br-toc__title">En este proceso</p></aside>
+</div>
+<nav class="br-pager" aria-label="Navegación entre procesos">
+<a class="br-pager__link" href="p25.html"><span class="br-pager__dir">← Proceso anterior</span><span class="br-pager__title">25 · Matrices y Grafos: Dependencias por Módulo</span></a>
+<a class="br-pager__link br-pager__link--next" href="p27.html"><span class="br-pager__dir">Proceso siguiente →</span><span class="br-pager__title">27 · Asistente Kairos: conversación, layout y ayuda contextual</span></a>
+</nav></main>
+</div>
+
+<dialog class="br-modal" data-search aria-labelledby="br-search-label">
+ <div class="br-modal__panel">
+ <div class="br-search__head">
+ <h2 id="br-search-label" class="br-sr-only">Buscar en el manual</h2>
+ <form class="br-search__field" data-search-form role="search">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+ <input type="search" data-search-input placeholder="Buscar procesos, interfaces, asistentes, definiciones…" aria-label="Texto de búsqueda" autocomplete="off" spellcheck="false">
+ <button type="button" class="br-iconbtn" data-search-close aria-label="Cerrar la búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</form>
+ <div class="br-search__hint">
+ <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+ <span><kbd>Enter</kbd> abrir</span>
+ <span><kbd>Esc</kbd> cerrar</span>
+</div>
+</div>
+ <div class="br-search__body">
+ <p class="br-result-count" data-search-status role="status" aria-live="polite"></p>
+ <div data-search-results role="listbox" aria-label="Resultados de la búsqueda"></div>
+</div>
+ <div class="br-modal__foot">
+ <span>Búsqueda local sobre 50 procesos, 109 interfaces y 23 asistentes IA.</span>
+ <span class="br-no-print">Sin conexión externa</span>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-lightbox" data-lightbox aria-labelledby="br-lb-title">
+ <div class="br-modal__panel">
+ <div class="br-lb__bar">
+ <span class="br-lb__title" id="br-lb-title" data-lb-title>Captura</span>
+ <span class="br-lb__count" data-lb-count></span>
+ <button type="button" class="br-iconbtn" data-lb-close aria-label="Cerrar la ampliación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-lb__stage"><img data-lb-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"></div>
+ <p class="br-lb__cap" data-lb-cap></p>
+ <div class="br-lb__nav">
+ <button type="button" class="br-iconbtn" data-lb-prev aria-label="Imagen anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+ <a data-lb-open href="#" target="_blank" rel="noopener">Abrir original en otra pestaña</a>
+ <button type="button" class="br-iconbtn" data-lb-next aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-modal--center" data-help aria-labelledby="br-help-title">
+ <div class="br-modal__panel">
+ <div class="br-card__hd">
+ <h2 id="br-help-title" class="br-card__title">Atajos de teclado</h2>
+ <button type="button" class="br-iconbtn" style="margin-left:auto" data-help-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-help__grid">
+ <div class="br-help__row"><span>Abrir la búsqueda del manual</span><span class="br-help__keys"><kbd>Ctrl + K</kbd></span></div>
+ <div class="br-help__row"><span>Abrir la búsqueda</span><span class="br-help__keys"><kbd>/</kbd></span></div>
+ <div class="br-help__row"><span>Cerrar la búsqueda, la ampliación de imagen o el menú móvil</span><span class="br-help__keys"><kbd>Esc</kbd></span></div>
+ <div class="br-help__row"><span>Alternar tema claro / oscuro</span><span class="br-help__keys"><kbd>t</kbd></span></div>
+ <div class="br-help__row"><span>Volver al inicio de la página</span><span class="br-help__keys"><kbd>b</kbd></span></div>
+ <div class="br-help__row"><span>Proceso anterior / siguiente</span><span class="br-help__keys"><kbd>[ y ]</kbd></span></div>
+ <div class="br-help__row"><span>Mostrar esta ayuda de atajos</span><span class="br-help__keys"><kbd>?</kbd></span></div>
+</div>
+ <div class="br-modal__foot"><span>El manual funciona sin conexión a Internet.</span><span>Manual · Edición A</span></div>
+</div>
+</dialog>
+
+<div class="br-toast" role="status" aria-live="polite" data-toast></div>
+<button type="button" class="br-backtop" data-backtop aria-label="Volver al inicio de la página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
+
+<script src="../assets/datos.js"></script>
+<script src="../assets/manual.js"></script>
+<script src="../assets/manual_busqueda.js"></script>
+<script src="../assets/manual_extra.js?v=20261217c"></script>
+<script src="../../assets/press.js" defer></script>
+<script src="../../assets/ayuda_indice_local.js"></script>
+<script src="../../assets/ayuda.js" defer></script>
+<script src="../../assets/marca_agua.js"></script>
+</body>
+</html>

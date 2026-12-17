@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfiles y permisos · Manual de STRATGOB</title>
+<meta name="description" content="Asistentes IA del Manual de STRATGOB ">
+<meta name="author" content="STRATGOB">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003a70">
+<link rel="icon" type="image/png" href="../assets/marca/favicon.png">
+<link rel="stylesheet" href="assets/manual.css">
+<script>/* tema antes del primer pintado (evita destello) */(function(){try{var c=null;try{c=JSON.parse(localStorage.getItem("gestion_config")||"null")}catch(e){};var p=(c&&(c.tema==="oscuro"||c.tema==="claro"))?(c.tema==="oscuro"?"dark":"light"):(localStorage.getItem("manual-pmo-tema")||"auto");var d=p==="dark"||(p==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme", d?"dark":"light");}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/press.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/i18n-dom.js"></script>
+<link rel="stylesheet" href="assets/manual_v61.css"></head>
+<body class="br-body br-page-perfiles" data-page="perfiles" data-root="" data-proceso="">
+<a class="br-skip" href="#br-main">Saltar al contenido</a>
+<div class="br-progress" aria-hidden="true"><div class="br-progress__bar" data-progress></div></div>
+
+<header class="br-topbar">
+ <button type="button" class="br-iconbtn br-rail-toggle" data-rail-toggle aria-expanded="false" aria-controls="br-rail" aria-label="Abrir el menú de navegación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <a class="br-brand" href="index.html" aria-label="Manual de Usuario · STRATGOB — volver a la portada">
+ <img src="../assets/marca/isotipo.png" alt="" width="34" height="34" decoding="async">
+ <span class="br-brand__txt">
+ <span class="br-brand__n">Manual de Usuario</span>
+ <span class="br-brand__s">STRATGOB</span>
+</span>
+</a>
+ <nav class="br-topnav" aria-label="Secciones del manual">
+ <a href="index.html" data-nav="inicio">Portada</a>
+ <a href="index.html#procesos" data-nav="procesos">Guías</a>
+ <a href="catalogo37.html" data-nav="catalogo37">Catálogo (50 procesos)</a>
+ <a href="interfaces.html" data-nav="interfaces">Interfaces</a>
+ <a href="asistentes.html" data-nav="asistentes">Asistentes IA</a>
+ <a href="operacion_estrategica.html" data-nav="operacion">Operación estratégica</a>
+ <a href="perfiles.html" data-nav="perfiles">Perfiles</a>
+ <a href="cadena.html" data-nav="cadena">Cadena</a>
+ <a href="glosario.html" data-nav="glosario">Glosario</a>
+ <a href="anexos.html" data-nav="anexos">Anexos</a>
+</nav>
+ <div class="br-actions">
+ <button type="button" class="br-search-trigger" data-search-open aria-label="Buscar en el manual (Ctrl K)">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span>Buscar</span><kbd>Ctrl K</kbd>
+</button>
+ <button type="button" class="br-iconbtn" data-theme-toggle aria-pressed="false" aria-label="Activar tema oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-print aria-label="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 17h10v4H7z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-help-open aria-label="Atajos de teclado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4"/><path d="M12 17h.01"/></svg></button>
+</div>
+</header>
+
+<div class="br-scrim" data-scrim hidden></div>
+
+<aside class="br-rail" id="br-rail" data-rail aria-label="Índice del manual">
+ <div class="br-rail__head">
+ <span>Contenido</span>
+ <button type="button" class="br-iconbtn" data-rail-close aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <nav class="br-rail__nav" data-rail-nav aria-label="Procesos, interfaces y referencia"></nav>
+ <div class="br-rail__foot">
+ <strong>STRATGOB</strong>
+ Manual de Usuario<br>
+ Confidencial · uso interno · STRATGOB · 16/12/2026
+</div>
+</aside>
+
+<div class="br-layout">
+ <main id="br-main" class="br-main" tabindex="-1">
+<nav class="br-breadcrumb" data-breadcrumb aria-label="Ruta de navegación"></nav>
+<div class="br-page-head"><p class="br-kicker">Gobierno de acceso · Planificación Estratégica</p><h1 class="br-title">Perfiles, permisos y responsabilidades</h1>
+<p class="br-lead">Los perfiles de la plataforma incorporan la sección <b>Estrategia</b>. PMO administra el ciclo, Dirección aprueba, Datos edita y mide, Control audita, y Entrega/Operación/Comité consultan. Ningún perfil permite que un agente apruebe, firme o promueva.</p>
+<div class="br-tags"><span class="br-pill br-pill--solid">7 perfiles</span><span class="br-pill br-pill--blue">Estrategia</span><span class="br-pill br-pill--warn">Aprobación humana</span></div></div>
+<div class="br-callout br-callout--note"><div class="br-callout__body"><p class="br-callout__title">Regla de segregación</p><p>PMO puede ver y editar el plan, pero no aprobar su propio plan. La aprobación queda en Dirección/Gobierno y el comité. Los asistentes de IA usan el permiso <code>estrategia/ver</code> y nunca escriben.</p></div></div>
+<div class="br-grid br-grid--2"><article class="br-card" id="perfil-control">
+<div class="br-card__hd"><div><h3 class="br-card__title">Control y Auditoría</h3><span class="br-pill br-pill--neutral">control</span></div><span class="br-pill badge--neutral">ver</span></div>
+<div class="br-card__bd"><p><b>Propósito.</b> Control y Auditoría: audita evidencia, riesgos y cumplimiento del plan estratégico; acceso de solo lectura.</p>
+<dl class="br-meta"><div><dt>Usuarios</dt><dd>2</dd></div><div><dt>Secciones</dt><dd>77</dd></div><div><dt>Permisos</dt><dd>156</dd></div><div><dt>Estrategia</dt><dd>ver</dd></div></dl>
+<p class="br-muted small">Acceso a Planificación Estratégica: ver. La aprobación y firma son humanas; el agente solo propone.</p></div></article><article class="br-card" id="perfil-datos">
+<div class="br-card__hd"><div><h3 class="br-card__title">Datos y Tecnología</h3><span class="br-pill br-pill--neutral">datos</span></div><span class="br-pill badge--warn">editar · ver</span></div>
+<div class="br-card__bd"><p><b>Propósito.</b> Datos y Tecnología: analiza KPI, calidad de dato y medición; edita el plan dentro de su alcance y valida fuentes.</p>
+<dl class="br-meta"><div><dt>Usuarios</dt><dd>2</dd></div><div><dt>Secciones</dt><dd>34</dd></div><div><dt>Permisos</dt><dd>45</dd></div><div><dt>Estrategia</dt><dd>editar · ver</dd></div></dl>
+<p class="br-muted small">Acceso a Planificación Estratégica: editar · ver. La aprobación y firma son humanas; el agente solo propone.</p></div></article><article class="br-card" id="perfil-direccion">
+<div class="br-card__hd"><div><h3 class="br-card__title">Dirección y Gobierno</h3><span class="br-pill br-pill--neutral">direccion</span></div><span class="br-pill badge--ok">aprobar · editar · ver</span></div>
+<div class="br-card__bd"><p><b>Propósito.</b> Dirección y Gobierno: dueño de objetivos y aprobador del plan estratégico, sus versiones, la inversión y el apetito de riesgo.</p>
+<dl class="br-meta"><div><dt>Usuarios</dt><dd>3</dd></div><div><dt>Secciones</dt><dd>33</dd></div><div><dt>Permisos</dt><dd>45</dd></div><div><dt>Estrategia</dt><dd>aprobar · editar · ver</dd></div></dl>
+<p class="br-muted small">Acceso a Planificación Estratégica: aprobar · editar · ver. La aprobación y firma son humanas; el agente solo propone.</p></div></article><article class="br-card" id="perfil-entrega">
+<div class="br-card__hd"><div><h3 class="br-card__title">Entrega y Proyectos</h3><span class="br-pill br-pill--neutral">entrega</span></div><span class="br-pill badge--neutral">ver</span></div>
+<div class="br-card__bd"><p><b>Propósito.</b> Entrega y Proyectos: ejecuta iniciativas alineadas; consulta objetivos, KPI, beneficios y restricciones del plan.</p>
+<dl class="br-meta"><div><dt>Usuarios</dt><dd>3</dd></div><div><dt>Secciones</dt><dd>48</dd></div><div><dt>Permisos</dt><dd>62</dd></div><div><dt>Estrategia</dt><dd>ver</dd></div></dl>
+<p class="br-muted small">Acceso a Planificación Estratégica: ver. La aprobación y firma son humanas; el agente solo propone.</p></div></article><article class="br-card" id="perfil-mixto">
+<div class="br-card__hd"><div><h3 class="br-card__title">Usuario Mixto / Comité</h3><span class="br-pill br-pill--neutral">mixto</span></div><span class="br-pill badge--neutral">ver</span></div>
+<div class="br-card__bd"><p><b>Propósito.</b> Usuario Mixto / Comité: consulta el plan estratégico, comités y decisiones; participa sin editar.</p>
+<dl class="br-meta"><div><dt>Usuarios</dt><dd>2</dd></div><div><dt>Secciones</dt><dd>28</dd></div><div><dt>Permisos</dt><dd>28</dd></div><div><dt>Estrategia</dt><dd>ver</dd></div></dl>
+<p class="br-muted small">Acceso a Planificación Estratégica: ver. La aprobación y firma son humanas; el agente solo propone.</p></div></article><article class="br-card" id="perfil-operacion">
+<div class="br-card__hd"><div><h3 class="br-card__title">Operación y Sucursal</h3><span class="br-pill br-pill--neutral">operacion</span></div><span class="br-pill badge--neutral">ver</span></div>
+<div class="br-card__bd"><p><b>Propósito.</b> Operación y Sucursal: consulta objetivos, KPI y beneficios; aporta demanda operativa y solicitudes de sucursal.</p>
+<dl class="br-meta"><div><dt>Usuarios</dt><dd>2</dd></div><div><dt>Secciones</dt><dd>26</dd></div><div><dt>Permisos</dt><dd>33</dd></div><div><dt>Estrategia</dt><dd>ver</dd></div></dl>
+<p class="br-muted small">Acceso a Planificación Estratégica: ver. La aprobación y firma son humanas; el agente solo propone.</p></div></article><article class="br-card" id="perfil-pmo">
+<div class="br-card__hd"><div><h3 class="br-card__title">PMO y Métodos</h3><span class="br-pill br-pill--neutral">pmo</span></div><span class="br-pill badge--warn">editar · ver</span></div>
+<div class="br-card__bd"><p><b>Propósito.</b> PMO y Métodos: administra el ciclo estratégico (objetivos, KPI, versiones, agentes IA y gobierno); no aprueba su propio plan.</p>
+<dl class="br-meta"><div><dt>Usuarios</dt><dd>1</dd></div><div><dt>Secciones</dt><dd>74</dd></div><div><dt>Permisos</dt><dd>131</dd></div><div><dt>Estrategia</dt><dd>editar · ver</dd></div></dl>
+<p class="br-muted small">Acceso a Planificación Estratégica: editar · ver. La aprobación y firma son humanas; el agente solo propone.</p></div></article></div>
+<section class="br-section"><h2 class="br-h2"><span class="br-h2__n">01</span><span class="br-h2__label">Matriz resumida</span></h2>
+<table class="br-table"><thead><tr><th>Perfil</th><th>Ver</th><th>Editar</th><th>Aprobar</th><th>Uso del módulo</th></tr></thead><tbody>
+<tr><td>Dirección y Gobierno</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Dueño de objetivos y aprobador de versiones</td></tr>
+<tr><td>PMO y Métodos</td><td>Sí</td><td>Sí</td><td>No</td><td>Administra el ciclo, KPI, versiones y asistentes; no aprueba su plan</td></tr>
+<tr><td>Datos y Tecnología</td><td>Sí</td><td>Sí</td><td>No</td><td>Analiza KPI, mide, valida fuentes y calidad de dato</td></tr>
+<tr><td>Control y Auditoría</td><td>Sí</td><td>No</td><td>No</td><td>Audita evidencia, riesgos y cumplimiento</td></tr>
+<tr><td>Entrega y Proyectos</td><td>Sí</td><td>No</td><td>No</td><td>Ejecuta proyectos alineados y consulta el plan</td></tr>
+<tr><td>Operación y Sucursal</td><td>Sí</td><td>No</td><td>No</td><td>Consulta objetivos/beneficios y aporta demanda</td></tr>
+<tr><td>Usuario Mixto / Comité</td><td>Sí</td><td>No</td><td>No</td><td>Consulta plan, comités y decisiones</td></tr>
+</tbody></table></section>
+<section class="br-section"><h2 class="br-h2"><span class="br-h2__n">02</span><span class="br-h2__label">Asistentes y perfiles</span></h2>
+<p>Los 23 asistentes reutilizan los perfiles existentes. <b>AG-01</b> coordina C1–C5; <b>AG-05</b> analiza alineación; <b>AG-11</b> lee contexto y alineación; <b>AG-12</b> compara escenarios y prepara versión; <b>AG-19</b> valida borradores. El detalle está en <a href="asistentes.html">Asistentes IA</a>.</p></section>
+</main>
+</div>
+
+<dialog class="br-modal" data-search aria-labelledby="br-search-label">
+ <div class="br-modal__panel">
+ <div class="br-search__head">
+ <h2 id="br-search-label" class="br-sr-only">Buscar en el manual</h2>
+ <form class="br-search__field" data-search-form role="search">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+ <input type="search" data-search-input placeholder="Buscar procesos, interfaces, asistentes, definiciones…" aria-label="Texto de búsqueda" autocomplete="off" spellcheck="false">
+ <button type="button" class="br-iconbtn" data-search-close aria-label="Cerrar la búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</form>
+ <div class="br-search__hint">
+ <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+ <span><kbd>Enter</kbd> abrir</span>
+ <span><kbd>Esc</kbd> cerrar</span>
+</div>
+</div>
+ <div class="br-search__body">
+ <p class="br-result-count" data-search-status role="status" aria-live="polite"></p>
+ <div data-search-results role="listbox" aria-label="Resultados de la búsqueda"></div>
+</div>
+ <div class="br-modal__foot">
+ <span>Búsqueda local sobre 50 procesos, 109 interfaces y 23 asistentes IA.</span>
+ <span class="br-no-print">Sin conexión externa</span>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-lightbox" data-lightbox aria-labelledby="br-lb-title">
+ <div class="br-modal__panel">
+ <div class="br-lb__bar">
+ <span class="br-lb__title" id="br-lb-title" data-lb-title>Captura</span>
+ <span class="br-lb__count" data-lb-count></span>
+ <button type="button" class="br-iconbtn" data-lb-close aria-label="Cerrar la ampliación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-lb__stage"><img data-lb-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"></div>
+ <p class="br-lb__cap" data-lb-cap></p>
+ <div class="br-lb__nav">
+ <button type="button" class="br-iconbtn" data-lb-prev aria-label="Imagen anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+ <a data-lb-open href="#" target="_blank" rel="noopener">Abrir original en otra pestaña</a>
+ <button type="button" class="br-iconbtn" data-lb-next aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-modal--center" data-help aria-labelledby="br-help-title">
+ <div class="br-modal__panel">
+ <div class="br-card__hd">
+ <h2 id="br-help-title" class="br-card__title">Atajos de teclado</h2>
+ <button type="button" class="br-iconbtn" style="margin-left:auto" data-help-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-help__grid">
+ <div class="br-help__row"><span>Abrir la búsqueda del manual</span><span class="br-help__keys"><kbd>Ctrl + K</kbd></span></div>
+ <div class="br-help__row"><span>Abrir la búsqueda</span><span class="br-help__keys"><kbd>/</kbd></span></div>
+ <div class="br-help__row"><span>Cerrar la búsqueda, la ampliación de imagen o el menú móvil</span><span class="br-help__keys"><kbd>Esc</kbd></span></div>
+ <div class="br-help__row"><span>Alternar tema claro / oscuro</span><span class="br-help__keys"><kbd>t</kbd></span></div>
+ <div class="br-help__row"><span>Volver al inicio de la página</span><span class="br-help__keys"><kbd>b</kbd></span></div>
+ <div class="br-help__row"><span>Proceso anterior / siguiente</span><span class="br-help__keys"><kbd>[ y ]</kbd></span></div>
+ <div class="br-help__row"><span>Mostrar esta ayuda de atajos</span><span class="br-help__keys"><kbd>?</kbd></span></div>
+</div>
+ <div class="br-modal__foot"><span>El manual funciona sin conexión a Internet.</span><span>Manual · Edición A</span></div>
+</div>
+</dialog>
+
+<div class="br-toast" role="status" aria-live="polite" data-toast></div>
+<button type="button" class="br-backtop" data-backtop aria-label="Volver al inicio de la página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
+
+<script src="assets/datos.js"></script>
+<script src="assets/manual.js"></script>
+<script src="assets/manual_busqueda.js"></script>
+<script src="assets/manual_extra.js?v=20261217c"></script>
+<script src="../assets/press.js" defer></script>
+<script src="../assets/ayuda_indice_local.js"></script>
+<script src="../assets/ayuda.js" defer></script>
+<script src="../assets/marca_agua.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Manual de Usuario STRATGOB - copia portable
+============================================
+
+1. Abra index.html con Chrome, Edge o Firefox.
+2. El manual funciona sin conexion y sin servidor.
+3. Para moverlo, copie esta carpeta completa o descomprima el ZIP.
+
+La carpeta manual/ contiene las paginas del manual y assets/ los recursos compartidos.

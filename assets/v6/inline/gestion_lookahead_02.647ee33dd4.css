@@ -1,0 +1,138 @@
+/* V6.1 · ARQ-07: extraído de gestion_lookahead (bloque inline) */
+
+:root{
+  --ban-1:#00529B; --ban-2:#003A70; --ban-3:#0A7ABF; --ban-4:#E30613;
+  --bg:#f8fafc; --text:#0f172a; --muted:#5b6b80; --card:#fff;
+  --border:#e2e8f0; --shadow:0 2px 8px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(90deg,var(--ban-2) 0%,var(--ban-1) 100%);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow);position:sticky;top:0;z-index:100}
+.logo{width:30px;height:30px;min-width:30px;border-radius:6px;display:grid;place-items:center;overflow:hidden;background:transparent}
+.logo img{width:30px;height:30px;object-fit:cover;display:block}
+h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.4px}
+.sub{font-size:11.5px;opacity:.9}
+.nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;text-decoration:none;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.26)}
+main{padding:20px 24px;max-width:1700px;margin:0 auto}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.card-header{padding:13px 16px;border-bottom:1px solid var(--border);background:#fafbfc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-header h3{margin:0;font-size:14px;font-weight:700;color:var(--ban-2)}
+.card-body{padding:16px}
+
+/* ---------- Cabecera con PPC ---------- */
+.lk-top{display:grid;grid-template-columns:280px 1fr;gap:16px;margin-bottom:16px}
+.lk-ppc{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:16px;text-align:center}
+.lk-ppc h4{margin:0 0 6px;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.lk-anillo{position:relative;width:200px;height:200px;margin:0 auto}
+.lk-anillo canvas{max-height:200px}
+.lk-anillo .lk-centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.lk-anillo .lk-num{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.lk-anillo .lk-pct{font-size:15px;font-weight:700;opacity:.7}
+.lk-anillo .lk-cap{font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-top:4px;font-weight:700}
+.lk-banda{margin-top:12px;border-radius:9px;padding:9px 12px;font-size:11.5px;line-height:1.45;text-align:left}
+.lk-banda.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.lk-banda.warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.lk-banda.bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.lk-banda strong{font-weight:800}
+.lk-ref{display:flex;gap:6px;justify-content:center;margin-top:9px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.lk-ref span{padding:2px 7px;border-radius:999px}
+.lk-ref .r-ok{background:#dcfce7;color:#166534}
+.lk-ref .r-warn{background:#fef3c7;color:#92400e}
+.lk-ref .r-bad{background:#fee2e2;color:#991b1b}
+
+/* ---------- Look-ahead: 3 semanas ---------- */
+.lk-semanas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lk-sem{background:var(--card);border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.lk-sem-h{padding:10px 13px;background:#f0f4f8;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lk-sem-h strong{font-size:12.5px;color:var(--ban-2)}
+.lk-sem-b{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:60px}
+.lk-comp{border:1px solid var(--border);border-left:4px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:var(--card)}
+.lk-comp.ok{border-left-color:#22c55e}
+.lk-comp.bad{border-left-color:var(--ban-4)}
+.lk-comp.warn{border-left-color:#f59e0b}
+.lk-comp .lk-tarea{font-size:11.5px;font-weight:700;line-height:1.3;margin-bottom:3px}
+.lk-comp .lk-rec{font-size:10.5px;color:var(--muted);display:flex;gap:5px;align-items:center}
+.lk-comp .lk-causa{font-size:10.5px;color:#991b1b;margin-top:4px;line-height:1.35;background:#fef2f2;border-radius:5px;padding:4px 6px}
+.lk-vacio{font-size:11px;color:var(--muted);text-align:center;padding:14px 6px}
+.badge{padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap;display:inline-block}
+.b-ok{background:#dcfce7;color:#166534}
+.b-warn{background:#fef3c7;color:#92400e}
+.b-bad{background:#fee2e2;color:#991b1b}
+.b-neutro{background:#e2e8f0;color:#334155}
+
+/* ---------- Kanban ---------- */
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kanban-col{background:#f1f5f9;border:1px solid var(--border);border-radius:11px;display:flex;flex-direction:column;min-height:240px}
+.kanban-col-h{padding:10px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.kanban-col.c-pend .kanban-col-h{color:#475569;border-top:3px solid #5b6b80;border-radius:11px 11px 0 0}
+.kanban-col.c-cur .kanban-col-h{color:#1e40af;border-top:3px solid var(--ban-3);border-radius:11px 11px 0 0}
+.kanban-col.c-hecho .kanban-col-h{color:#166534;border-top:3px solid #22c55e;border-radius:11px 11px 0 0}
+.kanban-col .cont{background:#fff;border:1px solid var(--border);border-radius:999px;padding:0 8px;font-size:10.5px}
+.kanban-b{list-style:none;margin:0;padding:10px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:80px}
+.kanban-t{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:9px 11px;box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:grab;transition:transform .12s,box-shadow .12s,border-color .12s}
+.kanban-t:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.10);border-color:var(--ban-3)}
+.kanban-t.dragging{opacity:.45;cursor:grabbing}
+.kanban-col.over{outline:2px dashed var(--ban-3);outline-offset:-4px}
+.kanban-t .kt-wbs{font-family:"Consolas",monospace;font-size:10px;font-weight:800;color:var(--ban-1)}
+.kanban-t .kt-nom{font-size:11.5px;font-weight:600;line-height:1.3;margin:3px 0 5px}
+.kanban-t .kt-pie{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:var(--muted)}
+.kanban-t .kt-resp{display:inline-flex;align-items:center;gap:4px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- Tabla de causas ---------- */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{background:#f0f4f8;color:var(--ban-2);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px}
+tbody tr:hover td{background:#f8fafc}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.lk-barra{display:flex;align-items:center;gap:7px;min-width:120px}
+.lk-barra .pista{flex:1;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.lk-barra .relleno{display:block;height:100%;border-radius:3px;background:var(--ban-3)}
+
+/* ---------- Responsive 1500 / 1250 / 900 ---------- */
+@media (max-width:1500px){
+  .lk-top{grid-template-columns:250px 1fr}
+  .lk-anillo{width:180px;height:180px}
+  .lk-anillo canvas{max-height:180px}
+  .lk-anillo .lk-num{font-size:34px}
+}
+@media (max-width:1250px){
+  .lk-top{grid-template-columns:1fr}
+  .lk-semanas{grid-template-columns:1fr}
+  .kanban{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  main{padding:14px}
+  .lk-anillo{width:160px;height:160px}
+  .lk-anillo canvas{max-height:160px}
+  .lk-anillo .lk-num{font-size:30px}
+}
+
+/* Encabezados de tarjeta y títulos de gráfico legibles en modo oscuro
+   (el color --ban-2 es azul muy oscuro y desaparece sobre fondo oscuro). */
+body.dark .card-header h3{color:#93c5fd}
+body.dark h1{color:#e6edf6}
+body.dark .ct-chart h4,body.dark .lk-ppc h4{color:#5b6b80}
+body.dark .ct-sig .ct-sig-k{color:#93c5fd}
+body.dark .ct-tarjeta .ct-lab{color:#5b6b80}
+body.dark .lk-sem-h strong{color:#93c5fd}
+body.dark .kanban-col-h{color:#cbd5e1}
+body.dark .lk-anillo .lk-cap{color:#5b6b80}
+/* ---------- Modo oscuro ---------- */
+body.dark{--bg:#0b1220;--text:#e6edf6;--muted:#5b6b80;--card:#111a2b;--border:#1f2b3d;--shadow:0 2px 10px rgba(0,0,0,.45)}
+body.dark .card-header,body.dark .lk-sem-h{background:#0f1826}
+body.dark .kanban-col{background:#0d1624}
+body.dark .kanban-col .cont{background:#111a2b;color:#93c5fd}
+body.dark th{background:#16213a;color:#93c5fd}
+body.dark tbody tr:hover td{background:#152033}
+body.dark .lk-barra .pista{background:#1f2b3d}
+body.dark .lk-comp .lk-causa{background:#25121a;color:#fca5a5}
+body.dark .b-ok{background:#12351f;color:#86efac}
+body.dark .b-warn{background:#3a2c07;color:#fcd34d}
+body.dark .b-bad{background:#3b1117;color:#fca5a5}
+body.dark .b-neutro{background:#1b2637;color:#cbd5e1}
+body.dark .lk-banda.ok{background:#0d1f14;border-color:#166534;color:#86efac}
+body.dark .lk-banda.warn{background:#241d08;border-color:#92400e;color:#fcd34d}
+body.dark .lk-banda.bad{background:#25121a;border-color:#991b1b;color:#fca5a5}

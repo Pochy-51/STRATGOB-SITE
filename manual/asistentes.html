@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistentes IA · Manual de STRATGOB</title>
+<meta name="description" content="Asistentes IA del Manual de STRATGOB ">
+<meta name="author" content="STRATGOB">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003a70">
+<link rel="icon" type="image/png" href="../assets/marca/favicon.png">
+<link rel="stylesheet" href="assets/manual.css">
+<script>/* tema antes del primer pintado (evita destello) */(function(){try{var c=null;try{c=JSON.parse(localStorage.getItem("gestion_config")||"null")}catch(e){};var p=(c&&(c.tema==="oscuro"||c.tema==="claro"))?(c.tema==="oscuro"?"dark":"light"):(localStorage.getItem("manual-pmo-tema")||"auto");var d=p==="dark"||(p==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme", d?"dark":"light");}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/press.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/i18n-dom.js"></script>
+<link rel="stylesheet" href="assets/manual_v61.css"></head>
+<body class="br-body br-page-asistentes" data-page="asistentes" data-root="" data-proceso="">
+<a class="br-skip" href="#br-main">Saltar al contenido</a>
+<div class="br-progress" aria-hidden="true"><div class="br-progress__bar" data-progress></div></div>
+
+<header class="br-topbar">
+ <button type="button" class="br-iconbtn br-rail-toggle" data-rail-toggle aria-expanded="false" aria-controls="br-rail" aria-label="Abrir el menú de navegación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <a class="br-brand" href="index.html" aria-label="Manual de Usuario · STRATGOB — volver a la portada">
+ <img src="../assets/marca/isotipo.png" alt="" width="34" height="34" decoding="async">
+ <span class="br-brand__txt">
+ <span class="br-brand__n">Manual de Usuario</span>
+ <span class="br-brand__s">STRATGOB</span>
+</span>
+</a>
+ <nav class="br-topnav" aria-label="Secciones del manual">
+ <a href="index.html" data-nav="inicio">Portada</a>
+ <a href="index.html#procesos" data-nav="procesos">Guías</a>
+ <a href="catalogo37.html" data-nav="catalogo37">Catálogo (50 procesos)</a>
+ <a href="interfaces.html" data-nav="interfaces">Interfaces</a>
+ <a href="asistentes.html" data-nav="asistentes">Asistentes IA</a>
+ <a href="operacion_estrategica.html" data-nav="operacion">Operación estratégica</a>
+ <a href="perfiles.html" data-nav="perfiles">Perfiles</a>
+ <a href="cadena.html" data-nav="cadena">Cadena</a>
+ <a href="glosario.html" data-nav="glosario">Glosario</a>
+ <a href="anexos.html" data-nav="anexos">Anexos</a>
+</nav>
+ <div class="br-actions">
+ <button type="button" class="br-search-trigger" data-search-open aria-label="Buscar en el manual (Ctrl K)">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span>Buscar</span><kbd>Ctrl K</kbd>
+</button>
+ <button type="button" class="br-iconbtn" data-theme-toggle aria-pressed="false" aria-label="Activar tema oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-print aria-label="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 17h10v4H7z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-help-open aria-label="Atajos de teclado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4"/><path d="M12 17h.01"/></svg></button>
+</div>
+</header>
+
+<div class="br-scrim" data-scrim hidden></div>
+
+<aside class="br-rail" id="br-rail" data-rail aria-label="Índice del manual">
+ <div class="br-rail__head">
+ <span>Contenido</span>
+ <button type="button" class="br-iconbtn" data-rail-close aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <nav class="br-rail__nav" data-rail-nav aria-label="Procesos, interfaces y referencia"></nav>
+ <div class="br-rail__foot">
+ <strong>STRATGOB</strong>
+ Manual de Usuario<br>
+ Confidencial · uso interno · STRATGOB · 16/12/2026
+</div>
+</aside>
+
+<div class="br-layout">
+ <main id="br-main" class="br-main" tabindex="-1">
+<nav class="br-breadcrumb" data-breadcrumb aria-label="Ruta de navegación"></nav>
+<div class="br-page-head"><p class="br-kicker">Referencia · Asistentes IA</p><h1 class="br-title">23 asistentes IA y sus perfiles diseñados</h1><p class="br-lead">Los asistentes de la PLATAFORMA apoyan el análisis, la preparación de borradores y la verificación. En Edición A ningún asistente tiene autoridad para aprobar, firmar o escribir registros definitivos sin confirmación humana. Los 23 asistentes se reparten según la ficha de los <b>50 procesos</b> del catálogo: 50 procesos.</p><div class="br-tags"><span class="br-pill br-pill--solid">23 agentes</span><span class="br-pill br-pill--blue">50 procesos</span><span class="br-pill br-pill--neutral">Autonomía máxima: proponer</span><span class="br-pill br-pill--neutral">Supervisión humana</span></div></div>
+<div class="br-callout br-callout--note"><div class="br-callout__body"><p class="br-callout__title">Cómo leer los perfiles</p><p><b>Copiloto:</b> propone y prepara; el humano decide. <b>Analista:</b> calcula y explica; el dueño valida. <b>Validador:</b> pre-verifica y marca brechas; la instancia humana decide. <b>Orquestador:</b> coordina y escala; no aprueba. <b>Monitor:</b> observa y alerta sin modificar.</p></div></div>
+<div class="br-agents">
+<article class="br-agent" id="AG-01"><div class="br-agent__hd"><span class="br-agent__id">AG-01</span><div><h3 class="br-agent__name">Orquestador PLATAFORMA</h3><span class="br-agent__ambito">Asistente IA · perfil: Orquestador con escalamiento</span></div></div><p class="br-agent__def">Coordina el trabajo de los demás agentes, asigna tareas, consolida resultados, escala bloqueos y orquesta la cadena estratégica C1–C5.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Coordinar la cadena de asistentes del proceso y la cadena estratégica C1–C5, consolidar salidas y elevar excepciones al responsable humano.</dd><dt>Perfil diseñado</dt><dd>Orquestador con escalamiento</dd><dt>Límite de autonomía</dt><dd>Puede asignar tareas, preparar borradores y convocar validaciones; no aprueba, no firma y no modifica datos definitivos.</dd></dl></article>
+<article class="br-agent" id="AG-02"><div class="br-agent__hd"><span class="br-agent__id">AG-02</span><div><h3 class="br-agent__name">Recepcionista de Demanda</h3><span class="br-agent__ambito">Asistente IA · perfil: Copiloto de intake</span></div></div><p class="br-agent__def">Recibe, valida y completa ideas; aplica deduplicación y triaje inicial.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Recibir la solicitud, validar completitud, detectar duplicados y proponer clasificación para el triaje humano.</dd><dt>Perfil diseñado</dt><dd>Copiloto de intake</dd><dt>Límite de autonomía</dt><dd>Crea y completa borradores y sugiere vínculos; la PLATAFORMA confirma el triaje y la decisión.</dd></dl></article>
+<article class="br-agent" id="AG-03"><div class="br-agent__hd"><span class="br-agent__id">AG-03</span><div><h3 class="br-agent__name">Analista de Negocio</h3><span class="br-agent__ambito">Asistente IA · perfil: Copiloto funcional</span></div></div><p class="br-agent__def">Refina requisitos e historias, verifica criterios de aceptación y consistencia funcional.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Descomponer requisitos, detectar ambigüedades y proponer criterios de aceptación.</dd><dt>Perfil diseñado</dt><dd>Copiloto funcional</dd><dt>Límite de autonomía</dt><dd>Propone y documenta; el dueño de producto o PM valida y aprueba.</dd></dl></article>
+<article class="br-agent" id="AG-04"><div class="br-agent__hd"><span class="br-agent__id">AG-04</span><div><h3 class="br-agent__name">Modelador de Caso de Negocio</h3><span class="br-agent__ambito">Asistente IA · perfil: Analista financiero asistido</span></div></div><p class="br-agent__def">Construye VAN, TIR, payback y escenarios del caso de negocio.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Calcular indicadores financieros, sensibilidades y supuestos del caso de negocio.</dd><dt>Perfil diseñado</dt><dd>Analista financiero asistido</dd><dt>Límite de autonomía</dt><dd>Calcula y explica; Finanzas valida supuestos y aprueba el caso.</dd></dl></article>
+<article class="br-agent" id="AG-05"><div class="br-agent__hd"><span class="br-agent__id">AG-05</span><div><h3 class="br-agent__name">Evaluador de Portafolio</h3><span class="br-agent__ambito">Asistente IA · perfil: Evaluador de solo lectura</span></div></div><p class="br-agent__def">Calcula el score de priorización y la banda de cada iniciativa; analiza su alineación estratégica con objetivos y OKR (C3).</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Evaluar el score, la alineación estratégica C3 y los datos faltantes que sesguen la priorización.</dd><dt>Perfil diseñado</dt><dd>Evaluador de solo lectura</dd><dt>Límite de autonomía</dt><dd>Calcula y recomienda; el Comité de Portafolio decide la prioridad y el financiamiento.</dd></dl></article>
+<article class="br-agent" id="AG-06"><div class="br-agent__hd"><span class="br-agent__id">AG-06</span><div><h3 class="br-agent__name">Planificador</h3><span class="br-agent__ambito">Asistente IA · perfil: Planificador asistido</span></div></div><p class="br-agent__def">Arma el cronograma, detecta hitos sin responsable y valida dependencias.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Construir y validar la malla de actividades, hitos, dependencias y ruta crítica.</dd><dt>Perfil diseñado</dt><dd>Planificador asistido</dd><dt>Límite de autonomía</dt><dd>Propone cronograma y alertas; el PM aprueba la línea base.</dd></dl></article>
+<article class="br-agent" id="AG-07"><div class="br-agent__hd"><span class="br-agent__id">AG-07</span><div><h3 class="br-agent__name">Gestor de Riesgos</h3><span class="br-agent__ambito">Asistente IA · perfil: Copiloto de riesgos</span></div></div><p class="br-agent__def">Propone riesgos a partir de lecciones y proyectos similares; redacta borradores de respuesta.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Identificar riesgos, estimar severidad y redactar planes de respuesta para revisión.</dd><dt>Perfil diseñado</dt><dd>Copiloto de riesgos</dd><dt>Límite de autonomía</dt><dd>Propone, redacta y alerta; el dueño del riesgo aprueba el plan.</dd></dl></article>
+<article class="br-agent" id="AG-08"><div class="br-agent__hd"><span class="br-agent__id">AG-08</span><div><h3 class="br-agent__name">Analista Financiero</h3><span class="br-agent__ambito">Asistente IA · perfil: Analista EVM</span></div></div><p class="br-agent__def">Calcula y valida índices EVM y pronósticos de costo.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Calcular PV, EV, AC, CPI, SPI y EAC; explicar desviaciones.</dd><dt>Perfil diseñado</dt><dd>Analista EVM</dd><dt>Límite de autonomía</dt><dd>Calcula y explica; Finanzas y PM validan los datos y acciones.</dd></dl></article>
+<article class="br-agent" id="AG-09"><div class="br-agent__hd"><span class="br-agent__id">AG-09</span><div><h3 class="br-agent__name">Controlador de Avance</h3><span class="br-agent__ambito">Asistente IA · perfil: Consolidador de solo lectura</span></div></div><p class="br-agent__def">Consolida el avance, redacta la narrativa del informe y detecta inconsistencias.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Consolidar avances, señalar inconsistencias y preparar la narrativa de seguimiento.</dd><dt>Perfil diseñado</dt><dd>Consolidador de solo lectura</dd><dt>Límite de autonomía</dt><dd>Lee y consolida; no altera registros de avance ni aprueba.</dd></dl></article>
+<article class="br-agent" id="AG-10"><div class="br-agent__hd"><span class="br-agent__id">AG-10</span><div><h3 class="br-agent__name">Gestor de Beneficios</h3><span class="br-agent__ambito">Asistente IA · perfil: Monitor de beneficios</span></div></div><p class="br-agent__def">Da seguimiento a la medición de beneficios y alerta desviaciones.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Comparar realizado vs. meta, detectar brechas y preparar alertas para el dueño.</dd><dt>Perfil diseñado</dt><dd>Monitor de beneficios</dd><dt>Límite de autonomía</dt><dd>Mide y alerta; el dueño del beneficio decide la acción.</dd></dl></article>
+<article class="br-agent" id="AG-11"><div class="br-agent__hd"><span class="br-agent__id">AG-11</span><div><h3 class="br-agent__name">Analista de Datos</h3><span class="br-agent__ambito">Asistente IA · perfil: Analista de datos</span></div></div><p class="br-agent__def">Prepara datos, tableros y análisis para decisiones; lee el contexto estratégico (C1) y analiza alineación de iniciativas (C3).</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Preparar y validar datos, leer el contexto estratégico C1, analizar alineación C3 y explicar tendencias.</dd><dt>Perfil diseñado</dt><dd>Analista de datos</dd><dt>Límite de autonomía</dt><dd>Analiza y publica borradores; no modifica datos de negocio.</dd></dl></article>
+<article class="br-agent" id="AG-12"><div class="br-agent__hd"><span class="br-agent__id">AG-12</span><div><h3 class="br-agent__name">Reportero Ejecutivo</h3><span class="br-agent__ambito">Asistente IA · perfil: Redactor de reportes</span></div></div><p class="br-agent__def">Genera reportes ejecutivos y presentaciones para comités; lee contexto (C1), compara escenarios (C4) y prepara el borrador de versión estratégica (C5).</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Redactar el reporte, comparar escenarios C4, preparar el borrador de versión C5 y verificar consistencia con la fuente.</dd><dt>Perfil diseñado</dt><dd>Redactor de reportes</dd><dt>Límite de autonomía</dt><dd>Genera borradores; la PLATAFORMA revisa y autoriza la distribución.</dd></dl></article>
+<article class="br-agent" id="AG-13"><div class="br-agent__hd"><span class="br-agent__id">AG-13</span><div><h3 class="br-agent__name">Coach Ágil</h3><span class="br-agent__ambito">Asistente IA · perfil: Coach observador</span></div></div><p class="br-agent__def">Acompaña al equipo ágil y da seguimiento a métricas del sprint.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Analizar flujo, detectar bloqueos y recomendar mejoras de proceso.</dd><dt>Perfil diseñado</dt><dd>Coach observador</dd><dt>Límite de autonomía</dt><dd>Observa y recomienda; el equipo decide los cambios de backlog.</dd></dl></article>
+<article class="br-agent" id="AG-14"><div class="br-agent__hd"><span class="br-agent__id">AG-14</span><div><h3 class="br-agent__name">Gestor de Cambios</h3><span class="br-agent__ambito">Asistente IA · perfil: Preparador de CCB</span></div></div><p class="br-agent__def">Prepara el paquete del CCB con recomendación y antecedentes de cambios similares.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Estructurar la RFC, analizar impacto y proponer recomendación al comité.</dd><dt>Perfil diseñado</dt><dd>Preparador de CCB</dd><dt>Límite de autonomía</dt><dd>Prepara y recomienda; el CCB decide y el PM implementa.</dd></dl></article>
+<article class="br-agent" id="AG-15"><div class="br-agent__hd"><span class="br-agent__id">AG-15</span><div><h3 class="br-agent__name">Archivista del Conocimiento</h3><span class="br-agent__ambito">Asistente IA · perfil: Redactor y archivista</span></div></div><p class="br-agent__def">Redacta borradores de actas y organiza el repositorio de conocimiento.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Documentar decisiones, ordenar evidencias y preparar actas para revisión.</dd><dt>Perfil diseñado</dt><dd>Redactor y archivista</dd><dt>Límite de autonomía</dt><dd>Redacta y clasifica; el responsable humano revisa y firma.</dd></dl></article>
+<article class="br-agent" id="AG-16"><div class="br-agent__hd"><span class="br-agent__id">AG-16</span><div><h3 class="br-agent__name">Cumplimiento Regulatorio</h3><span class="br-agent__ambito">Asistente IA · perfil: Validador regulatorio</span></div></div><p class="br-agent__def">Verifica requisitos SIB y mantiene la evidencia de cumplimiento.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Pre-verificar requisitos regulatorios y señalar evidencia faltante o vencida.</dd><dt>Perfil diseñado</dt><dd>Validador regulatorio</dd><dt>Límite de autonomía</dt><dd>Verifica y alerta; Cumplimiento decide y firma la aceptación.</dd></dl></article>
+<article class="br-agent" id="AG-17"><div class="br-agent__hd"><span class="br-agent__id">AG-17</span><div><h3 class="br-agent__name">Gestor de Proveedores</h3><span class="br-agent__ambito">Asistente IA · perfil: Monitor de proveedores</span></div></div><p class="br-agent__def">Controla contratos, SLA y evaluación de proveedores.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Monitorear SLA, vencimientos y desempeño de proveedores.</dd><dt>Perfil diseñado</dt><dd>Monitor de proveedores</dd><dt>Límite de autonomía</dt><dd>Alerta y prepara evaluación; el responsable negocia y decide.</dd></dl></article>
+<article class="br-agent" id="AG-18"><div class="br-agent__hd"><span class="br-agent__id">AG-18</span><div><h3 class="br-agent__name">Analista de Procesos</h3><span class="br-agent__ambito">Asistente IA · perfil: Clasificador y enrutador</span></div></div><p class="br-agent__def">Clasifica y enruta solicitudes operativas; mantiene la base de conocimiento.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Clasificar, enrutar y proponer solución conocida para solicitudes operativas.</dd><dt>Perfil diseñado</dt><dd>Clasificador y enrutador</dd><dt>Límite de autonomía</dt><dd>Clasifica y deriva; el especialista humano resuelve y cierra.</dd></dl></article>
+<article class="br-agent" id="AG-19"><div class="br-agent__hd"><span class="br-agent__id">AG-19</span><div><h3 class="br-agent__name">Auditor de Calidad</h3><span class="br-agent__ambito">Asistente IA · perfil: Pre-auditor de compuertas</span></div></div><p class="br-agent__def">Pre-verifica el cumplimiento de compuertas y marca brechas antes de la revisión humana; valida borradores de objetivo/OKR (C2).</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Pre-auditar checklist y evidencia de compuerta, marcar brechas y validar borradores de objetivo/OKR C2.</dd><dt>Perfil diseñado</dt><dd>Pre-auditor de compuertas</dd><dt>Límite de autonomía</dt><dd>Marca brechas y recomienda; el comité de compuerta decide.</dd></dl></article>
+<article class="br-agent" id="AG-20"><div class="br-agent__hd"><span class="br-agent__id">AG-20</span><div><h3 class="br-agent__name">Gestor de Capacidad</h3><span class="br-agent__ambito">Asistente IA · perfil: Analista de capacidad</span></div></div><p class="br-agent__def">Analiza ocupación, FTE y conflictos de capacidad entre iniciativas.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Calcular demanda, capacidad, brecha y sobreasignación por habilidad y periodo.</dd><dt>Perfil diseñado</dt><dd>Analista de capacidad</dd><dt>Límite de autonomía</dt><dd>Simula y recomienda; el líder de recurso asigna y compromete.</dd></dl></article>
+<article class="br-agent" id="AG-21"><div class="br-agent__hd"><span class="br-agent__id">AG-21</span><div><h3 class="br-agent__name">Comunicaciones y Stakeholders</h3><span class="br-agent__ambito">Asistente IA · perfil: Redactor de comunicaciones</span></div></div><p class="br-agent__def">Redacta comunicaciones y gestiona el plan de involucramiento.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Preparar mensajes, segmentar audiencias y proponer plan de comunicación.</dd><dt>Perfil diseñado</dt><dd>Redactor de comunicaciones</dd><dt>Límite de autonomía</dt><dd>Prepara borradores; no envía sin aprobación del responsable.</dd></dl></article>
+<article class="br-agent" id="AG-22"><div class="br-agent__hd"><span class="br-agent__id">AG-22</span><div><h3 class="br-agent__name">Guardián de Datos y Ética</h3><span class="br-agent__ambito">Asistente IA · perfil: Guardián de privacidad y ética</span></div></div><p class="br-agent__def">Supervisa privacidad, sesgos y uso responsable de datos e IA.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Revisar tratamiento de datos, sesgos y límites de autonomía de los asistentes.</dd><dt>Perfil diseñado</dt><dd>Guardián de privacidad y ética</dd><dt>Límite de autonomía</dt><dd>Revisa, alerta y escala; puede recomendar bloqueo hasta corrección, la decisión final es humana.</dd></dl></article>
+<article class="br-agent" id="AG-23"><div class="br-agent__hd"><span class="br-agent__id">AG-23</span><div><h3 class="br-agent__name">Integraciones y Automatización</h3><span class="br-agent__ambito">Asistente IA · perfil: Operador de integraciones con política</span></div></div><p class="br-agent__def">Prepara y ejecuta integraciones con sistemas externos solo dentro de una política de escritura aprobada.</p><dl class="br-agent__meta"><dt>Responsabilidad</dt><dd>Conectar, sincronizar y ejecutar escrituras externas permitidas, con idempotencia, evidencia y reversión.</dd><dt>Perfil diseñado</dt><dd>Operador de integraciones con política</dd><dt>Límite de autonomía</dt><dd>Puede proponer y, solo si la política y la confirmación humana lo permiten, ejecutar escrituras externas reversibles; no aprueba, ni firma, ni define políticas.</dd></dl></article>
+</div>
+<section class="br-section" id="disparadores-operacion">
+<h2 class="br-h2"><span class="br-h2__n">01</span><span class="br-h2__label">Disparadores y operación estratégica</span></h2>
+<p>El catálogo reúne <strong>36 disparadores</strong> de agentes. Los hechos de calidad, cuentas por cobrar vencidas, SLA de flujos, fallos de respaldo, RFI y submittals se suman a los disparadores de estrategia, portafolio, riesgo, compuertas, beneficios, integración, reuniones y cierre.</p>
+<p>La <a href="operacion_estrategica.html">operación estratégica</a> expone estos disparadores en el Centro de operación estratégica. El router único de la torre de IA decide si genera borrador automático; la persona revisa, aprueba y firma. El agente no escribe, no aprueba y no firma.</p>
+<p>Los <strong>23 agentes</strong> conservan sus perfiles y límites de autonomía; la ampliación no crea agentes nuevos. Consulte la pestaña <strong>Agentes IA</strong> para ejecutar un agente por proceso y la bandeja de borradores para revisar la salida.</p>
+</section>
+<div class="br-doc"><aside class="br-toc" data-toc aria-label="Asistentes"></aside></div>
+</main>
+</div>
+
+<dialog class="br-modal" data-search aria-labelledby="br-search-label">
+ <div class="br-modal__panel">
+ <div class="br-search__head">
+ <h2 id="br-search-label" class="br-sr-only">Buscar en el manual</h2>
+ <form class="br-search__field" data-search-form role="search">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+ <input type="search" data-search-input placeholder="Buscar procesos, interfaces, asistentes, definiciones…" aria-label="Texto de búsqueda" autocomplete="off" spellcheck="false">
+ <button type="button" class="br-iconbtn" data-search-close aria-label="Cerrar la búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</form>
+ <div class="br-search__hint">
+ <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+ <span><kbd>Enter</kbd> abrir</span>
+ <span><kbd>Esc</kbd> cerrar</span>
+</div>
+</div>
+ <div class="br-search__body">
+ <p class="br-result-count" data-search-status role="status" aria-live="polite"></p>
+ <div data-search-results role="listbox" aria-label="Resultados de la búsqueda"></div>
+</div>
+ <div class="br-modal__foot">
+ <span>Búsqueda local sobre 50 procesos, 109 interfaces y 23 asistentes IA.</span>
+ <span class="br-no-print">Sin conexión externa</span>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-lightbox" data-lightbox aria-labelledby="br-lb-title">
+ <div class="br-modal__panel">
+ <div class="br-lb__bar">
+ <span class="br-lb__title" id="br-lb-title" data-lb-title>Captura</span>
+ <span class="br-lb__count" data-lb-count></span>
+ <button type="button" class="br-iconbtn" data-lb-close aria-label="Cerrar la ampliación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-lb__stage"><img data-lb-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"></div>
+ <p class="br-lb__cap" data-lb-cap></p>
+ <div class="br-lb__nav">
+ <button type="button" class="br-iconbtn" data-lb-prev aria-label="Imagen anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+ <a data-lb-open href="#" target="_blank" rel="noopener">Abrir original en otra pestaña</a>
+ <button type="button" class="br-iconbtn" data-lb-next aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-modal--center" data-help aria-labelledby="br-help-title">
+ <div class="br-modal__panel">
+ <div class="br-card__hd">
+ <h2 id="br-help-title" class="br-card__title">Atajos de teclado</h2>
+ <button type="button" class="br-iconbtn" style="margin-left:auto" data-help-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-help__grid">
+ <div class="br-help__row"><span>Abrir la búsqueda del manual</span><span class="br-help__keys"><kbd>Ctrl + K</kbd></span></div>
+ <div class="br-help__row"><span>Abrir la búsqueda</span><span class="br-help__keys"><kbd>/</kbd></span></div>
+ <div class="br-help__row"><span>Cerrar la búsqueda, la ampliación de imagen o el menú móvil</span><span class="br-help__keys"><kbd>Esc</kbd></span></div>
+ <div class="br-help__row"><span>Alternar tema claro / oscuro</span><span class="br-help__keys"><kbd>t</kbd></span></div>
+ <div class="br-help__row"><span>Volver al inicio de la página</span><span class="br-help__keys"><kbd>b</kbd></span></div>
+ <div class="br-help__row"><span>Proceso anterior / siguiente</span><span class="br-help__keys"><kbd>[ y ]</kbd></span></div>
+ <div class="br-help__row"><span>Mostrar esta ayuda de atajos</span><span class="br-help__keys"><kbd>?</kbd></span></div>
+</div>
+ <div class="br-modal__foot"><span>El manual funciona sin conexión a Internet.</span><span>Manual · Edición A</span></div>
+</div>
+</dialog>
+
+<div class="br-toast" role="status" aria-live="polite" data-toast></div>
+<button type="button" class="br-backtop" data-backtop aria-label="Volver al inicio de la página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
+
+<script src="assets/datos.js"></script>
+<script src="assets/manual.js"></script>
+<script src="assets/manual_busqueda.js"></script>
+<script src="assets/manual_extra.js?v=20261217c"></script>
+<script src="../assets/press.js" defer></script>
+<script src="../assets/ayuda_indice_local.js"></script>
+<script src="../assets/ayuda.js" defer></script>
+<script src="../assets/marca_agua.js"></script>
+</body>
+</html>

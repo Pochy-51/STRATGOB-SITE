@@ -1,0 +1,25 @@
+/* ============================================================================
+   Manual de Usuario · Sistema de diseño
+   Hoja de estilos de entrada · manual.css
+   ----------------------------------------------------------------------------
+   La cascada se compone en el orden de los @import; no reordenar ni retirar
+   ninguno: el resultado es el mismo que el de la hoja única anterior.
+   Contenido
+     manual_base.css        01. Tokens · 02. Reset y base · 03. Accesibilidad
+                            04. Shell: topbar, rail lateral y layout
+     manual_componentes.css 04. Breadcrumb y pie · 05. Tipografía editorial
+                            06. Componentes: tarjetas, stats, pills, badges,
+                            callouts, tablas y chips de filtro
+     manual_contenido.css   07. Pasos, figuras y metadatos · 08. Catálogo de
+                            interfaces · 09. Asistentes IA · 10. Glosario y anexos
+     manual_portada.css     11. Portada · 12. Modales: búsqueda, lightbox, atajos
+                            13. Tema oscuro
+     manual_responsive.css  14. Responsive (1440 / 1024 / 768 / 375) · 15. Impresión
+                            y PDF · Catálogo de los 37 procesos
+   Sin dependencias externas: tipografía del sistema, iconos SVG en línea.
+   ========================================================================== */
+@import url("manual_base.css");
+@import url("manual_componentes.css");
+@import url("manual_contenido.css");
+@import url("manual_portada.css");
+@import url("manual_responsive.css");

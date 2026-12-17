@@ -1,0 +1,208 @@
+/* Ampliación funcional 2026 — estilos compartidos (aditivo) */
+:root{
+  --amp-1:#00529B;--amp-2:#003A70;--amp-3:#0A7ABF;--amp-4:#E30613;
+  --amp-bg:#f1f5f9;--amp-card:#fff;--amp-border:#e2e8f0;--amp-text:#0f172a;--amp-muted:#475569;
+  --amp-ok:#16a34a;--amp-warn:#d97706;--amp-bad:#dc2626;
+}
+*{box-sizing:border-box}
+body.amp{margin:0;background:var(--amp-bg);color:var(--amp-text);font-family:"Segoe UI",Arial,sans-serif}
+.amp-top{background:linear-gradient(90deg,var(--amp-2),var(--amp-1));color:#fff;padding:12px 20px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.amp-top h1{margin:0;font-size:17px;font-weight:800}
+.amp-top .sub{font-size:11px;opacity:.9}
+.amp-top a{color:#dbeafe;text-decoration:none;font-size:11.5px;font-weight:700;
+  border:1px solid rgba(255,255,255,.35);border-radius:7px;padding:6px 10px}
+.amp-top a:hover{background:rgba(255,255,255,.15)}
+.amp-main{padding:18px 20px 40px;max-width:1600px;margin:0 auto}
+.amp-h1{font-size:18px;line-height:1.2;color:var(--amp-2);margin:0 0 10px}
+.amp-card{background:var(--amp-card);border:1px solid var(--amp-border);border-radius:12px;
+  box-shadow:0 1px 4px rgba(15,23,42,.06);margin-bottom:14px;overflow:hidden}
+.amp-card h2{margin:0;padding:11px 14px;font-size:13px;color:var(--amp-2);background:#fafbfc;border-bottom:1px solid var(--amp-border)}
+.amp-card .body{padding:14px}
+.amp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.amp-kpi{background:#fff;border:1px solid var(--amp-border);border-radius:10px;padding:11px 13px}
+.amp-kpi .v{font-size:21px;font-weight:800;color:var(--amp-1);line-height:1.1}
+.amp-kpi .l{font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--amp-muted);margin-top:4px}
+.amp-kpi.bad .v{color:var(--amp-bad)}.amp-kpi.ok .v{color:var(--amp-ok)}.amp-kpi.warn .v{color:var(--amp-warn)}
+.amp-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+.amp-controls label{font-size:10px;font-weight:800;color:var(--amp-muted);text-transform:uppercase;display:flex;flex-direction:column;gap:3px}
+.amp-controls input,.amp-controls select{font-size:12px;padding:5px 8px;border:1px solid var(--amp-border);border-radius:7px;background:#fff;min-width:110px}
+.amp-btn{background:var(--amp-1);color:#fff;border:none;border-radius:7px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer}
+.amp-btn:hover{background:var(--amp-2)}
+.amp-btn.sec{background:#fff;color:var(--amp-1);border:1px solid var(--amp-border)}
+.amp-btn.sm{padding:3px 7px;font-size:10px}
+.amp-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.amp-table th,.amp-table td{padding:6px 8px;border-bottom:1px solid var(--amp-border);text-align:left;vertical-align:top}
+.amp-table th{background:#f0f4f8;color:var(--amp-2);font-size:10px;text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0}
+.amp-table tr:hover td{background:#f8fafc}
+.amp-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.amp-scroll{max-height:480px;overflow:auto;border:1px solid var(--amp-border);border-radius:8px}
+.amp-badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:9.5px;font-weight:800}
+.b-ok{background:#dcfce7;color:#166534}.b-warn{background:#fef3c7;color:#92400e}
+.b-bad{background:#fee2e2;color:#991b1b}.b-neu{background:#e2e8f0;color:#334155}
+.amp-note{font-size:10.5px;color:var(--amp-muted);margin-top:8px;line-height:1.5}
+.amp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:1000px){.amp-grid2{grid-template-columns:1fr}}
+.amp-msg{padding:9px 12px;border-radius:8px;font-size:11.5px;margin-bottom:10px;display:none}
+.amp-msg.on{display:block}
+.amp-msg.err{background:#fee2e2;color:#991b1b}.amp-msg.ok{background:#dcfce7;color:#166534}
+/* Roadmap */
+.rm-wrap{overflow-x:auto}
+.rm-grid{display:grid;min-width:900px;gap:3px}
+.rm-head{font-size:9.5px;font-weight:800;color:#fff;background:var(--amp-2);padding:5px 4px;text-align:center;border-radius:5px}
+.rm-lane{font-size:11px;font-weight:800;color:var(--amp-2);padding:7px 6px;background:#f0f4f8;border-radius:5px}
+.rm-cell{height:30px;background:#f8fafc;border-radius:5px;position:relative}
+.rm-bar{position:absolute;top:5px;height:20px;border-radius:5px;color:#fff;font-size:9px;font-weight:800;
+  padding:3px 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:default}
+.rm-bar.run{background:#5b6b80}.rm-bar.ok{background:#16a34a}.rm-bar.warn{background:#d97706}.rm-bar.bad{background:#dc2626}
+.rm-bar.plan{background:#0A7ABF}
+/* Gantt */
+.gantt-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid #eef2f7;padding:3px 4px;font-size:11px}
+.gantt-wbs{width:70px;color:var(--amp-muted);font-variant-numeric:tabular-nums}
+.gantt-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gantt-bar{height:14px;border-radius:4px;background:#93c5fd;position:relative;min-width:4px}
+.gantt-bar.sum{background:#00529B}.gantt-bar.done{background:#16a34a}
+.gantt-dates{width:150px;text-align:right;color:var(--amp-muted);font-size:10px}
+.gantt-acts{display:flex;gap:2px}
+.gantt-acts button{border:1px solid var(--amp-border);background:#fff;border-radius:5px;font-size:10px;padding:1px 5px;cursor:pointer}
+/* Colaboración */
+.pres{display:flex;gap:6px;flex-wrap:wrap}
+.pres .u{background:#eff6ff;color:var(--amp-1);border:1px solid #bfdbfe;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800}
+.feed{border:1px solid var(--amp-border);border-radius:8px;max-height:260px;overflow:auto;padding:8px;background:#fafbfc;font-size:11px}
+.feed .e{padding:5px 7px;border-bottom:1px dashed #e2e8f0}
+.feed .e b{color:var(--amp-1)}
+.notif{display:flex;gap:9px;align-items:flex-start;padding:8px;border-bottom:1px solid #eef2f7}
+.notif .dot{width:8px;height:8px;border-radius:50%;background:#0A7ABF;margin-top:5px;flex-shrink:0}
+.notif.critica .dot{background:#dc2626}.notif.advertencia .dot{background:#d97706}
+.notif .t{font-size:11.5px;font-weight:700}.notif .m{font-size:10.5px;color:var(--amp-muted)}
+
+/* ============================================================================
+   V6.1 · task-73 · ACABADO MODERNO DE LAS VISTAS DE AMPLIACIÓN (aditivo)
+   Comparte los tokens globales cuando existen (ux_moderna.css) y cae a los
+   suyos propios si no. No cambia estructura, medidas ni contenido.
+   ============================================================================ */
+:root{
+  --amp-r: 12px;
+  --amp-r-sm: 8px;
+  --amp-sh-xs: 0 1px 2px rgba(15,23,42,.05);
+  --amp-sh-md: 0 10px 28px -14px rgba(15,23,42,.24);
+  --amp-ease: cubic-bezier(.2,.7,.2,1);
+  --amp-dur: 160ms;
+}
+
+/* Tarjetas y KPI: mismo acabado que el resto del producto */
+.amp-card{
+  border-radius:var(--amp-r);
+  box-shadow:var(--amp-sh-xs);
+  transition:box-shadow var(--amp-dur) var(--amp-ease);
+}
+@media (hover:hover) and (pointer:fine){
+  .amp-card:hover{box-shadow:var(--amp-sh-md);}
+}
+.amp-card h2{border-top-left-radius:calc(var(--amp-r) - 1px);border-top-right-radius:calc(var(--amp-r) - 1px);}
+.amp-kpi{
+  border-radius:var(--amp-r-sm);
+  box-shadow:var(--amp-sh-xs);
+  transition:box-shadow var(--amp-dur) var(--amp-ease),transform var(--amp-dur) var(--amp-ease);
+}
+@media (hover:hover) and (pointer:fine){
+  .amp-kpi:hover{box-shadow:var(--amp-sh-md);transform:translateY(-1px);}
+}
+
+/* Botones y controles: foco visible uniforme y pulsación (press.css) */
+.amp-btn{
+  border-radius:var(--amp-r-sm);
+  transition:background var(--amp-dur) var(--amp-ease),
+             border-color var(--amp-dur) var(--amp-ease),
+             color var(--amp-dur) var(--amp-ease);
+}
+.amp-btn:focus-visible,
+.amp-controls :is(input,select,textarea):focus-visible,
+.amp-table :is(a,button):focus-visible{
+  outline:2px solid var(--uxm-foco,var(--amp-3,#0A7ABF));
+  outline-offset:2px;
+  box-shadow:0 0 0 3px rgba(10,122,191,.22);
+}
+.amp-controls :is(input,select){border-radius:var(--amp-r-sm);}
+.amp-controls :is(input,select):focus-visible{border-color:var(--amp-3);}
+
+/* Tablas: cabecera pegajosa, cebreado suave y números tabulares */
+.amp-table thead th{position:sticky;top:0;z-index:1;}
+.amp-table tbody tr:nth-child(even)>td{background:#fbfcfe;}
+.amp-table tbody tr:hover>td{background:#f4f8fe;}
+.amp-table tr:focus-within>td{outline:2px solid var(--uxm-foco,var(--amp-3));outline-offset:-2px;}
+
+/* Estados vacíos y de carga que ya usan las vistas de ampliación */
+.amp-msg{display:none;}
+.amp-msg.on{display:block;border-radius:var(--amp-r-sm);}
+.amp-note{border-left:3px solid var(--amp-border);padding-left:9px;}
+
+/* Microanimación de entrada para contenido que pinta el JS después */
+@keyframes amp-entra{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.amp-entra{animation:amp-entra .26s var(--amp-ease) both;}
+
+/* Modo oscuro del producto (body.dark): las vistas de ampliación siguen la
+   paleta oscura del shell para no quedar como islas claras. */
+body.amp.dark{
+  --amp-bg:#0b1220;
+  --amp-card:#111a2b;
+  --amp-border:#1e293b;
+  --amp-text:#e2e8f0;
+  --amp-muted:#94a3b8;
+  --amp-sh-xs:0 1px 2px rgba(0,0,0,.4);
+  --amp-sh-md:0 10px 28px -14px rgba(0,0,0,.75);
+}
+body.amp.dark .amp-top{background:linear-gradient(90deg,#00284d,#00305c);}
+body.amp.dark .amp-card h2{background:#16233a;color:#93c5fd;border-bottom-color:#1e293b;}
+body.amp.dark .amp-kpi{background:#111a2b;}
+body.amp.dark .amp-table th,
+body.amp.dark .rm-lane,
+body.amp.dark .amp-table th{background:#16233a;color:#93c5fd;}
+body.amp.dark .amp-table tr:hover td,
+body.amp.dark .amp-table tbody tr:nth-child(even)>td{background:#0e1726;}
+body.amp.dark .amp-controls input,
+body.amp.dark .amp-controls select{background:#0e1726;border-color:#1e293b;color:#e2e8f0;}
+body.amp.dark .feed{background:#0e1726;border-color:#1e293b;}
+body.amp.dark .rm-cell{background:#0e1726;}
+body.amp.dark .rm-lane{color:#93c5fd;}
+body.amp.dark .amp-msg.err{background:#3a1a1a;color:#fca5a5;}
+body.amp.dark .amp-msg.ok{background:#052e16;color:#86efac;}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce){
+  .amp-card,.amp-kpi,.amp-btn,.amp-entra{transition:none !important;animation:none !important;}
+  .amp-kpi:hover{transform:none !important;}
+}
+
+/* Alto contraste forzado */
+@media (forced-colors: active){
+  .amp-card,.amp-kpi,.amp-msg.on{border:1px solid CanvasText;}
+}
+
+/* Responsive: la tabla conserva su scroll interno; los controles envuelven */
+@media (max-width: 640px){
+  .amp-main{padding:12px 12px 32px;}
+  .amp-controls{gap:7px;}
+  .amp-controls :is(input,select){min-width:0;max-width:100%;}
+  .amp-kpis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}
+}
+
+/* ============================================================================
+   V6.1 · task-73 · LEGIBILIDAD MÍNIMA (docs/159 · H-05)
+   Las declaraciones < 12 px de esta hoja suben a 11–12 px. Es un ajuste de
+   acabado: no cambia estructura ni contenido.
+   ============================================================================ */
+.amp-kpi .l{font-size:11.5px;letter-spacing:.4px;}
+.amp-table{font-size:12px;}
+.amp-table th{font-size:11.5px;}
+.amp-badge{font-size:10.5px;}
+.amp-note{font-size:11.5px;}
+.amp-msg{font-size:12px;}
+.amp-controls label{font-size:11px;}
+.amp-kpi .v{line-height:1.15;}
+@media (max-width:640px){
+  .amp-table th{font-size:10.5px;}
+  .amp-kpi .l{font-size:10.5px;}
+}
+
+

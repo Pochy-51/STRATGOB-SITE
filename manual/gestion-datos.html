@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión de datos y análisis — Manual de Usuario · STRATGOB</title>
+<meta name="description" content="Suplemento del manual de usuario: maestros, catálogos, caso de negocio, fórmulas, importación y pesos editables.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../assets/marca/favicon.png">
+<link rel="stylesheet" href="assets/manual.css">
+<script>/* tema antes del primer pintado */(function(){try{var c=null;try{c=JSON.parse(localStorage.getItem("gestion_config")||"null")}catch(e){};var p=(c&&(c.tema==="oscuro"||c.tema==="claro"))?(c.tema==="oscuro"?"dark":"light"):(localStorage.getItem("manual-pmo-tema")||"auto");var d=p==="dark"||(p==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme", d?"dark":"light");}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/press.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/i18n-dom.js"></script>
+<link rel="stylesheet" href="assets/manual_v61.css"></head>
+<body class="br-body br-page-home" data-page="home" data-root="">
+<a class="br-skip" href="#br-main">Saltar al contenido</a>
+<header class="br-topbar">
+ <a class="br-brand" href="index.html" aria-label="Volver a la portada del manual">
+ <img src="../assets/marca/isotipo.png" alt="" width="34" height="34">
+ <span class="br-brand__txt"><span class="br-brand__n">Manual de Usuario</span><span class="br-brand__s">STRATGOB</span></span>
+</a>
+ <nav class="br-topnav" aria-label="Secciones del manual">
+ <a href="index.html">Portada</a>
+ <a href="catalogo37.html">50 procesos</a>
+ <a href="interfaces.html">Interfaces</a>
+ <a href="gestion-datos.html" aria-current="page">Gestión de datos</a>
+ <a href="operacion_estrategica.html" data-nav="operacion">Operación estratégica</a>
+ <a href="anexos.html">Anexos</a>
+</nav>
+ <div class="br-actions"><a class="br-search-trigger" href="index.html">← Manual</a></div>
+</header>
+<main id="br-main" class="br-main" tabindex="-1">
+ <nav class="br-breadcrumb" aria-label="Ruta de navegación">Manual / Gestión de datos y análisis</nav>
+ <div class="br-page-head">
+ <p class="br-kicker">Actualización</p>
+ <h1 class="br-title">Gestión de datos y análisis</h1>
+ <p class="br-lead">Maestros y catálogos, caso de negocio, fórmulas, importación del modelo y pesos editables.</p>
+</div>
+ <div class="br-doc">
+ <section class="br-section">
+ <h2 class="br-h2"><span class="br-h2__n">01</span><span class="br-h2__label">Maestros y catálogos</span></h2>
+ <p>La vista <strong>/gestion/maestros.html</strong> permite crear, consultar, editar y eliminar datos de referencia que antes no tenían pantalla.</p>
+ <table class="br-table"><thead><tr><th>Grupo</th><th>Recursos</th></tr></thead><tbody>
+ <tr><td>Catálogos</td><td>Estados, formatos</td></tr>
+ <tr><td>Gobernanza</td><td>Compuertas y criterios</td></tr>
+ <tr><td>Riesgos</td><td>Escalas de impacto y probabilidad</td></tr>
+ <tr><td>Maestros</td><td>Unidades, centros de costo, monedas, tipos de cambio, portafolios, programas, recursos</td></tr>
+ <tr><td>Estrategia</td><td>Periodos, perspectivas, objetivos y pesos, programas, decisiones, beneficios y riesgos por objetivo</td></tr>
+ <tr><td>Plantillas</td><td>Plantillas, recursos y tareas de plantilla</td></tr>
+ <tr><td>RACI</td><td>Actividades, matriz y roles</td></tr>
+ <tr><td>Ayuda</td><td>Secciones y términos</td></tr>
+ <tr><td>Configuración</td><td>Parámetros</td></tr>
+ <tr><td>Operación</td><td>Mediciones de beneficio y dependencias externas</td></tr>
+</tbody></table>
+ <p>La pantalla muestra <strong>“Mapeo verificado · 31 recursos”</strong>. El servidor comprueba tabla, columnas y clave primaria contra PostgreSQL.</p>
+</section>
+
+ <section class="br-section">
+ <h2 class="br-h2"><span class="br-h2__n">02</span><span class="br-h2__label">Catálogo editable de procesos</span></h2>
+ <p>La vista <strong>/gestion/catalogo_procesos.html</strong> permite crear y editar procesos sin recompilar: código, nombre, familia, descripción, dueño (U01–U08), agente 100 %, SLA, orden, proceso administrativo y estado.</p>
+ <ul class="br-list">
+ <li>Alta y edición con validación de código (<code>[A-Z]{1,2}\d{2}</code>), nombre de 3 a 160 caracteres, familia del catálogo, dueño U01–U08 y SLA de 0 a 90 días.</li>
+ <li>Interruptor <strong>Activo</strong> con motivo obligatorio (mínimo 10 caracteres) y auditoría; la desactivación se bloquea si el proceso tiene solicitudes abiertas.</li>
+ <li>Botón <strong>Ver impacto</strong>: solicitudes abiertas, proyectos, decisiones, entregables y compuertas afectadas antes de desactivar.</li>
+ <li>Historial de altas, ediciones y activaciones con actor, fecha, antes/después y motivo.</li>
+ <li>Aviso de cambios sin guardar al seleccionar otro proceso o intentar salir de la página.</li>
+</ul>
+ <p>La pantalla se enlaza desde el menú de Gestión (junto a «Diseñador de compuertas») y desde el menú general en Gobierno. La exigibilidad de compuertas se administra en <strong>/gestion/compuertas.html</strong> (pestaña «Exigible»).</p>
+</section>
+
+ <section class="br-section">
+ <h2 class="br-h2"><span class="br-h2__n">03</span><span class="br-h2__label">Caso de negocio</span></h2>
+ <p>La vista <strong>/gestion/caso_negocio.html</strong> permite crear, calcular, guardar e importar casos de negocio.</p>
+ <ul class="br-list">
+ <li>Entradas: inversión, beneficio anual, costo operativo, crecimiento, tasa, año y horizonte.</li>
+ <li>Salidas: VAN, TIR, payback, ROI, relación beneficio/costo y decisión sugerida.</li>
+ <li>Importación JSON, CSV y XLSX.</li>
+ <li>Los indicadores calculados del archivo se ignoran y se recalculan en el servidor.</li>
+</ul>
+</section>
+
+ <section class="br-section">
+ <h2 class="br-h2"><span class="br-h2__n">04</span><span class="br-h2__label">Modelo de portafolio</span></h2>
+ <p>El modelo permite editar los siete pesos de priorización, guardarlos y recalcular score, banda, ranking y decisión.</p>
+ <p>También permite importar proyectos y las tablas de beneficios, capacidad, catálogo, glosario, instrucciones, KPI y riesgos.</p>
+</section>
+
+ <section class="br-section">
+ <h2 class="br-h2"><span class="br-h2__n">05</span><span class="br-h2__label">Pesos estratégicos</span></h2>
+ <p>Desde Planificación Estratégica → <strong>Pesos estratégicos</strong> o desde Maestros → <strong>Objetivos y pesos estratégicos</strong> se editan los pesos de los objetivos. Los valores se cargan desde PostgreSQL y se guardan con validación de grupo y perspectiva.</p>
+ <p>Los pesos de las perspectivas se editan en Maestros → <strong>Perspectivas</strong>.</p>
+</section>
+
+ <section class="br-section">
+ <h2 class="br-h2"><span class="br-h2__n">06</span><span class="br-h2__label">Validación de cobertura</span></h2>
+ <table class="br-table"><thead><tr><th>Indicador</th><th>Valor</th></tr></thead><tbody>
+ <tr><td>Tablas del inventario</td><td>92</td></tr>
+ <tr><td>Columnas</td><td>947</td></tr>
+ <tr><td>Tablas capturables sin interfaz</td><td>0</td></tr>
+ <tr><td>Recursos CRUD</td><td>31</td></tr>
+ <tr><td>Tablas de importación del modelo</td><td>7</td></tr>
+ <tr><td>Procesos del catálogo</td><td>50</td></tr>
+ <tr><td>Interfaces HTML</td><td >84</td></tr>
+</tbody></table>
+ <p>El detalle está en el libro la documentación de referencia y en la guía de implementación la documentación de referencia.</p>
+</section>
+</div>
+ <section class="br-section">
+ <h2 class="br-h2"><span class="br-h2__n">07</span><span class="br-h2__label">Administración de IA</span></h2>
+ <p>El centro <strong>/admin_ia.html</strong> reúne el motor, los 23 agentes, la configuración del Asistente, las políticas, el consumo y las pruebas controladas.</p>
+ <table class="br-table"><thead><tr><th>Sección</th><th>Uso</th></tr></thead><tbody>
+ <tr><td>Agentes</td><td>Habilitar/deshabilitar, modelo, temperatura, tokens e instrucción por agente</td></tr>
+ <tr><td>Asistente</td><td>Nombre, bienvenida, tono, idioma, formato, voz, memoria, contexto y límites</td></tr>
+ <tr><td>Orquestador</td><td>Modo, confirmación, máximo de agentes y de pasos</td></tr>
+ <tr><td>Políticas</td><td>Guardrails, aprobación humana y límite por hora</td></tr>
+ <tr><td>Consumo y auditoría</td><td>Últimos eventos de ejecución</td></tr>
+ <tr><td>Prueba</td><td>Ejecución controlada de un proceso/agente</td></tr>
+</tbody></table>
+ <p>El motor global se configura en <strong>/admin_motor_ia.html</strong>: proveedor, URL, modelo, clave, timeout, temperatura y tokens. Los valores por agente vacíos heredan el motor global.</p>
+ <p>El menú lateral permanece fijo y solo se mueve con la rueda, el arrastre o la barra del ratón.</p>
+</section>
+
+ <section class="br-section">
+ <h2 class="br-h2"><span class="br-h2__n">08</span><span class="br-h2__label">Orquestador AG-01 y asistente</span></h2>
+ <p>En <strong>/asistente.html</strong>, el botón <strong>AG-01</strong> envía la necesidad al orquestador. AG-01 devuelve un plan con agentes y procesos; el usuario revisa y confirma <strong>Ejecutar plan</strong>.</p>
+ <p>El flujo es: usuario → Asistente → AG-01 → agentes de solo lectura → AG-01 consolida → Asistente → usuario. La orquestación no aprueba, firma, escribe ni promueve.</p>
+ <p>servicios de integración: <code></code> y <code></code>. La configuración está en Administración IA → Orquestador.</p>
+</section>
+</main>
+<footer class="br-footer"><span>STRATGOB · Manual del 16/12/2026 · Suplemento del manual · Confidencial · uso interno · STRATGOB</span><a href="procesos_complementarios.html">Guías de proceso</a> · <a href="index.html">Volver a la portada</a></footer>
+<script src="assets/manual.js"></script>
+<script src="assets/manual_busqueda.js"></script>
+<script src="assets/manual_extra.js?v=20261217c"></script>
+<script src="../assets/press.js" defer></script>
+<script src="../assets/ayuda_indice_local.js"></script>
+<script src="../assets/ayuda.js" defer></script>
+<script src="../assets/marca_agua.js"></script>
+</body>
+</html>

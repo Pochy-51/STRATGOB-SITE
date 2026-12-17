@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glosario · Manual de STRATGOB</title>
+<meta name="description" content="Glosario del Manual de STRATGOB ">
+<meta name="author" content="STRATGOB">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003a70">
+<link rel="icon" type="image/png" href="../assets/marca/favicon.png">
+<link rel="stylesheet" href="assets/manual.css">
+<script>/* tema antes del primer pintado (evita destello) */(function(){try{var c=null;try{c=JSON.parse(localStorage.getItem("gestion_config")||"null")}catch(e){};var p=(c&&(c.tema==="oscuro"||c.tema==="claro"))?(c.tema==="oscuro"?"dark":"light"):(localStorage.getItem("manual-pmo-tema")||"auto");var d=p==="dark"||(p==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme", d?"dark":"light");}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/press.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/i18n-dom.js"></script>
+<link rel="stylesheet" href="assets/manual_v61.css"></head>
+<body class="br-body br-page-glosario" data-page="glosario" data-root="" data-proceso="">
+<a class="br-skip" href="#br-main">Saltar al contenido</a>
+<div class="br-progress" aria-hidden="true"><div class="br-progress__bar" data-progress></div></div>
+
+<header class="br-topbar">
+ <button type="button" class="br-iconbtn br-rail-toggle" data-rail-toggle aria-expanded="false" aria-controls="br-rail" aria-label="Abrir el menú de navegación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <a class="br-brand" href="index.html" aria-label="Manual de Usuario · STRATGOB — volver a la portada">
+ <img src="../assets/marca/isotipo.png" alt="" width="34" height="34" decoding="async">
+ <span class="br-brand__txt">
+ <span class="br-brand__n">Manual de Usuario</span>
+ <span class="br-brand__s">STRATGOB</span>
+</span>
+</a>
+ <nav class="br-topnav" aria-label="Secciones del manual">
+ <a href="index.html" data-nav="inicio">Portada</a>
+ <a href="index.html#procesos" data-nav="procesos">Guías</a>
+ <a href="catalogo37.html" data-nav="catalogo37">Catálogo (50 procesos)</a>
+ <a href="interfaces.html" data-nav="interfaces">Interfaces</a>
+ <a href="asistentes.html" data-nav="asistentes">Asistentes IA</a>
+ <a href="operacion_estrategica.html" data-nav="operacion">Operación estratégica</a>
+ <a href="perfiles.html" data-nav="perfiles">Perfiles</a>
+ <a href="cadena.html" data-nav="cadena">Cadena</a>
+ <a href="glosario.html" data-nav="glosario">Glosario</a>
+ <a href="anexos.html" data-nav="anexos">Anexos</a>
+</nav>
+ <div class="br-actions">
+ <button type="button" class="br-search-trigger" data-search-open aria-label="Buscar en el manual (Ctrl K)">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span>Buscar</span><kbd>Ctrl K</kbd>
+</button>
+ <button type="button" class="br-iconbtn" data-theme-toggle aria-pressed="false" aria-label="Activar tema oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-print aria-label="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 17h10v4H7z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-help-open aria-label="Atajos de teclado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4"/><path d="M12 17h.01"/></svg></button>
+</div>
+</header>
+
+<div class="br-scrim" data-scrim hidden></div>
+
+<aside class="br-rail" id="br-rail" data-rail aria-label="Índice del manual">
+ <div class="br-rail__head">
+ <span>Contenido</span>
+ <button type="button" class="br-iconbtn" data-rail-close aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <nav class="br-rail__nav" data-rail-nav aria-label="Procesos, interfaces y referencia"></nav>
+ <div class="br-rail__foot">
+ <strong>STRATGOB</strong>
+ Manual de Usuario<br>
+ Confidencial · uso interno · STRATGOB · 16/12/2026
+</div>
+</aside>
+
+<div class="br-layout">
+ <main id="br-main" class="br-main" tabindex="-1">
+<nav class="br-breadcrumb" data-breadcrumb aria-label="Ruta de navegación"></nav>
+<div class="br-page-head"><p class="br-kicker">Referencia · Glosario</p><h1 class="br-title">Glosario maestro</h1><p class="br-lead">Términos y siglas consolidadas del Manual de STRATGOB. Cada proceso incluye además sus propias definiciones al final de la sección.</p></div>
+<div class="br-doc"><div data-toc-source><section class="br-section" aria-labelledby="s-glosario"><h2 class="br-h2" id="s-glosario"><span class="br-h2__n">01</span><span class="br-h2__label">Términos y siglas</span></h2><div class="br-deflist">
+<div class="br-deflist__row" id="AC"><dt>AC</dt><dd>Actual Cost: costo real incurrido.</dd></div>
+<div class="br-deflist__row" id="Acta"><dt>Acta</dt><dd>Documento que registra la decisión y sus condiciones.</dd></div>
+<div class="br-deflist__row" id="Acta-de-cierre"><dt>Acta de cierre</dt><dd>Documento formal que confirma la finalización y aceptación.</dd></div>
+<div class="br-deflist__row" id="Alerta"><dt>Alerta</dt><dd>Señal generada cuando un indicador, riesgo o hito cruza un umbral definido.</dd></div>
+<div class="br-deflist__row" id="Archivo-del-asistente"><dt>Archivo del asistente</dt><dd>Documento cargado en el chat para analizarlo o importar un cronograma; se aísla por usuario y organización.</dd></div>
+<div class="br-deflist__row" id="Asistente"><dt>Asistente</dt><dd>Interfaz conversacional personal que consulta, explica y analiza archivos de la plataforma.</dd></div>
+<div class="br-deflist__row" id="Auditor-a"><dt>Auditoría</dt><dd>Registro encadenado e inalterable de eventos relevantes para trazabilidad.</dd></div>
+<div class="br-deflist__row" id="Autenticaci-n"><dt>Autenticación</dt><dd>Proceso de demostrar la identidad del usuario mediante credenciales y, si aplica, un segundo factor.</dd></div>
+<div class="br-deflist__row" id="Autorizaci-n-por-niveles"><dt>Autorización por niveles</dt><dd>Regla que exige un aprobador distinto del solicitante y de nivel superior; los niveles son Operativo (1), Gestión (2), PLATAFORMA (3) y Dirección/Administración (4).</dd></div>
+<div class="br-deflist__row" id="Ayuda-contextual"><dt>Ayuda contextual</dt><dd>Ayuda que se abre con el contexto de la pantalla y el término consultado.</dd></div>
+<div class="br-deflist__row" id="Banda"><dt>Banda</dt><dd>Clasificación de prioridad derivada del score: estratégico, transformacional, operativo o diferido.</dd></div>
+<div class="br-deflist__row" id="Beneficio"><dt>Beneficio</dt><dd>Resultado positivo medible que justifica la inversión.</dd></div>
+<div class="br-deflist__row" id="Brecha"><dt>Brecha</dt><dd>Diferencia entre demanda y capacidad disponible.</dd></div>
+<div class="br-deflist__row" id="Calendario"><dt>Calendario</dt><dd>Días laborables, jornada y feriados usados por el cronograma.</dd></div>
+<div class="br-deflist__row" id="Capacidad"><dt>Capacidad</dt><dd>Cantidad de trabajo que un equipo o habilidad puede absorber en un periodo.</dd></div>
+<div class="br-deflist__row" id="CCB"><dt>CCB</dt><dd>Change Control Board: comité que decide cambios.</dd></div>
+<div class="br-deflist__row" id="Check-in"><dt>Check-in</dt><dd>Actualización de confianza del dueño sobre el avance del objetivo.</dd></div>
+<div class="br-deflist__row" id="Checklist"><dt>Checklist</dt><dd>Lista de criterios verificables de una compuerta.</dd></div>
+<div class="br-deflist__row" id="Cobertura"><dt>Cobertura</dt><dd>Porcentaje de proyectos u objetivos con vínculo y datos suficientes.</dd></div>
+<div class="br-deflist__row" id="Compuerta"><dt>Compuerta</dt><dd>Punto de control G0–G6 donde se decide si un proyecto puede avanzar.</dd></div>
+<div class="br-deflist__row" id="Conciliaci-n"><dt>Conciliación</dt><dd>Comparación y decisión sobre la correspondencia entre dos fuentes de proyectos.</dd></div>
+<div class="br-deflist__row" id="Conector"><dt>Conector</dt><dd>Configuración que permite intercambiar datos con un sistema externo.</dd></div>
+<div class="br-deflist__row" id="Configuraci-n"><dt>Configuración</dt><dd>Parámetros que gobiernan el comportamiento de la plataforma.</dd></div>
+<div class="br-deflist__row" id="Cookie-HttpOnly"><dt>Cookie HttpOnly</dt><dd>Cookie que el JavaScript de la página no puede leer, usada para reducir el riesgo de robo de sesión.</dd></div>
+<div class="br-deflist__row" id="CPI"><dt>CPI</dt><dd>Cost Performance Index: EV/AC; menor a 1 indica sobrecosto.</dd></div>
+<div class="br-deflist__row" id="CPO"><dt>CPO</dt><dd>Comité de Portafolio y Estrategia.</dd></div>
+<div class="br-deflist__row" id="CSV"><dt>CSV</dt><dd>Archivo de texto separado por comas o punto y coma.</dd></div>
+<div class="br-deflist__row" id="Cuarentena"><dt>Cuarentena</dt><dd>Almacenamiento aislado para archivos que superan el límite normal y esperan autorización; no aparece en la lista hasta aprobarse.</dd></div>
+<div class="br-deflist__row" id="Decisi-n"><dt>Decisión</dt><dd>Resolución aprobada sobre una pregunta de gobierno.</dd></div>
+<div class="br-deflist__row" id="Demanda"><dt>Demanda</dt><dd>Trabajo solicitado por proyectos y operación en un periodo.</dd></div>
+<div class="br-deflist__row" id="Densidad"><dt>Densidad</dt><dd>Porcentaje de celdas con relación sobre el total de la matriz.</dd></div>
+<div class="br-deflist__row" id="Due-o-de-beneficio"><dt>Dueño de beneficio</dt><dd>Responsable de que el beneficio se materialice y se mida.</dd></div>
+<div class="br-deflist__row" id="Duplicado"><dt>Duplicado</dt><dd>Demanda que coincide total o parcialmente con otra ya registrada.</dd></div>
+<div class="br-deflist__row" id="EDT"><dt>EDT</dt><dd>Estructura de Desglose del Trabajo; jerarquía de entregables y tareas.</dd></div>
+<div class="br-deflist__row" id="Entregable"><dt>Entregable</dt><dd>Producto o resultado verificable que el proyecto debe producir.</dd></div>
+<div class="br-deflist__row" id="Equivalente"><dt>Equivalente</dt><dd>Proyecto del maestro representado por otro código en el modelo.</dd></div>
+<div class="br-deflist__row" id="Escenario"><dt>Escenario</dt><dd>Simulación de un conjunto de supuestos y decisiones.</dd></div>
+<div class="br-deflist__row" id="EV"><dt>EV</dt><dd>Earned Value: valor del trabajo realmente completado.</dd></div>
+<div class="br-deflist__row" id="Evidencia"><dt>Evidencia</dt><dd>Archivo o registro que demuestra que un control o decisión ocurrió.</dd></div>
+<div class="br-deflist__row" id="EVM"><dt>EVM</dt><dd>Earned Value Management: gestión del valor ganado.</dd></div>
+<div class="br-deflist__row" id="Excepci-n"><dt>Excepción</dt><dd>Desviación autorizada de una regla, con justificación y aprobador.</dd></div>
+<div class="br-deflist__row" id="Expediente"><dt>Expediente</dt><dd>Conjunto de datos, evidencias, decisiones e historial de un proyecto, idea o riesgo.</dd></div>
+<div class="br-deflist__row" id="F01"><dt>F01</dt><dd>Formato de idea o solicitud inicial de proyecto.</dd></div>
+<div class="br-deflist__row" id="Fecha-de-corte"><dt>Fecha de corte</dt><dd>Fecha a la que se refieren las cifras; debe ser única y visible.</dd></div>
+<div class="br-deflist__row" id="Feedback"><dt>Feedback</dt><dd>Retroalimentación del usuario para mejorar respuestas.</dd></div>
+<div class="br-deflist__row" id="Ficha-de-proyecto"><dt>Ficha de proyecto</dt><dd>Expediente maestro con los datos de identificación, alcance, equipo y control.</dd></div>
+<div class="br-deflist__row" id="FTE"><dt>FTE</dt><dd>Full-Time Equivalent: equivalencia de una persona a tiempo completo.</dd></div>
+<div class="br-deflist__row" id="G0"><dt>G0</dt><dd>Compuerta de ideación; valida que la idea esté suficientemente definida para continuar.</dd></div>
+<div class="br-deflist__row" id="G0-G6"><dt>G0–G6</dt><dd>Siete compuertas canónicas del ciclo de vida del proyecto.</dd></div>
+<div class="br-deflist__row" id="Gantt"><dt>Gantt</dt><dd>Diagrama de barras que muestra tareas, duraciones y fechas.</dd></div>
+<div class="br-deflist__row" id="Grafo-externo"><dt>Grafo externo</dt><dd>Representación visual de la matriz externa, agrupada por módulo de origen.</dd></div>
+<div class="br-deflist__row" id="Grafo-interno"><dt>Grafo interno</dt><dd>Representación visual de la matriz interna.</dd></div>
+<div class="br-deflist__row" id="Heatmap"><dt>Heatmap</dt><dd>Mapa de calor que usa color para mostrar intensidad de carga o brecha.</dd></div>
+<div class="br-deflist__row" id="Impacto"><dt>Impacto</dt><dd>Efecto del cambio en alcance, costo, plazo, riesgo o compuerta.</dd></div>
+<div class="br-deflist__row" id="Importaci-n-confirmada"><dt>Importación confirmada</dt><dd>Escritura de datos en el aplicativo que solo ocurre tras la vista previa y la confirmación humana explícita.</dd></div>
+<div class="br-deflist__row" id="Iniciativa"><dt>Iniciativa</dt><dd>Proyecto o acción que contribuye a un objetivo.</dd></div>
+<div class="br-deflist__row" id="Intake"><dt>Intake</dt><dd>Proceso de recepción, registro y triaje de demandas.</dd></div>
+<div class="br-deflist__row" id="Issue"><dt>Issue</dt><dd>Problema que ya ocurrió y requiere acción.</dd></div>
+<div class="br-deflist__row" id="Kairos"><dt>Kairos</dt><dd>Nombre por defecto del asistente personal; cada usuario puede cambiarlo (1 a 40 caracteres) y se usa en el saludo y en los prompts del modelo.</dd></div>
+<div class="br-deflist__row" id="KPI"><dt>KPI</dt><dd>Key Performance Indicator: indicador clave de desempeño.</dd></div>
+<div class="br-deflist__row" id="KR"><dt>KR</dt><dd>Key Result: resultado clave que evidencia el avance de un objetivo.</dd></div>
+<div class="br-deflist__row" id="Layout-del-asistente"><dt>Layout del asistente</dt><dd>Distribución en dos columnas: conversación y archivos a la izquierda; perfil «Tu asistente» en el aside derecho.</dd></div>
+<div class="br-deflist__row" id="Lecci-n-aprendida"><dt>Lección aprendida</dt><dd>Conocimiento documentado para mejorar decisiones futuras.</dd></div>
+<div class="br-deflist__row" id="Locale"><dt>Locale</dt><dd>Combinación de idioma y convenciones regionales de fecha/número.</dd></div>
+<div class="br-deflist__row" id="Look-ahead"><dt>Look-ahead</dt><dd>Vista de tareas y compromisos de las próximas semanas.</dd></div>
+<div class="br-deflist__row" id="Loopback"><dt>Loopback</dt><dd>Dirección local del equipo (127.0.0.1 o::1); no es accesible desde la red.</dd></div>
+<div class="br-deflist__row" id="L-mite-de-autorizaci-n"><dt>Límite de autorización</dt><dd>Tope de carga por archivo: 50 MB directos y 500 MB con autorización previa de un nivel superior.</dd></div>
+<div class="br-deflist__row" id="L-nea-base"><dt>Línea base</dt><dd>Versión aprobada de alcance, cronograma y costo contra la que se mide el desempeño.</dd></div>
+<div class="br-deflist__row" id="Maestro-de-Definiciones"><dt>Maestro de Definiciones</dt><dd>Catálogo aprobado de términos, dueños y fuentes.</dd></div>
+<div class="br-deflist__row" id="Mandatorio"><dt>Mandatorio</dt><dd>Proyecto exigido por regulación, continuidad o decisión institucional.</dd></div>
+<div class="br-deflist__row" id="Mapeo"><dt>Mapeo</dt><dd>Correspondencia entre campos de origen y destino.</dd></div>
+<div class="br-deflist__row" id="Materialidad"><dt>Materialidad</dt><dd>Relevancia del cambio: menor, relevante o institucional.</dd></div>
+<div class="br-deflist__row" id="Matriz-de-decisiones"><dt>Matriz de decisiones</dt><dd>Documento que registra pregunta, recomendación, respuesta y dueño.</dd></div>
+<div class="br-deflist__row" id="Matriz-externa"><dt>Matriz externa</dt><dd>Relación del módulo con las capacidades del resto de módulos y de la plataforma.</dd></div>
+<div class="br-deflist__row" id="Matriz-interna"><dt>Matriz interna</dt><dd>Relación entre las interfaces del propio módulo.</dd></div>
+<div class="br-deflist__row" id="Medici-n"><dt>Medición</dt><dd>Valor de un KPI en un mes, con fuente y responsable.</dd></div>
+<div class="br-deflist__row" id="Menor-privilegio"><dt>Menor privilegio</dt><dd>Asignar solo los permisos necesarios para la función.</dd></div>
+<div class="br-deflist__row" id="Meta"><dt>Meta</dt><dd>Valor objetivo del beneficio.</dd></div>
+<div class="br-deflist__row" id="MFA"><dt>MFA</dt><dd>Autenticación multifactor: además de la clave se exige un código temporal del autenticador.</dd></div>
+<div class="br-deflist__row" id="Mi-trabajo"><dt>Mi trabajo</dt><dd>Bandeja personal de tareas y compromisos.</dd></div>
+<div class="br-deflist__row" id="Modelo-de-portafolio"><dt>Modelo de portafolio</dt><dd>Conjunto de proyectos priorizados en el modelo v4.4.</dd></div>
+<div class="br-deflist__row" id="Moneda"><dt>Moneda</dt><dd>Unidad monetaria usada en presupuestos y reportes.</dd></div>
+<div class="br-deflist__row" id="Nivelaci-n"><dt>Nivelación</dt><dd>Ajuste de fechas o recursos para eliminar sobreasignación.</dd></div>
+<div class="br-deflist__row" id="Objetivo"><dt>Objetivo</dt><dd>Resultado deseado con dueño y peso en el plan.</dd></div>
+<div class="br-deflist__row" id="Objetivo-foco"><dt>Objetivo foco</dt><dd>Objetivo que recibe prioridad en la simulación.</dd></div>
+<div class="br-deflist__row" id="OIDC"><dt>OIDC</dt><dd>OpenID Connect: protocolo de identidad federada.</dd></div>
+<div class="br-deflist__row" id="OKR"><dt>OKR</dt><dd>Objectives and Key Results: marco de objetivos y resultados clave.</dd></div>
+<div class="br-deflist__row" id="Organizaci-n"><dt>Organización</dt><dd>Entidad o filial a la que pertenece el usuario y los datos.</dd></div>
+<div class="br-deflist__row" id="Par-metro"><dt>Parámetro</dt><dd>Valor configurable que afecta cálculos o validaciones.</dd></div>
+<div class="br-deflist__row" id="Patrocinador"><dt>Patrocinador</dt><dd>Ejecutivo que respalda la iniciativa y asume su prioridad de negocio.</dd></div>
+<div class="br-deflist__row" id="Perfil"><dt>Perfil</dt><dd>Conjunto de secciones y acciones (ver, editar, aprobar) asignado a un usuario.</dd></div>
+<div class="br-deflist__row" id="Perspectiva"><dt>Perspectiva</dt><dd>Dimensión del mapa: financiera, cliente, procesos, aprendizaje, riesgo o ESG.</dd></div>
+<div class="br-deflist__row" id="PERT"><dt>PERT</dt><dd>Técnica de red de precedencias para calcular rutas y holguras.</dd></div>
+<div class="br-deflist__row" id="Plan-de-acci-n"><dt>Plan de acción</dt><dd>Actividades, responsables y fechas para mitigar o resolver.</dd></div>
+<div class="br-deflist__row" id="Plan-de-comunicaci-n"><dt>Plan de comunicación</dt><dd>Acuerdos sobre qué, a quién, cuándo y por qué canal.</dd></div>
+<div class="br-deflist__row" id="Plan-estrat-gico"><dt>Plan estratégico</dt><dd>Conjunto de objetivos, metas y acciones para un periodo.</dd></div>
+<div class="br-deflist__row" id="Plantilla"><dt>Plantilla</dt><dd>Estructura predefinida de secciones, tablas y formato.</dd></div>
+<div class="br-deflist__row" id="Portafolio"><dt>Portafolio</dt><dd>Conjunto de proyectos y programas gestionados como una cartera para lograr objetivos.</dd></div>
+<div class="br-deflist__row" id="Portal-de-Gobierno"><dt>Portal de Gobierno</dt><dd>Interfaz que concentra el acceso a procesos, tableros y matrices de la PLATAFORMA.</dd></div>
+<div class="br-deflist__row" id="Programa"><dt>Programa</dt><dd>Agrupación de iniciativas con presupuesto y avance consolidados.</dd></div>
+<div class="br-deflist__row" id="Progreso"><dt>Progreso</dt><dd>Porcentaje normalizado contra línea base y meta.</dd></div>
+<div class="br-deflist__row" id="Promoci-n"><dt>Promoción</dt><dd>Conversión de un escenario autorizado en versión definitiva del portafolio.</dd></div>
+<div class="br-deflist__row" id="Proyecto-maestro"><dt>Proyecto maestro</dt><dd>Registro canónico en gestion_master.proyecto.</dd></div>
+<div class="br-deflist__row" id="PV"><dt>PV</dt><dd>Planned Value: valor planificado del trabajo programado.</dd></div>
+<div class="br-deflist__row" id="RACI"><dt>RACI</dt><dd>Responsible, Accountable, Consulted, Informed.</dd></div>
+<div class="br-deflist__row" id="RBAC"><dt>RBAC</dt><dd>Control de acceso basado en roles.</dd></div>
+<div class="br-deflist__row" id="Realizaci-n"><dt>Realización</dt><dd>Porcentaje del beneficio efectivamente logrado.</dd></div>
+<div class="br-deflist__row" id="Recorte"><dt>Recorte</dt><dd>Disminución simulada del presupuesto disponible.</dd></div>
+<div class="br-deflist__row" id="Reporte-ejecutivo"><dt>Reporte ejecutivo</dt><dd>Informe resumido para dirección con indicadores, alertas y decisiones.</dd></div>
+<div class="br-deflist__row" id="RFC"><dt>RFC</dt><dd>Request for Change: solicitud formal de cambio.</dd></div>
+<div class="br-deflist__row" id="Riesgo"><dt>Riesgo</dt><dd>Evento incierto que, si ocurre, afecta objetivos del proyecto.</dd></div>
+<div class="br-deflist__row" id="Riesgo-residual"><dt>Riesgo residual</dt><dd>Riesgo que permanece después de aplicar controles.</dd></div>
+<div class="br-deflist__row" id="Ruta-cr-tica"><dt>Ruta crítica</dt><dd>Secuencia de tareas que determina la duración mínima del proyecto.</dd></div>
+<div class="br-deflist__row" id="Score"><dt>Score</dt><dd>Puntaje compuesto que resume el atractivo de un proyecto según dimensiones ponderadas.</dd></div>
+<div class="br-deflist__row" id="Secci-n"><dt>Sección</dt><dd>Módulo o pantalla gobernada por permisos.</dd></div>
+<div class="br-deflist__row" id="Sem-foro"><dt>Semáforo</dt><dd>Estado visual: verde (en meta), ámbar (cerca), rojo (rezagado) o sin dato.</dd></div>
+<div class="br-deflist__row" id="servicio-de-integraci-n"><dt>servicio de integración</dt><dd>Capa que permite el intercambio de datos entre sistemas.</dd></div>
+<div class="br-deflist__row" id="Severidad"><dt>Severidad</dt><dd>Combinación de probabilidad e impacto usada para priorizar.</dd></div>
+<div class="br-deflist__row" id="SHA-256"><dt>SHA-256</dt><dd>Huella criptográfica de 256 bits para verificar evidencia.</dd></div>
+<div class="br-deflist__row" id="SoD"><dt>SoD</dt><dd>Segregación de funciones.</dd></div>
+<div class="br-deflist__row" id="SPI"><dt>SPI</dt><dd>Schedule Performance Index: EV/PV; menor a 1 indica retraso.</dd></div>
+<div class="br-deflist__row" id="Staging"><dt>Staging</dt><dd>Área temporal donde se valida el archivo antes de aplicarlo.</dd></div>
+<div class="br-deflist__row" id="Stakeholder"><dt>Stakeholder</dt><dd>Persona o grupo con interés o influencia en el proyecto.</dd></div>
+<div class="br-deflist__row" id="Tablero"><dt>Tablero</dt><dd>Vista resumida de indicadores y alertas para una audiencia y periodo.</dd></div>
+<div class="br-deflist__row" id="Token"><dt>Token</dt><dd>Credencial de acceso a un servicio.</dd></div>
+<div class="br-deflist__row" id="Token-de-sesi-n"><dt>Token de sesión</dt><dd>Credencial temporal emitida por el servidor que identifica la sesión sin exponer la clave.</dd></div>
+<div class="br-deflist__row" id="Transaccional"><dt>Transaccional</dt><dd>La importación se aplica completa o no se aplica.</dd></div>
+<div class="br-deflist__row" id="Transferencia-de-beneficio"><dt>Transferencia de beneficio</dt><dd>Asignación del seguimiento del beneficio al dueño operativo.</dd></div>
+<div class="br-deflist__row" id="Triaje"><dt>Triaje</dt><dd>Evaluación inicial para decidir si la demanda pasa a análisis, se devuelve o se descarta.</dd></div>
+<div class="br-deflist__row" id="Tu-asistente"><dt>Tu asistente</dt><dd>Panel lateral con el perfil y la configuración del asistente: nombre, identidad, autonomía, privacidad y voz.</dd></div>
+<div class="br-deflist__row" id="Usuario"><dt>Usuario</dt><dd>Identidad autenticada en la plataforma.</dd></div>
+<div class="br-deflist__row" id="UTF-8"><dt>UTF-8</dt><dd>Codificación de caracteres estándar para español.</dd></div>
+<div class="br-deflist__row" id="Versi-n-candidata"><dt>Versión candidata</dt><dd>Snapshot del plan aún no firmado.</dd></div>
+<div class="br-deflist__row" id="Versi-n-vigente"><dt>Versión vigente</dt><dd>Versión firmada y publicada que gobierna el periodo.</dd></div>
+<div class="br-deflist__row" id="Vista-previa"><dt>Vista previa</dt><dd>Resultado de validación antes de confirmar.</dd></div>
+<div class="br-deflist__row" id="Vista-previa-de-importaci-n"><dt>Vista previa de importación</dt><dd>Resumen de tareas, validación e incidencias de un archivo importable, sin escribir datos.</dd></div>
+<div class="br-deflist__row" id="What-if"><dt>What-if</dt><dd>Simulación no vinculante para explorar decisiones antes de aprobarlas.</dd></div>
+<div class="br-deflist__row" id="WORM"><dt>WORM</dt><dd>Write Once Read Many: almacenamiento inmutable de evidencia.</dd></div>
+</div></section></div><aside class="br-toc" data-toc aria-label="Glosario"></aside></div></main>
+</div>
+
+<dialog class="br-modal" data-search aria-labelledby="br-search-label">
+ <div class="br-modal__panel">
+ <div class="br-search__head">
+ <h2 id="br-search-label" class="br-sr-only">Buscar en el manual</h2>
+ <form class="br-search__field" data-search-form role="search">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+ <input type="search" data-search-input placeholder="Buscar procesos, interfaces, asistentes, definiciones…" aria-label="Texto de búsqueda" autocomplete="off" spellcheck="false">
+ <button type="button" class="br-iconbtn" data-search-close aria-label="Cerrar la búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</form>
+ <div class="br-search__hint">
+ <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+ <span><kbd>Enter</kbd> abrir</span>
+ <span><kbd>Esc</kbd> cerrar</span>
+</div>
+</div>
+ <div class="br-search__body">
+ <p class="br-result-count" data-search-status role="status" aria-live="polite"></p>
+ <div data-search-results role="listbox" aria-label="Resultados de la búsqueda"></div>
+</div>
+ <div class="br-modal__foot">
+ <span>Búsqueda local sobre 50 procesos, 109 interfaces y 23 asistentes IA.</span>
+ <span class="br-no-print">Sin conexión externa</span>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-lightbox" data-lightbox aria-labelledby="br-lb-title">
+ <div class="br-modal__panel">
+ <div class="br-lb__bar">
+ <span class="br-lb__title" id="br-lb-title" data-lb-title>Captura</span>
+ <span class="br-lb__count" data-lb-count></span>
+ <button type="button" class="br-iconbtn" data-lb-close aria-label="Cerrar la ampliación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-lb__stage"><img data-lb-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"></div>
+ <p class="br-lb__cap" data-lb-cap></p>
+ <div class="br-lb__nav">
+ <button type="button" class="br-iconbtn" data-lb-prev aria-label="Imagen anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+ <a data-lb-open href="#" target="_blank" rel="noopener">Abrir original en otra pestaña</a>
+ <button type="button" class="br-iconbtn" data-lb-next aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-modal--center" data-help aria-labelledby="br-help-title">
+ <div class="br-modal__panel">
+ <div class="br-card__hd">
+ <h2 id="br-help-title" class="br-card__title">Atajos de teclado</h2>
+ <button type="button" class="br-iconbtn" style="margin-left:auto" data-help-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-help__grid">
+ <div class="br-help__row"><span>Abrir la búsqueda del manual</span><span class="br-help__keys"><kbd>Ctrl + K</kbd></span></div>
+ <div class="br-help__row"><span>Abrir la búsqueda</span><span class="br-help__keys"><kbd>/</kbd></span></div>
+ <div class="br-help__row"><span>Cerrar la búsqueda, la ampliación de imagen o el menú móvil</span><span class="br-help__keys"><kbd>Esc</kbd></span></div>
+ <div class="br-help__row"><span>Alternar tema claro / oscuro</span><span class="br-help__keys"><kbd>t</kbd></span></div>
+ <div class="br-help__row"><span>Volver al inicio de la página</span><span class="br-help__keys"><kbd>b</kbd></span></div>
+ <div class="br-help__row"><span>Proceso anterior / siguiente</span><span class="br-help__keys"><kbd>[ y ]</kbd></span></div>
+ <div class="br-help__row"><span>Mostrar esta ayuda de atajos</span><span class="br-help__keys"><kbd>?</kbd></span></div>
+</div>
+ <div class="br-modal__foot"><span>El manual funciona sin conexión a Internet.</span><span>Manual · Edición A</span></div>
+</div>
+</dialog>
+
+<div class="br-toast" role="status" aria-live="polite" data-toast></div>
+<button type="button" class="br-backtop" data-backtop aria-label="Volver al inicio de la página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
+
+<script src="assets/datos.js"></script>
+<script src="assets/manual.js"></script>
+<script src="assets/manual_busqueda.js"></script>
+<script src="assets/manual_extra.js?v=20261217c"></script>
+<script src="../assets/press.js" defer></script>
+<script src="../assets/ayuda_indice_local.js"></script>
+<script src="../assets/ayuda.js" defer></script>
+<script src="../assets/marca_agua.js"></script>
+</body>
+</html>

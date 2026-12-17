@@ -1,0 +1,154 @@
+/* Indicador ligero de pulsación — V6.1 */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+[role="button"],
+a.btn,
+a.button,
+a.ep-btn,
+a.mp-btn,
+a.rt-btn,
+a.ag-btn,
+a.cg-btn,
+a.sy-btn,
+a.asi-boton,
+a.ux42-btn {
+    transition: transform 80ms ease, filter 80ms ease, box-shadow 80ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active,
+input[type="button"]:active,
+input[type="submit"]:active,
+input[type="reset"]:active,
+[role="button"]:active,
+a.btn:active,
+a.button:active,
+a.ep-btn:active,
+a.mp-btn:active,
+a.rt-btn:active,
+a.ag-btn:active,
+a.cg-btn:active,
+a.sy-btn:active,
+a.asi-boton:active,
+a.ux42-btn:active,
+.gestion-pressed {
+    transform: translateY(1px) scale(0.975);
+    filter: brightness(0.94);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.18);
+}
+
+button:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible,
+[role="button"]:focus-visible,
+a.btn:focus-visible,
+a.button:focus-visible {
+    outline: 2px solid #0A7ABF;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    [role="button"],
+    a.btn,
+    a.button,
+    .gestion-pressed {
+        transition: none;
+        transform: none;
+        filter: none;
+        box-shadow: none;
+    }
+}
+
+/* ============================================================================
+   V6.1 · task-73 · PULSACIÓN DE LOS COMPONENTES GLOBALES (aditivo)
+   Se suma a la regla anterior para que la respuesta al toque sea idéntica en
+   toda la capa nueva (botones de adopción, pestañas, ítems del rail y enlaces
+   de acción de las vistas de ampliación). Respeta prefers-reduced-motion.
+   ============================================================================ */
+.uxm-btn,
+.uxm-fab,
+.gestion-nav-item,
+.gestion-tab,
+.amp-btn,
+.gestion-menu .gestion-ux-entrada,
+.gestion-banner__x,
+.gestion-panel__x,
+.uxm-banner__x,
+.uxm-paso__check {
+    transition: transform 80ms ease, filter 80ms ease,
+                background-color 120ms ease, border-color 120ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.uxm-btn:active,
+.uxm-fab:active,
+.gestion-nav-item:active,
+.gestion-tab:active,
+.amp-btn:active,
+.gestion-menu .gestion-ux-entrada:active,
+.gestion-banner__x:active,
+.gestion-panel__x:active,
+.uxm-banner__x:active,
+.uxm-paso__check:active {
+    transform: translateY(1px) scale(0.98);
+    filter: brightness(0.96);
+}
+
+/* Foco de los mismos componentes: mismo anillo que el resto del producto. */
+.uxm-btn:focus-visible,
+.uxm-fab:focus-visible,
+.gestion-nav-item:focus-visible,
+.gestion-tab:focus-visible,
+.amp-btn:focus-visible,
+.gestion-menu .gestion-ux-entrada:focus-visible,
+.gestion-banner__x:focus-visible,
+.gestion-panel__x:focus-visible,
+.uxm-banner__x:focus-visible,
+.uxm-paso__check:focus-visible {
+    outline: 2px solid #0A7ABF;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uxm-btn,
+    .uxm-fab,
+    .gestion-nav-item,
+    .gestion-tab,
+    .amp-btn,
+    .gestion-menu .gestion-ux-entrada,
+    .gestion-banner__x,
+    .gestion-panel__x,
+    .uxm-banner__x,
+    .uxm-paso__check {
+        transition: none !important;
+    }
+    .uxm-btn:active,
+    .uxm-fab:active,
+    .gestion-nav-item:active,
+    .gestion-tab:active,
+    .amp-btn:active,
+    .gestion-menu .gestion-ux-entrada:active,
+    .gestion-banner__x:active,
+    .gestion-panel__x:active,
+    .uxm-banner__x:active,
+    .uxm-paso__check:active {
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .uxm-btn:focus-visible,
+    .uxm-fab:focus-visible,
+    .gestion-nav-item:focus-visible,
+    .gestion-tab:focus-visible {
+        outline: 2px solid Highlight;
+    }
+}
+

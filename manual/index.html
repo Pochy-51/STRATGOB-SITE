@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Usuario · STRATGOB</title>
+<meta name="description" content="Manual de usuario web de STRATGOB : 50 procesos, 108 funciones y 783 rutas, 23 asistentes de IA y glosario, con capturas reales.">
+<meta name="author" content="STRATGOB">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#003a70">
+<link rel="icon" type="image/png" href="../assets/marca/favicon.png">
+<link rel="stylesheet" href="assets/manual.css">
+<script>/* tema antes del primer pintado (evita destello) */(function(){try{var c=null;try{c=JSON.parse(localStorage.getItem("gestion_config")||"null")}catch(e){};var p=(c&&(c.tema==="oscuro"||c.tema==="claro"))?(c.tema==="oscuro"?"dark":"light"):(localStorage.getItem("manual-pmo-tema")||"auto");var d=p==="dark"||(p==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme", d?"dark":"light");}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/press.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/i18n-dom.js"></script>
+<link rel="stylesheet" href="assets/manual_v61.css"></head>
+<body class="br-body br-page-home" data-page="home" data-root="">
+<a class="br-skip" href="#br-main">Saltar al contenido</a>
+<div class="br-progress" aria-hidden="true"><div class="br-progress__bar" data-progress></div></div>
+
+<header class="br-topbar">
+ <button type="button" class="br-iconbtn br-rail-toggle" data-rail-toggle aria-expanded="false" aria-controls="br-rail" aria-label="Abrir el menú de navegación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <a class="br-brand" href="index.html" aria-label="Manual de Usuario · STRATGOB — volver a la portada">
+ <img src="../assets/marca/isotipo.png" alt="" width="34" height="34" decoding="async">
+ <span class="br-brand__txt">
+ <span class="br-brand__n">Manual de Usuario</span>
+ <span class="br-brand__s">STRATGOB</span>
+</span>
+</a>
+ <nav class="br-topnav" aria-label="Secciones del manual">
+ <a href="index.html" data-nav="inicio">Portada</a>
+ <a href="matrices_grafos.html" data-nav="matrices">Matrices y Grafos</a>
+<a href="catalogo37.html" data-nav="catalogo37">Catálogo (50 procesos)</a>
+ <a href="#procesos" data-nav="procesos">Guías</a>
+ <a href="interfaces.html" data-nav="interfaces">Interfaces</a>
+ <a href="gestion-datos.html" data-nav="gestion-datos">Gestión de datos</a>
+ <a href="asistentes.html" data-nav="asistentes">Asistentes IA</a>
+ <a href="operacion_estrategica.html" data-nav="operacion">Operación estratégica</a>
+ <a href="perfiles.html" data-nav="perfiles">Perfiles</a>
+ <a href="cadena.html" data-nav="cadena">Cadena</a>
+ <a href="glosario.html" data-nav="glosario">Glosario</a>
+ <a href="anexos.html" data-nav="anexos">Anexos</a>
+ </nav>
+ <div class="br-actions">
+ <button type="button" class="br-search-trigger" data-search-open aria-label="Buscar en el manual (Ctrl K)">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span>Buscar</span><kbd>Ctrl K</kbd>
+</button>
+ <button type="button" class="br-iconbtn" data-theme-toggle aria-pressed="false" aria-label="Activar tema oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-print aria-label="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 17h10v4H7z"/></svg></button>
+ <button type="button" class="br-iconbtn" data-help-open aria-label="Atajos de teclado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4"/><path d="M12 17h.01"/></svg></button>
+</div>
+</header>
+
+<div class="br-scrim" data-scrim hidden></div>
+
+<aside class="br-rail" id="br-rail" data-rail aria-label="Índice del manual">
+ <div class="br-rail__head">
+ <span>Contenido</span>
+ <button type="button" class="br-iconbtn" data-rail-close aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <nav class="br-rail__nav" data-rail-nav aria-label="Procesos, interfaces y referencia"></nav>
+ <div class="br-rail__foot">
+ <strong>STRATGOB</strong>
+ Manual de Usuario<br>
+ Confidencial · uso interno · STRATGOB · 16/12/2026
+</div>
+</aside>
+
+<div class="br-layout">
+ <main id="br-main" class="br-main" tabindex="-1">
+ <nav class="br-breadcrumb" data-breadcrumb aria-label="Ruta de navegación"></nav>
+ <section class="br-hero" aria-labelledby="hero-title">
+ <div class="br-hero__top">
+ <span class="br-hero__logo"><img src="../assets/marca/isotipo.png" alt="STRATGOB" width="42" height="42"></span>
+ <span class="br-hero__org"><strong>STRATGOB</strong><span>Plataforma de Planificación y Gestión Estratégica</span></span>
+</div>
+ <p class="br-hero__eyebrow">Manual de Usuario</p>
+ <h1 id="hero-title" class="br-hero__title">La operación de STRATGOB, <em>documentada proceso a proceso</em>.</h1>
+ <p class="br-hero__lead">Referencia operativa de la Plataforma de Planificación y Gestión Estratégica Edición A: 50 procesos, 108 funciones y 783 rutas, 23 asistentes de IA y 138 definiciones, con capturas reales de la aplicación, controles, roles y criterios de uso.</p>
+ <form class="br-hero-search" data-hero-search role="search">
+ <label class="br-sr-only" for="hero-q">Buscar en el manual</label>
+ <span class="br-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input id="hero-q" data-hero-input type="search" placeholder="Buscar un proceso, una pantalla o una definición…" autocomplete="off" spellcheck="false"></span>
+ <button class="br-btn br-btn--primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg> Buscar</button>
+</form>
+ <div class="br-hero__actions">
+ <a class="br-btn br-btn--ghost" href="catalogo37.html">Explorar los 50 procesos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a>
+ <a class="br-btn br-btn--ghost" href="interfaces.html">Catálogo de interfaces</a>
+ <a class="br-btn br-btn--ghost" href="asistentes.html">Asistentes IA</a>
+ <a class="br-btn br-btn--ghost" href="operacion_estrategica.html">Operación estratégica</a>
+ <a class="br-btn br-btn--ghost" href="asistentes.html#borradores-ia">Borradores IA y promoción</a>
+ 
+</div>
+ <div class="br-hero__stats">
+ <div class="br-hero__stat"><b>50</b><span>Procesos documentados</span></div>
+ <div class="br-hero__stat"><b>108</b><span>Funciones</span></div><div class="br-hero__stat"><b>109</b><span>Pantallas</span></div>
+ <div class="br-hero__stat"><b>23</b><span>Asistentes IA</span></div>
+ <div class="br-hero__stat"><b>138</b><span>Definiciones</span></div>
+ <div class="br-hero__stat"><b>28</b><span>Guías detalladas</span></div><div class="br-hero__stat"><b>783</b><span>Rutas</span></div><div class="br-hero__stat"><b>36</b><span>Disparadores</span></div>
+</div>
+</section>
+
+ <section class="br-section" aria-labelledby="s-version">
+ <h2 class="br-h2" id="s-version"><span class="br-h2__n">01</span><span class="br-h2__label">Estado de la edición</span><button type="button" class="br-anchor-link" data-anchor="s-version" aria-label="Copiar enlace a la sección «Estado de la edición»"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></button></h2>
+ <dl class="br-version">
+ <div><dt>Edición</dt><dd>actual</dd></div>
+ <div><dt>Aplicación</dt><dd>STRATGOB</dd></div>
+ <div><dt>Fecha</dt><dd>16/12/2026</dd></div>
+ <div><dt>Clasificación</dt><dd>Confidencial · uso interno · STRATGOB</dd></div>
+ <div><dt>Audiencia</dt><dd>Usuarios, PMO, Dirección, Finanzas, Riesgos y TI</dd></div>
+ <div><dt>Ámbito</dt><dd>Procesos, interfaces y administración de STRATGOB</dd></div>
+</dl>
+ <div class="br-callout br-callout--note">
+ <span class="br-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+ <div class="br-callout__body">
+ <p class="br-callout__title">Documento de referencia operativa</p>
+ <p>Convenciones: cada proceso abre con su diagrama de flujo; las capturas provienen de la aplicación real y pueden variar datos y colores por periodo, tema o perfil; los botones y campos se citan entre comillas; los avisos de seguridad se marcan como «Control» o «Advertencia».</p>
+</div>
+</div>
+</section>
+
+<section class="br-section" aria-labelledby="s-organizacion">
+ <h2 class="br-h2" id="s-organizacion"><span class="br-h2__n">02</span><span class="br-h2__label">Cómo está organizado el manual</span><button type="button" class="br-anchor-link" data-anchor="s-organizacion" aria-label="Copiar enlace a la sección «Cómo está organizado el manual»"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></button></h2>
+ <p class="br-lead">Las 28 guías detalladas agrupan los procesos operativos en cuatro áreas. El catálogo completo reúne los <b>50 procesos</b> del manual.</p>
+ <p>Los procesos S01–S13 se documentan en su <a href="procesos_complementarios.html">guía de proceso</a>, con entradas, salidas, agentes IA, permisos y páginas que operan. El catálogo de 50 los muestra además con su modelo de referencia de pasos y su diagrama.</p>
+ <div class="br-areas">
+ <a class="br-area" href="#area=fundamentos">
+ <div class="br-area__top">
+ <span class="br-area__kicker">Área 1</span>
+ <span class="br-area__count">2 procesos</span>
+</div>
+ <h3 class="br-area__title">Fundamentos</h3>
+ <p class="br-area__desc">Acceso, seguridad, navegación general y uso del Portal de Gobierno.</p>
+ <ul class="br-area__list" aria-label="Primeros procesos del área">
+ <li><span>01</span><span>Acceso, seguridad y navegación general</span></li>
+ <li><span>02</span><span>Portal de Gobierno y tablero de Oficina</span></li>
+</ul>
+ <span class="br-area__more">Ver los 2 procesos →</span>
+</a>
+ <a class="br-area" href="#area=oficina">
+ <div class="br-area__top">
+ <span class="br-area__kicker">Área 2</span>
+ <span class="br-area__count">13 procesos</span>
+</div>
+ <h3 class="br-area__title">Oficina de Proyectos</h3>
+ <p class="br-area__desc">Demanda, portafolio, proyectos, riesgos, cambios, beneficios y compuertas.</p>
+ <ul class="br-area__list" aria-label="Primeros procesos del área">
+ <li><span>03</span><span>Ingreso de demanda: ideas y solicitudes (F01)</span></li>
+ <li><span>04</span><span>Portafolio y priorización</span></li>
+ <li><span>05</span><span>Detalle y ficha del proyecto</span></li>
+</ul>
+ <span class="br-area__more">Ver los 13 procesos →</span>
+</a>
+ <a class="br-area" href="#area=estrategia">
+ <div class="br-area__top">
+ <span class="br-area__kicker">Área 3</span>
+ <span class="br-area__count">7 procesos</span>
+</div>
+ <h3 class="br-area__title">Planificación Estratégica</h3>
+ <p class="br-area__desc">Mapa, OKR, KPI, escenarios, conciliación, versiones, firma y decisiones.</p>
+ <ul class="br-area__list" aria-label="Primeros procesos del área">
+ <li><span>16</span><span>Estrategia · formulación del plan, mapa y OKR</span></li>
+ <li><span>17</span><span>Estrategia · seguimiento, medición y alertas</span></li>
+ <li><span>18</span><span>Estrategia · escenarios y comparación</span></li>
+</ul>
+ <span class="br-area__more">Ver los 7 procesos →</span>
+</a>
+ <a class="br-area" href="#area=administracion">
+ <div class="br-area__top">
+ <span class="br-area__kicker">Área 4</span>
+ <span class="br-area__count">4 procesos</span>
+</div>
+ <h3 class="br-area__title">Administración y configuración</h3>
+ <p class="br-area__desc">Usuarios, perfiles, organizaciones, parámetros, integraciones e IA.</p>
+ <ul class="br-area__list" aria-label="Primeros procesos del área">
+ <li><span>23</span><span>Administración de usuarios, perfiles y organizaciones</span></li>
+ <li><span>24</span><span>Configuración general y del cronograma</span></li>
+ <li><span>25</span><span>Integraciones, IA, sincronización y firma/WORM</span></li>
+</ul>
+ <span class="br-area__more">Ver los 4 procesos →</span>
+</a>
+</div>
+</section>
+ <section class="br-section" aria-labelledby="s-catalogo37">
+ <h2 class="br-h2" id="s-catalogo37"><span class="br-h2__n">03</span><span class="br-h2__label">Catálogo completo: 50 procesos</span></h2>
+ <div class="br-callout br-callout--warn">
+ <div class="br-callout__body">
+ <p class="br-callout__title">50 procesos</p>
+ <p>El catálogo reúne los <b>50 procesos</b> del manual, con sus guías detalladas, modelo híbrido, asistentes IA y diagramas. La Planificación Estratégica se operacionaliza dentro de los procesos existentes, sin crear códigos nuevos.</p>
+ <p>Las 28 secciones siguientes son <b>guías detalladas</b> que agrupan los procesos operativos y de administración. El inventario completo, con diagrama, modelo híbrido y asistentes IA, está en el <b>catálogo de 50 procesos</b>.</p>
+ <p><a class="br-btn br-btn--primary" href="catalogo37.html">Ver los 50 procesos</a>
+ <a class="br-btn br-btn--outline" href="cadena.html">Ver cadena de valor y handoffs</a></p>
+ <p>La cadena muestra cómo la demanda <b>E02 → E03 → E04 → E05 → E06</b> se convierte en ejecución <b>D01–D09</b> y vuelve como beneficios <b>E08</b>, con el proceso previo y siguiente de cada eslabón; los procesos S01–S13 aparecen como extensiones de capacidad.</p>
+</div>
+</div>
+</section>
+
+ <section class="br-section" id="guias-detalladas" aria-labelledby="s-guias-detalladas"><h2 class="br-h2" id="s-guias-detalladas"><span class="br-h2__n">04</span><span class="br-h2__label">Guías detalladas de proceso</span></h2><p class="br-lead">Las guías detalladas describen los procesos operativos y de administración del manual. Cada guía incluye pasos, controles, agentes IA, permisos y evidencia.</p><div class="br-proc-grid">
+<a class="br-proc-card" href="procesos/p01.html" id="proceso-1" data-filter-item data-area="fundamentos">
+<div class="br-proc-card__top"><span class="br-proc-card__n">01</span><span class="br-pill br-pill--neutral">Fundamentos</span></div>
+<h3 class="br-proc-card__title">Acceso, seguridad y navegación general</h3>
+<p class="br-proc-card__sum">Este proceso explica cómo un usuario entra a la Plataforma de Planificación y Gestión Estratégica, cómo se valida su identidad, cómo se resuelven sus permisos y cómo se mueve entre…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>8 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p02.html" id="proceso-2" data-filter-item data-area="fundamentos">
+<div class="br-proc-card__top"><span class="br-proc-card__n">02</span><span class="br-pill br-pill--neutral">Fundamentos</span></div>
+<h3 class="br-proc-card__title">Portal de Gobierno y tablero de Oficina</h3>
+<p class="br-proc-card__sum">El Portal de Gobierno es el punto de entrada de la Oficina de Proyectos. Concentra indicadores, alertas, accesos a proyectos, ideas, riesgos, compuertas y reportes; permite pasar d…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>7 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p03.html" id="proceso-3" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">03</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Ingreso de demanda: ideas y solicitudes (F01)</h3>
+<p class="br-proc-card__sum">Registra una necesidad de negocio, tecnología u operación antes de convertirla en proyecto. El formulario F01 captura el problema, el valor esperado, el patrocinador, la unidad y l…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>4 capturas</span><span>6 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p04.html" id="proceso-4" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">04</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Portafolio y priorización</h3>
+<p class="br-proc-card__sum">Administra el conjunto de proyectos y decide dónde asignar financiamiento y capacidad. El modelo v4.4 calcula un score por dimensiones, asigna bandas y permite comparar escenarios …</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>6 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p05.html" id="proceso-5" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">05</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Detalle y ficha del proyecto</h3>
+<p class="br-proc-card__sum">La ficha del proyecto concentra identificación, alcance, equipo, presupuesto, avance, riesgos, beneficios, dependencias y evidencia. Es el expediente único que sustenta las decisio…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>5 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p06.html" id="proceso-6" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">06</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Planificación del cronograma</h3>
+<p class="br-proc-card__sum">Construye la EDT, la red de dependencias, el calendario, los recursos y los costos; después aprueba una línea base que permita medir el desempeño.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>6 capturas</span><span>6 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p07.html" id="proceso-7" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">07</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Ejecución, seguimiento y control (EVM)</h3>
+<p class="br-proc-card__sum">Registra el avance real, actualiza el look-ahead, calcula el Valor Ganado y detecta desviaciones de alcance, plazo o costo para decidir acciones de recuperación.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>4 capturas</span><span>7 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p08.html" id="proceso-8" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">08</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Demanda, capacidad y habilidades</h3>
+<p class="br-proc-card__sum">Cruza la demanda de proyectos con la capacidad disponible por dominio, habilidad y periodo para identificar brechas y decidir asignaciones o nivelaciones.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>4 capturas</span><span>6 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p09.html" id="proceso-9" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">09</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Riesgos e issues: identificación y tratamiento</h3>
+<p class="br-proc-card__sum">Gestiona eventos inciertos (riesgos) y problemas ya ocurridos (issues) del proyecto, con dueño, probabilidad, impacto, severidad, plan de acción y evidencia.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>5 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p10.html" id="proceso-10" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">10</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Cambios y CCB</h3>
+<p class="br-proc-card__sum">Gobierna las solicitudes de cambio (RFC): evalúa impacto en alcance, costo, plazo, riesgos y compuertas; decide en el CCB e implementa el cambio aprobado.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>4 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p11.html" id="proceso-11" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">11</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Realización de beneficios (F11)</h3>
+<p class="br-proc-card__sum">Registra y mide los beneficios comprometidos por los proyectos, con métrica, línea base, meta, dueño y evidencia de realización.…</p>
+<div class="br-proc-card__foot"><span>5 pasos</span><span>2 capturas</span><span>5 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p12.html" id="proceso-12" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">12</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Stakeholders, RACI y lecciones aprendidas</h3>
+<p class="br-proc-card__sum">Identifica y gobierna los interesados del proyecto, asigna roles RACI y captura lecciones para mejorar la ejecución y la toma de decisiones.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>2 capturas</span><span>4 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p13.html" id="proceso-13" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">13</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Gobierno y compuertas G0–G6</h3>
+<p class="br-proc-card__sum">Controla el avance del proyecto mediante compuertas, checklists, decisiones y evidencia. Ningún proyecto debe avanzar sin cumplir los criterios de la compuerta correspondiente.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>5 capturas</span><span>5 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p14.html" id="proceso-14" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">14</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Reportes ejecutivos y evidencia</h3>
+<p class="br-proc-card__sum">Genera informes consistentes para comité, dirección y auditoría a partir de las fuentes aprobadas, con fecha de corte y trazabilidad.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>2 capturas</span><span>4 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p15.html" id="proceso-15" data-filter-item data-area="oficina">
+<div class="br-proc-card__top"><span class="br-proc-card__n">15</span><span class="br-pill br-pill--neutral">Oficina de Proyectos</span></div>
+<h3 class="br-proc-card__title">Cierre del proyecto y lecciones</h3>
+<p class="br-proc-card__sum">Cierra formalmente el proyecto: acepta entregables, concilia costos, transfiere beneficios, registra lecciones y archiva evidencia.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>3 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p16.html" id="proceso-16" data-filter-item data-area="estrategia">
+<div class="br-proc-card__top"><span class="br-proc-card__n">16</span><span class="br-pill br-pill--neutral">Planificación Estratégica</span></div>
+<h3 class="br-proc-card__title">Estrategia · formulación del plan, mapa y OKR</h3>
+<p class="br-proc-card__sum">Construye el plan estratégico del periodo: perspectivas, mapa causa-efecto, objetivos, resultados clave (OKR), KPI, iniciativas y programas. El resultado es una versión candidata l…</p>
+<div class="br-proc-card__foot"><span>8 pasos</span><span>5 capturas</span><span>8 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p17.html" id="proceso-17" data-filter-item data-area="estrategia">
+<div class="br-proc-card__top"><span class="br-proc-card__n">17</span><span class="br-pill br-pill--neutral">Planificación Estratégica</span></div>
+<h3 class="br-proc-card__title">Estrategia · seguimiento, medición y alertas</h3>
+<p class="br-proc-card__sum">Registra mediciones y check-ins, calcula el progreso contra línea base, detecta desviaciones y genera alertas para que el dueño del objetivo actúe.…</p>
+<div class="br-proc-card__foot"><span>7 pasos</span><span>4 capturas</span><span>6 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p18.html" id="proceso-18" data-filter-item data-area="estrategia">
+<div class="br-proc-card__top"><span class="br-proc-card__n">18</span><span class="br-pill br-pill--neutral">Planificación Estratégica</span></div>
+<h3 class="br-proc-card__title">Estrategia · escenarios y comparación</h3>
+<p class="br-proc-card__sum">Simula decisiones estratégicas —por ejemplo, recorte de presupuesto o foco en un objetivo— sin tocar el plan vigente, y compara escenarios antes de aprobarlos o promoverlos.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>5 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p19.html" id="proceso-19" data-filter-item data-area="estrategia">
+<div class="br-proc-card__top"><span class="br-proc-card__n">19</span><span class="br-pill br-pill--neutral">Planificación Estratégica</span></div>
+<h3 class="br-proc-card__title">Estrategia · conciliación y cobertura del portafolio</h3>
+<p class="br-proc-card__sum">Concilia los 59 proyectos maestros con los 50 proyectos del modelo de portafolio, dejando por proyecto una decisión, un motivo y un acta. Permite saber qué parte de la cartera está…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>5 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p20.html" id="proceso-20" data-filter-item data-area="estrategia">
+<div class="br-proc-card__top"><span class="br-proc-card__n">20</span><span class="br-pill br-pill--neutral">Planificación Estratégica</span></div>
+<h3 class="br-proc-card__title">Estrategia · importación CSV</h3>
+<p class="br-proc-card__sum">Carga masiva de objetivos, KR, KPI e iniciativas desde una plantilla CSV, con staging, validación, vista previa, aplicación transaccional y auditoría.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>2 capturas</span><span>5 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p21.html" id="proceso-21" data-filter-item data-area="estrategia">
+<div class="br-proc-card__top"><span class="br-proc-card__n">21</span><span class="br-pill br-pill--neutral">Planificación Estratégica</span></div>
+<h3 class="br-proc-card__title">Estrategia · versiones, firma y reporte</h3>
+<p class="br-proc-card__sum">Genera una versión candidata del plan, la somete a firma y WORM, la publica como vigente y emite el reporte ejecutivo con evidencia.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>4 capturas</span><span>6 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p22.html" id="proceso-22" data-filter-item data-area="estrategia">
+<div class="br-proc-card__top"><span class="br-proc-card__n">22</span><span class="br-pill br-pill--neutral">Planificación Estratégica</span></div>
+<h3 class="br-proc-card__title">Estrategia · decisiones y gobernanza</h3>
+<p class="br-proc-card__sum">Registra las decisiones aprobadas del cliente, su dueño y su evidencia, y las conecta con la ejecución del plan. Es la memoria de gobierno del módulo.…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>3 capturas</span><span>4 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p23.html" id="proceso-23" data-filter-item data-area="administracion">
+<div class="br-proc-card__top"><span class="br-proc-card__n">23</span><span class="br-pill br-pill--neutral">Administración y configuración</span></div>
+<h3 class="br-proc-card__title">Administración de usuarios, perfiles y organizaciones</h3>
+<p class="br-proc-card__sum">Administra altas, bajas, perfiles, permisos, organizaciones y filiales. Es un proceso crítico de seguridad: un permiso mal asignado puede exponer información o romper la segregació…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>4 capturas</span><span>6 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p24.html" id="proceso-24" data-filter-item data-area="administracion">
+<div class="br-proc-card__top"><span class="br-proc-card__n">24</span><span class="br-pill br-pill--neutral">Administración y configuración</span></div>
+<h3 class="br-proc-card__title">Configuración general y del cronograma</h3>
+<p class="br-proc-card__sum">Configura idioma, región, moneda, formato, apariencia, avisos, parámetros del cronograma, calendarios, plantillas y recursos. Los cambios afectan a todos los usuarios y deben versi…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>7 capturas</span><span>6 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p25.html" id="proceso-25" data-filter-item data-area="referencia">
+<div class="br-proc-card__top"><span class="br-proc-card__n">25</span><span class="br-pill br-pill--neutral">Referencia</span></div>
+<h3 class="br-proc-card__title">Matrices y Grafos: Dependencias por Módulo</h3>
+<p class="br-proc-card__sum">Presenta las diez matrices y los diez grafos de dependencias por módulo de la edición actual: qué interfaces se relacionan dentro de cada módulo y qué capacidades del resto consume o …</p>
+<div class="br-proc-card__foot"><span>5 pasos</span><span>0 capturas</span><span>5 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p26.html" id="proceso-26" data-filter-item data-area="administracion">
+<div class="br-proc-card__top"><span class="br-proc-card__n">26</span><span class="br-pill br-pill--neutral">Administración y configuración</span></div>
+<h3 class="br-proc-card__title">Integraciones, IA, sincronización y firma/WORM</h3>
+<p class="br-proc-card__sum">Configura y monitorea conectores externos (Jira, Azure DevOps, ERP, HR, BI, LDAP), motor de IA, sincronización de campos y firma digital/WORM. Ningún conector debe activarse sin cr…</p>
+<div class="br-proc-card__foot"><span>6 pasos</span><span>4 capturas</span><span>6 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p27.html" id="proceso-27" data-filter-item data-area="administracion">
+<div class="br-proc-card__top"><span class="br-proc-card__n">27</span><span class="br-pill br-pill--neutral">Administración y configuración</span></div>
+<h3 class="br-proc-card__title">Asistente Kairos: conversación, layout y ayuda contextual</h3>
+<p class="br-proc-card__sum">Facilita el uso de la plataforma con Kairos, el asistente contextual personal (nombre configurable por usuario), la ayuda F1 sobre el Maestro de Definiciones y la bandeja Mi trabaj…</p>
+<div class="br-proc-card__foot"><span>7 pasos</span><span>4 capturas</span><span>8 definiciones</span></div></a>
+<a class="br-proc-card" href="procesos/p28.html" id="proceso-28" data-filter-item data-area="administracion">
+<div class="br-proc-card__top"><span class="br-proc-card__n">28</span><span class="br-pill br-pill--neutral">Administración y configuración</span></div>
+<h3 class="br-proc-card__title">Asistente: archivos, importación y límites de autorización</h3>
+<p class="br-proc-card__sum">Amplía el asistente personal con carga de archivos, análisis, vista previa e importación al aplicativo. Toda importación exige vista previa y confirmación humana; los archivos que …</p>
+<div class="br-proc-card__foot"><span>7 pasos</span><span>1 capturas</span><span>6 definiciones</span></div></a>
+</div>
+<div class="br-empty" data-filter-empty hidden>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><strong>Sin procesos en este filtro</strong>
+ <span>Cambie el área seleccionada para ver otros procesos.</span>
+</div>
+</div>
+</section>
+
+ <section class="br-section" id="catalogos" aria-labelledby="s-catalogos">
+ <h2 class="br-h2" id="s-catalogos"><span class="br-h2__n">06</span><span class="br-h2__label">Catálogos y referencia</span><button type="button" class="br-anchor-link" data-anchor="s-catalogos" aria-label="Copiar enlace a la sección «Catálogos y referencia»"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></button></h2>
+ <div class="br-grid br-grid--3">
+ <a class="br-area" href="interfaces.html" style="--x:0">
+ <div class="br-area__top"><span class="br-area__kicker">Catálogo</span><span class="br-area__count">108 funciones</span></div>
+ <h3 class="br-area__title">Interfaces de la plataforma</h3>
+ <p class="br-area__desc">Las 109 pantallas de STRATGOB con su captura, ruta y propósito, filtrables por área.</p>
+ <span class="br-area__more">Abrir catálogo →</span>
+</a>
+ <a class="br-area" href="asistentes.html" style="--x:1">
+ <div class="br-area__top"><span class="br-area__kicker">Gobierno de IA</span><span class="br-area__count">23 agentes</span></div>
+ <h3 class="br-area__title">Asistentes IA</h3>
+ <p class="br-area__desc">Perfil diseñado, ámbito, entregable y límite de autonomía de los 23 agentes AG-01 a AG-23.</p>
+ <span class="br-area__more">Ver asistentes →</span>
+</a>
+ <a class="br-area" href="operacion_estrategica.html" style="--x:3">
+ <div class="br-area__top"><span class="br-area__kicker">Capacidades</span><span class="br-area__count">8 pestañas</span></div>
+ <h3 class="br-area__title">Operación estratégica</h3>
+ <p class="br-area__desc">Centro de operación estratégica: 8 pestañas, 23 agentes IA, 36 disparadores y 12 accesos de menú.</p>
+ <span class="br-area__more">Abrir capítulo →</span>
+</a>
+ <a class="br-area" href="glosario.html" style="--x:2">
+ <div class="br-area__top"><span class="br-area__kicker">Referencia</span><span class="br-area__count">138 términos</span></div>
+ <h3 class="br-area__title">Glosario</h3>
+ <p class="br-area__desc">Definiciones y siglas consolidadas de todos los procesos, con enlace al proceso donde se usan.</p>
+ <span class="br-area__more">Abrir glosario →</span>
+</a>
+</div>
+ <div class="br-callout br-callout--control">
+ <span class="br-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 7.7-7 9.5-4-1.8-7-4.9-7-9.5V6z"/><path d="m9.5 12 1.8 1.8L15 10"/></svg></span>
+ <div class="br-callout__body">
+ <p class="br-callout__title">Anexos de soporte</p>
+ <p>Canales de escalamiento, control de versiones, estado de verificación de la versión documentada y advertencia de alcance en <a href="anexos.html">Anexos y soporte</a>.</p>
+</div>
+</div>
+</section>
+
+ <section class="br-section" id="uso" aria-labelledby="s-uso">
+ <h2 class="br-h2" id="s-uso"><span class="br-h2__n">07</span><span class="br-h2__label">Cómo usar este manual</span><button type="button" class="br-anchor-link" data-anchor="s-uso" aria-label="Copiar enlace a la sección «Cómo usar este manual»"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></button></h2>
+ <p>La plataforma se organiza en tres áreas principales y un conjunto de funciones transversales. Cada área tiene su propio menú lateral, pero comparte la barra superior, la búsqueda, la ayuda F1, el asistente y la sesión.</p>
+ <div class="br-table-wrap">
+ <table class="br-table br-table--stack">
+ <caption>Áreas del producto</caption>
+ <thead><tr><th scope="col">Área</th><th scope="col">Qué contiene</th></tr></thead>
+ <tbody>
+ <tr><td class="br-cell-key">Oficina de Proyectos</td><td>Gobierno del portafolio, demanda, priorización, riesgos, beneficios, compuertas y reportes.</td></tr>
+ <tr><td class="br-cell-key">Gestión Proyectos</td><td>Planificación y control del cronograma, recursos, costos, EVM, capacidad, simulación y cierre.</td></tr>
+ <tr><td class="br-cell-key">Planificación Estratégica</td><td>Mapa, OKR, KPI, iniciativas, programas, escenarios, conciliación, versiones, firma y decisiones.</td></tr>
+ <tr><td class="br-cell-key">Administración y configuración</td><td>Usuarios, perfiles, organizaciones, parámetros, integraciones, IA, sincronización y firma/WORM.</td></tr>
+</tbody>
+</table>
+</div>
+ <h3 class="br-h3">Roles típicos</h3>
+ <div class="br-table-wrap">
+ <table class="br-table br-table--stack">
+ <caption>Roles y responsabilidad principal</caption>
+ <thead><tr><th scope="col">Rol</th><th scope="col">Responsabilidad principal</th></tr></thead>
+ <tbody>
+ <tr><td class="br-cell-key">Dirección / CPO</td><td>Aprueba inversión, compuertas, versiones y excepciones; consulta tableros ejecutivos.</td></tr>
+ <tr><td class="br-cell-key">PMO</td><td>Opera el proceso, mantiene datos, valida compuertas, concilia y configura.</td></tr>
+ <tr><td class="br-cell-key">Dirección de Estrategia</td><td>Formula objetivos, OKR y KPI; es dueña del contenido estratégico.</td></tr>
+ <tr><td class="br-cell-key">Finanzas</td><td>Valida beneficios, presupuesto y corte; participa en priorización.</td></tr>
+ <tr><td class="br-cell-key">Riesgos / Cumplimiento</td><td>Gobierna riesgos F05, tolerancias y evidencia.</td></tr>
+ <tr><td class="br-cell-key">TI / Seguridad</td><td>Administra identidades, integraciones, firma/WORM y respaldo.</td></tr>
+</tbody>
+</table>
+</div>
+ <h3 class="br-h3">Atajos y elementos comunes de la plataforma</h3>
+ <div class="br-table-wrap">
+ <table class="br-table br-table--stack">
+ <caption>Atajos del producto</caption>
+ <thead><tr><th scope="col">Elemento</th><th scope="col">Qué hace</th></tr></thead>
+ <tbody>
+ <tr><td class="br-cell-key">F1 o el botón «?»</td><td>Abren la ayuda contextual del producto.</td></tr>
+ <tr><td class="br-cell-key">Ctrl+K</td><td>Abre la paleta de búsqueda del producto.</td></tr>
+ <tr><td class="br-cell-key">«Volver»</td><td>Regresa a la pantalla anterior conservando el área.</td></tr>
+ <tr><td class="br-cell-key">Tablas</td><td>Permiten ordenar, filtrar o abrir detalle según la pantalla.</td></tr>
+ <tr><td class="br-cell-key">Formularios</td><td>Marcan los campos obligatorios y muestran errores junto al campo.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+ <section class="br-section" id="alcance" aria-labelledby="s-alcance">
+ <h2 class="br-h2" id="s-alcance"><span class="br-h2__n">08</span><span class="br-h2__label">Advertencia de alcance</span><button type="button" class="br-anchor-link" data-anchor="s-alcance" aria-label="Copiar enlace a la sección «Advertencia de alcance»"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></button></h2>
+ <div class="br-callout br-callout--warn">
+ <span class="br-callout__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.3 2.6 17.8A1.6 1.6 0 0 0 4 20.2h16a1.6 1.6 0 0 0 1.4-2.4L13.7 4.3a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16.5h.01"/></svg></span>
+ <div class="br-callout__body">
+ <p class="br-callout__title">Confidencial · uso interno · STRATGOB · Validar antes de producción</p>
+ <p>Este manual describe la operación de STRATGOB con datos de demostración y flujos ya implementados. Las decisiones, la versión firmada, el proveedor real de WORM, la identidad OIDC, la carga de datos productivos y la aceptación formal siguen siendo responsabilidad del cliente y deben ejecutarse antes de declarar la plataforma en producción.</p>
+</div>
+</div>
+</section>
+
+ <footer class="br-footer">
+ <div class="br-footer__brand">
+ <img src="../assets/marca/isotipo.png" alt="" width="30" height="30" loading="lazy" decoding="async">
+ <p><strong>Manual de Usuario · STRATGOB</strong><br>
+ STRATGOB · Confidencial · uso interno · 16/12/2026</p>
+</div>
+ <nav class="br-footer__links" aria-label="Enlaces del pie">
+ <a href="index.html">Portada</a>
+ <a href="interfaces.html">Interfaces</a>
+ <a href="asistentes.html">Asistentes IA</a>
+ <a href="glosario.html">Glosario</a>
+ <a href="procesos_complementarios.html">Guías de proceso</a>
+ <a href="anexos.html">Anexos</a>
+</nav>
+</footer>
+</main>
+</div>
+
+<dialog class="br-modal" data-search aria-labelledby="br-search-label">
+ <div class="br-modal__panel">
+ <div class="br-search__head">
+ <h2 id="br-search-label" class="br-sr-only">Buscar en el manual</h2>
+ <form class="br-search__field" data-search-form role="search">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+ <input type="search" data-search-input placeholder="Buscar procesos, interfaces, asistentes, definiciones…" aria-label="Texto de búsqueda" autocomplete="off" spellcheck="false">
+ <button type="button" class="br-iconbtn" data-search-close aria-label="Cerrar la búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</form>
+ <div class="br-search__hint">
+ <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+ <span><kbd>Enter</kbd> abrir</span>
+ <span><kbd>Esc</kbd> cerrar</span>
+</div>
+</div>
+ <div class="br-search__body">
+ <p class="br-result-count" data-search-status role="status" aria-live="polite"></p>
+ <div data-search-results role="listbox" aria-label="Resultados de la búsqueda"></div>
+</div>
+ <div class="br-modal__foot">
+ <span>Búsqueda local sobre 50 procesos, 108 funciones y 23 asistentes IA.</span>
+ <span class="br-no-print">Sin conexión externa</span>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-lightbox" data-lightbox aria-labelledby="br-lb-title">
+ <div class="br-modal__panel">
+ <div class="br-lb__bar">
+ <span class="br-lb__title" id="br-lb-title" data-lb-title>Captura</span>
+ <span class="br-lb__count" data-lb-count></span>
+ <button type="button" class="br-iconbtn" data-lb-close aria-label="Cerrar la ampliación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-lb__stage"><img data-lb-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async"></div>
+ <p class="br-lb__cap" data-lb-cap></p>
+ <div class="br-lb__nav">
+ <button type="button" class="br-iconbtn" data-lb-prev aria-label="Imagen anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+ <a data-lb-open href="#" target="_blank" rel="noopener">Abrir original en otra pestaña</a>
+ <button type="button" class="br-iconbtn" data-lb-next aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+</div>
+</div>
+</dialog>
+
+<dialog class="br-modal br-modal--center" data-help aria-labelledby="br-help-title">
+ <div class="br-modal__panel">
+ <div class="br-card__hd">
+ <h2 id="br-help-title" class="br-card__title">Atajos de teclado</h2>
+ <button type="button" class="br-iconbtn" style="margin-left:auto" data-help-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+ <div class="br-help__grid">
+ <div class="br-help__row"><span>Abrir la búsqueda del manual</span><span class="br-help__keys"><kbd>Ctrl + K</kbd></span></div>
+ <div class="br-help__row"><span>Abrir la búsqueda</span><span class="br-help__keys"><kbd>/</kbd></span></div>
+ <div class="br-help__row"><span>Cerrar la búsqueda, la ampliación de imagen o el menú móvil</span><span class="br-help__keys"><kbd>Esc</kbd></span></div>
+ <div class="br-help__row"><span>Alternar tema claro / oscuro</span><span class="br-help__keys"><kbd>t</kbd></span></div>
+ <div class="br-help__row"><span>Volver al inicio de la página</span><span class="br-help__keys"><kbd>b</kbd></span></div>
+ <div class="br-help__row"><span>Proceso anterior / siguiente</span><span class="br-help__keys"><kbd>[ y ]</kbd></span></div>
+ <div class="br-help__row"><span>Mostrar esta ayuda de atajos</span><span class="br-help__keys"><kbd>?</kbd></span></div>
+</div>
+ <div class="br-modal__foot"><span>El manual funciona sin conexión a Internet.</span><span>Manual · Edición A</span></div>
+</div>
+</dialog>
+
+<div class="br-toast" role="status" aria-live="polite" data-toast></div>
+<button type="button" class="br-backtop" data-backtop aria-label="Volver al inicio de la página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
+
+<script src="assets/datos.js"></script>
+<script src="assets/manual.js"></script>
+<script src="assets/manual_busqueda.js"></script>
+<script src="assets/manual_extra.js?v=20261217c"></script>
+<script src="../assets/press.js" defer></script>
+<script src="../assets/ayuda_indice_local.js"></script>
+<script src="../assets/ayuda.js" defer></script>
+<script src="../assets/marca_agua.js"></script>
+</body>
+</html>

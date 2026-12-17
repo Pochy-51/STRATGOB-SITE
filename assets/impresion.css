@@ -1,0 +1,313 @@
+/* ============================================================================
+   impresion.css — Modo impresión · Plataforma PGE V6.1
+   Pendiente D6: una sola hoja para imprimir cualquier vista del sistema.
+   ----------------------------------------------------------------------------
+   Se carga DESPUÉS de shell.css y interfaz.css (al final del <head> o del <body>).
+   No oculta contenido: retira el mobiliario del shell (riel, barra superior,
+   pestañas, acciones y avisos) y deja la vista en papel blanco, tinta negra.
+
+   Encabezado de impresión
+   -----------------------
+   Se dibuja con main::before a partir de atributos data-* del propio <main>.
+   El JS de atajos no los toca; los puede escribir el shell o la vista:
+
+     <main data-gestion-proyecto="Cronograma del portafolio"
+           data-gestion-fecha="10/11/2026">
+
+   Si el <main> no trae atributos se imprime un encabezado de respaldo. Para
+   un encabezado propio, la vista puede incluir un bloque .solo-impresion
+   (oculto en pantalla y visible al imprimir); en ese caso main::before se
+   suprime con :has() en los navegadores que lo soportan.
+   ============================================================================ */
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+/* Bloques que sólo existen para el papel */
+.solo-impresion {
+  display: none !important;
+}
+
+@media print {
+
+  /* ------------------------------------------------------------------
+     Lienzo: papel blanco, tinta negra, sin efectos
+     ------------------------------------------------------------------ */
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* El shell reserva espacio con padding !important; en papel no hace falta.
+     :root eleva la especificidad para no depender del orden de carga. */
+  :root body,
+  :root body.has-shell,
+  :root body.has-shell.rail-min,
+  :root.shell-boot body,
+  :root.shell-boot body.rail-min {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    min-height: auto !important;
+  }
+
+  /* Placeholders del arranque del shell: no deben salir en papel. */
+  html.shell-boot body::before,
+  html.shell-boot body::after {
+    display: none !important;
+  }
+
+  main {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  /* Sin sombras, animaciones ni transiciones en ningún elemento. */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body,
+  main,
+  main * {
+    color: #000 !important;
+  }
+
+  main section,
+  main article,
+  main aside,
+  main .card,
+  main .kpi,
+  main table,
+  main thead,
+  main tbody,
+  main tr,
+  main td,
+  main th {
+    background-color: #fff !important;
+    background-image: none !important;
+  }
+
+  /* ------------------------------------------------------------------
+     Mobiliario del shell y acciones: fuera del papel
+     ------------------------------------------------------------------ */
+  .gestion-rail,
+  #gestionRail,
+  .gestion-top,
+  #gestionTop,
+  .gestion-tabsbar,
+  .gestion-scrim,
+  .lado,
+  body.has-shell > header,
+  .gestion-top-act,
+  .gestion-search,
+  #gestionSearch,
+  .gestion-user,
+  .gestion-user-btn,
+  .gestion-menu,
+  .gestion-burger,
+  .gestion-rail-toggle,
+  .gestion-skip,
+  .gestion-ayuda-btn,
+  #gestionAyudaBtn,
+  #ux42-dark-toggle {
+    display: none !important;
+  }
+
+  /* Botones y barras de acción de las vistas */
+  button,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  .btn,
+  .ux-btn,
+  .btn-h,
+  .gestion-btn,
+  .cg-btn,
+  .rc-btn,
+  .rd-btn,
+  .mt-btn,
+  .nav-btn,
+  .back-btn,
+  .acciones,
+  .sg-acciones,
+  .gestion-acciones,
+  .filtros,
+  .toolbar,
+  .gestion-toolbar,
+  [role="toolbar"],
+  .pager,
+  .paginacion,
+  .pagination {
+    display: none !important;
+  }
+
+  /* Avisos flotantes, modales y menús abiertos */
+  #ux42-toasts,
+  .ux42-toast,
+  .toast,
+  .aviso-flotante,
+  .gestion-aviso,
+  .gestion-borrador-banda,
+  .gestion-atajos-ov,
+  .gestion-pal-ov,
+  #gestionPalOv,
+  .ux42-search-backdrop,
+  #ux42-search-backdrop,
+  #ayudaOv,
+  #ayudaWin {
+    display: none !important;
+  }
+
+  /* Todo lo que la vista marque como no imprimible */
+  .no-print,
+  .ux-no-print,
+  [data-no-print],
+  [data-no-imprimir] {
+    display: none !important;
+  }
+
+  /* ------------------------------------------------------------------
+     Encabezado de impresión (producto · proyecto · fecha)
+     ------------------------------------------------------------------ */
+  main::before {
+    content: "Plataforma PGE  ·  " attr(data-gestion-proyecto) "  ·  " attr(data-gestion-fecha);
+    display: block;
+    margin: 0 0 9pt;
+    padding: 0 0 5pt;
+    border-bottom: 1.4pt solid #000;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.2px;
+    color: #000;
+  }
+
+  /* Sin datos: no dejar separadores colgando. */
+  main:not([data-gestion-proyecto]):not([data-gestion-fecha])::before {
+    content: "Plataforma PGE  ·  Documento del proyecto";
+  }
+
+  main[data-gestion-proyecto]:not([data-gestion-fecha])::before {
+    content: "Plataforma PGE  ·  " attr(data-gestion-proyecto);
+  }
+
+  main[data-gestion-fecha]:not([data-gestion-proyecto])::before {
+    content: "Plataforma PGE  ·  " attr(data-gestion-fecha);
+  }
+
+  /* Si la vista ya trae su propio encabezado .solo-impresion, no duplicar. */
+  main:has(> .solo-impresion)::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .solo-impresion {
+    display: block !important;
+  }
+
+  /* ------------------------------------------------------------------
+     Tablas: cabecera repetida, filas enteras, 9–10 pt
+     ------------------------------------------------------------------ */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: auto !important;
+    font-size: 9.5pt !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  tr,
+  td,
+  th {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  tr {
+    break-after: auto !important;
+  }
+
+  th,
+  td {
+    padding: 3pt 5pt !important;
+    border: 0.6pt solid #7a7a7a !important;
+    vertical-align: top !important;
+    color: #000 !important;
+    font-size: 9.5pt !important;
+    white-space: normal !important;
+  }
+
+  th {
+    background: #ededed !important;
+    font-weight: 800 !important;
+    text-align: left !important;
+  }
+
+  /* Los contenedores con scroll deben dejar ver la tabla completa. */
+  .wrap,
+  .tabla-wrap,
+  .table-wrap,
+  .gestion-table-wrap,
+  .scroll-x {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* ------------------------------------------------------------------
+     Enlaces: subrayados, sin añadir la URL
+     ------------------------------------------------------------------ */
+  a,
+  a:visited {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+
+  a[href]::before,
+  a[href]::after {
+    content: none !important;
+  }
+
+  /* ------------------------------------------------------------------
+     Saltos de página y elementos multimedia
+     ------------------------------------------------------------------ */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  img,
+  svg,
+  canvas {
+    max-width: 100% !important;
+  }
+
+  .card,
+  .kpi,
+  section,
+  article {
+    break-inside: avoid;
+  }
+}

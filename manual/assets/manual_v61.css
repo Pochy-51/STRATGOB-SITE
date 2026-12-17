@@ -1,0 +1,100 @@
+﻿/* Homogeneización del manual web con el sistema visual (claro y oscuro). */
+:root{--br-topbar-h:52px;--br-rail-w:236px}
+body.br-body{background:var(--br-bg);color:var(--br-text);
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.br-topbar{border-bottom:1px solid var(--br-border);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+html:not([data-theme="dark"]) .br-topbar{background:#fff}
+html[data-theme="dark"] .br-topbar{background:var(--br-surface)}
+html:not([data-theme="dark"]) .br-topnav a{color:#334155!important;opacity:1!important;font-weight:700}
+html:not([data-theme="dark"]) .br-topnav a:hover{color:#003A70!important;background:#f1f5f9!important}
+html:not([data-theme="dark"]) .br-topnav a[aria-current="page"]{color:#003A70!important;background:#e3edf8!important;border-bottom-color:#00529B!important}
+html[data-theme="dark"] .br-topnav a{color:var(--br-text-soft)!important;opacity:1!important;font-weight:700}
+html[data-theme="dark"] .br-topnav a:hover{color:#fff!important;background:rgba(255,255,255,.08)!important}
+html[data-theme="dark"] .br-topnav a[aria-current="page"]{color:#fff!important;background:rgba(10,122,191,.30)!important;border-bottom-color:#0A7ABF!important}
+.br-topbar .br-brand__n{color:var(--br-heading)!important}
+.br-topbar .br-brand__s{color:var(--br-text-muted)!important}
+.br-topbar .br-iconbtn{color:var(--br-text-soft)!important}
+.br-topbar .br-search-trigger{color:var(--br-text-soft)!important;background:var(--br-surface-2)!important;border-color:var(--br-border)!important}
+.br-topbar .br-search-trigger kbd{background:var(--br-surface-3)!important;color:var(--br-text-soft)!important;border-color:var(--br-border)!important}
+html:not([data-theme="dark"]) .br-rail{background:#00305c;background-image:none}
+.br-rail__link{color:#d6e4f2!important}
+.br-rail__link:hover,.br-rail__link[aria-current="page"]{color:#fff!important}
+.br-rail__link[aria-current="page"]{background:#0A7ABF}
+.br-proc-card,.br-card,.br-section,.br-panel{border-radius:12px}
+.br-proc-card,.br-card{box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.br-title,.br-page-head .br-title,.br-h1,.br-h2,.br-h3{color:var(--br-heading)!important}
+.br-lead,.br-proc-card__sum,.br-text-soft,.br-meta dd,.br-section p{color:var(--br-text-soft)}
+/* El manual no muestra el lanzador flotante «Guía» de la capa UX. */
+body.br-body .uxm-fab,body.br-body .uxm-banner{display:none!important}
+@media print{body.br-body .uxm-fab,body.br-body .uxm-banner{display:none!important}}
+
+/* ============================================================================
+   Chrome de aplicación para el manual
+   ----------------------------------------------------------------------------
+   El manual conserva su índice documental, pero comparte con el shell de la
+   aplicación la barra superior, la altura de los controles, el rail de altura
+   completa y la marca. En escritorio la marca vive en el rail (como en la app);
+   en móvil vuelve a la barra superior.
+   ========================================================================== */
+.br-rail-brand{
+  display:none;align-items:center;gap:10px;height:var(--br-topbar-h);
+  padding:0 14px;flex-shrink:0;text-decoration:none;color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.br-rail-brand img{width:26px;height:26px;object-fit:contain;flex-shrink:0;display:block}
+.br-rail-brand__txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.br-rail-brand__n{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-rail-brand__s{font-size:8.5px;letter-spacing:.4px;text-transform:uppercase;color:#8fb0cd;white-space:nowrap}
+.br-rail-brand:hover{background:rgba(255,255,255,.06);color:#fff}
+
+/* Controles de la barra: mismas alturas y tipografía que el shell. */
+.br-topbar{gap:10px;padding:0 14px}
+.br-topbar .br-iconbtn{min-width:32px;min-height:32px;padding:0 6px;border-radius:8px}
+.br-topbar .br-iconbtn svg{width:17px;height:17px}
+.br-topbar .br-search-trigger{height:32px;padding:0 10px;border-radius:8px;font-size:11.5px}
+.br-topbar .br-search-trigger svg{width:16px;height:16px}
+.br-topbar .br-search-trigger kbd{font-size:9.5px}
+.br-topnav{margin-left:0;gap:2px}
+.br-topnav a{height:34px;padding:0 10px;font-size:12px;border-radius:8px}
+.br-app-link{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;
+  border:1px solid var(--br-border);border-radius:8px;background:var(--br-surface-2);
+  color:var(--br-heading);font:700 11.5px/1 "Segoe UI",system-ui,Arial,sans-serif;
+  text-decoration:none;white-space:nowrap;flex-shrink:0;
+}
+.br-app-link:hover{background:#eff6ff;border-color:#bfdbfe;color:#00529b}
+.br-app-link svg{width:15px;height:15px;flex-shrink:0}
+@media(max-width:1180px){.br-app-link span{display:none}}
+@media(min-width:1024px) and (max-width:1180px){
+  .br-topnav{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .br-topnav::-webkit-scrollbar{display:none}
+}
+
+/* Rail: misma densidad y jerarquía que el shell de la aplicación. */
+.br-rail__head{font-size:8.5px;letter-spacing:.08em;padding:10px 14px 5px}
+.br-rail__group{font-size:8.5px;letter-spacing:.08em;padding:10px 14px 5px}
+.br-rail__link{font-size:11.5px;padding:7px 10px;margin:1px 8px;border-radius:8px}
+.br-rail__num{font-size:9px}
+.br-rail__foot{font-size:9px;padding:8px 14px}
+
+/* En escritorio la app usa rail de altura completa y topbar a la derecha del rail. */
+@media(min-width:1024px){
+  body.manual-con-shell .br-rail{top:0}
+  body.manual-con-shell .br-rail-brand{display:flex}
+  body.manual-con-shell .br-topbar{left:var(--br-rail-w);padding-left:14px}
+  body.manual-con-shell .br-topbar .br-brand{display:none}
+  body.manual-con-shell .br-layout{padding-top:var(--br-topbar-h);padding-left:var(--br-rail-w)}
+}
+/* En móvil/tableta se conserva el patrón responsive del manual. */
+@media(max-width:1023px){
+  body.manual-con-shell .br-rail-brand{display:none}
+  body.manual-con-shell .br-topbar{left:0}
+  body.manual-con-shell .br-topbar .br-brand{display:inline-flex}
+  body.manual-con-shell .br-rail{top:var(--br-topbar-h)}
+}
+
+/* Contenido: mismo ritmo horizontal y componentes que el shell. */
+.br-main{max-width:1200px;padding:18px 24px 40px}
+.br-breadcrumb{margin-bottom:12px;font-size:11.5px}
+.br-btn{height:32px;padding:0 12px;border-radius:8px;font-size:12px}
+

@@ -1,0 +1,924 @@
+/* ============================================================================
+   ux_moderna.css — Capa global de diseño y adopción · Plataforma PGE V6.1
+   ----------------------------------------------------------------------------
+   Se carga en TODAS las interfaces sin editar sus HTML: `assets/config.js`
+   inyecta esta hoja y `assets/adopcion_ux.js` al arrancar (ver config.js,
+   función cargarUX). La ruta se resuelve desde la URL real de config.js, así
+   que funciona igual en /, /gestion/ y /manual/ sin tocar las vistas.
+
+   Principios:
+     1. ADITIVA: no pinta fondos ni cambia paddings/textos de componentes
+        heredados (cada vista conserva su identidad). Solo unifica tokens,
+        radios, sombras, foco, estados y microinteracciones.
+     2. RESPETUOSA: las clases con prefijo uxm- son exclusivas de esta capa;
+        el resto de reglas se apoyan en clases que ya existen en el producto.
+     3. ACCESIBLE: foco visible, movimiento reducido, alto contraste forzado,
+        contraste AA en los componentes nuevos y nada que dependa solo del color.
+     4. CSP: solo CSS. No hay @import, ni url() externas, ni contenido inyectado.
+        Los degradados y máscaras son locales y no requieren red.
+
+   Orden de cascada: al inyectarse al final de <head> esta hoja gana en empates
+   de especificidad sobre las hojas estáticas; por eso las reglas heredadas se
+   limitan a propiedades de acabado (radio, sombra, transición, hover) y las
+   reglas de color/texto se reservan a los componentes uxm-*.
+   ============================================================================ */
+
+/* ============================================================================
+   1. TOKENS DEL SISTEMA GLOBAL
+   Los valores toman la identidad de cada vista si ya la declara
+   (--ban-1, --amp-1, --mz-*, ...) y caen a la paleta institucional.
+   ============================================================================ */
+:root {
+  /* Marca (con respaldo institucional) */
+  --uxm-azul-1: var(--ban-1, var(--amp-1, var(--mz-azul, #00529B)));
+  --uxm-azul-2: var(--ban-2, var(--amp-2, var(--mz-azul2, #003A70)));
+  --uxm-azul-3: var(--ban-3, var(--amp-3, var(--mz-acento, #0A7ABF)));
+  --uxm-azul-4: var(--ban-4, var(--amp-4, #E30613));
+
+  /* Superficies y texto */
+  --uxm-fondo: var(--bg, var(--amp-bg, var(--shell-bg, #f1f5f9)));
+  --uxm-superficie: var(--card, #ffffff);
+  --uxm-superficie-2: var(--surface-alt, #fafbfc);
+  --uxm-superficie-3: var(--surface-head, #f0f4f8);
+  --uxm-borde: var(--border, var(--amp-border, #e2e8f0));
+  --uxm-borde-fuerte: var(--borde-fuerte, #cbd5e1);
+  --uxm-texto: var(--text, var(--amp-text, #0f172a));
+  --uxm-texto-2: #334155;
+  --uxm-texto-3: var(--muted, #475569);
+
+  /* Semántica (fondo / texto con contraste AA sobre ese fondo) */
+  --uxm-ok-bg: #dcfce7;      --uxm-ok-fg: #166534;
+  --uxm-warn-bg: #fef3c7;    --uxm-warn-fg: #92400e;
+  --uxm-bad-bg: #fee2e2;     --uxm-bad-fg: #991b1b;
+  --uxm-info-bg: #dbeafe;    --uxm-info-fg: #1e40af;
+
+  /* Escala de espacio (base 4) */
+  --uxm-e1: 4px;  --uxm-e2: 8px;  --uxm-e3: 12px; --uxm-e4: 16px;
+  --uxm-e5: 20px; --uxm-e6: 24px; --uxm-e8: 32px; --uxm-e10: 40px;
+
+  /* Radios */
+  --uxm-r-xs: 4px; --uxm-r-sm: 8px; --uxm-r: 12px; --uxm-r-lg: 16px;
+  --uxm-r-full: 999px;
+
+  /* Sombras */
+  --uxm-sh-xs: 0 1px 2px rgba(15, 23, 42, .05);
+  --uxm-sh-sm: 0 1px 3px rgba(15, 23, 42, .07), 0 1px 2px rgba(15, 23, 42, .04);
+  --uxm-sh-md: 0 8px 24px -12px rgba(15, 23, 42, .18);
+  --uxm-sh-lg: 0 24px 64px -24px rgba(15, 23, 42, .38);
+
+  /* Foco: contraste 3:1 o más sobre superficies claras y oscuras */
+  --uxm-foco: var(--focus, var(--ban-3, #0A7ABF));
+  --uxm-foco-anillo: 0 0 0 3px rgba(10, 122, 191, .28);
+
+  /* Movimiento */
+  --uxm-dur-1: 120ms;
+  --uxm-dur-2: 180ms;
+  --uxm-dur-3: 280ms;
+  --uxm-ease: cubic-bezier(.2, .7, .2, 1);
+  --uxm-ease-salida: cubic-bezier(.4, 0, 1, 1);
+
+  /* Capas (por debajo de diálogos de producto y por encima del contenido) */
+  --uxm-z-progreso: 1340;
+  --uxm-z-banner: 1360;
+  --uxm-z-fab: 1350;
+  --uxm-z-panel: 1370;
+}
+
+/* ============================================================================
+   2. UTILIDADES PROPIAS (prefijo uxm-)
+   ============================================================================ */
+.uxm-sr {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important; white-space: nowrap !important;
+  border: 0 !important;
+}
+.uxm-oculto[hidden] { display: none !important; }
+.uxm-fila { display: flex; align-items: center; gap: var(--uxm-e2); flex-wrap: wrap; }
+.uxm-sep { height: 1px; background: var(--uxm-borde); border: 0; margin: var(--uxm-e3) 0; }
+.uxm-texto-2 { color: var(--uxm-texto-3); }
+.uxm-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 9px; border-radius: var(--uxm-r-full);
+  background: var(--uxm-info-bg); color: var(--uxm-info-fg);
+  font: 800 10px/1.6 "Segoe UI", Arial, sans-serif;
+}
+.uxm-chip--nuevo { background: #fef3c7; color: #92400e; }
+.uxm-chip--ok { background: var(--uxm-ok-bg); color: var(--uxm-ok-fg); }
+
+/* Foco global del sistema: anillo + halo, sin depender del fondo del control */
+html.uxm-capa :is(.uxm-panel, .uxm-banner, .uxm-fab, .uxm-ayuda, .uxm-guia)
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--uxm-foco);
+  outline-offset: 2px;
+  box-shadow: var(--uxm-foco-anillo);
+}
+
+/* ============================================================================
+   3. TARJETAS Y SUPERFICIES
+   Solo acabado: radio, sombra, transición y realce al pasar el puntero.
+   No se toca fondo, color, padding ni tipografía de las tarjetas heredadas.
+   ============================================================================ */
+:where(.card, .amp-card, .ux-card, .panel, .chart-card, .pfin-card) {
+  border-radius: var(--uxm-r);
+  box-shadow: var(--uxm-sh-xs);
+  transition: box-shadow var(--uxm-dur-2) var(--uxm-ease),
+              border-color var(--uxm-dur-2) var(--uxm-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.card, .amp-card, .ux-card, .panel, .chart-card, .pfin-card):hover {
+    box-shadow: var(--uxm-sh-md);
+  }
+}
+:where(.card, .amp-card, .ux-card, .panel) > :where(.card-header, .card-head, .ux-card-hd) {
+  border-top-left-radius: calc(var(--uxm-r) - 1px);
+  border-top-right-radius: calc(var(--uxm-r) - 1px);
+}
+:where(.card, .amp-card, .ux-card) > :where(.card-body, .body) > :last-child {
+  margin-bottom: 0;
+}
+
+/* Tarjeta declarativa del sistema (para páginas nuevas o markup dinámico) */
+.uxm-card {
+  background: var(--uxm-superficie);
+  border: 1px solid var(--uxm-borde);
+  border-radius: var(--uxm-r);
+  box-shadow: var(--uxm-sh-xs);
+  padding: var(--uxm-e4);
+  color: var(--uxm-texto);
+  transition: box-shadow var(--uxm-dur-2) var(--uxm-ease),
+              transform var(--uxm-dur-2) var(--uxm-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .uxm-card:hover { box-shadow: var(--uxm-sh-md); transform: translateY(-1px); }
+}
+.uxm-card__cab {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--uxm-e3); margin-bottom: var(--uxm-e3);
+}
+.uxm-card__tit { margin: 0 !important; font: 800 13.5px/1.3 "Segoe UI", Arial, sans-serif !important; }
+.uxm-card__sub { margin: 2px 0 0 !important; font-size: 11.5px !important; color: var(--uxm-texto-3) !important; }
+.uxm-card__cuerpo { font-size: 12.5px; line-height: 1.55; color: var(--uxm-texto-2); }
+
+/* Rejillas de tarjetas reutilizables */
+.uxm-grid { display: grid; gap: var(--uxm-e4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.uxm-grid--2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+/* ============================================================================
+   4. INDICADORES (KPI)
+   ============================================================================ */
+:where(.kpi, .amp-kpi, .ux-kpi, .sg-kpi) {
+  border-radius: var(--uxm-r);
+  box-shadow: var(--uxm-sh-xs);
+  transition: box-shadow var(--uxm-dur-2) var(--uxm-ease),
+              transform var(--uxm-dur-2) var(--uxm-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.kpi, .amp-kpi, .ux-kpi, .sg-kpi):hover {
+    box-shadow: var(--uxm-sh-md);
+    transform: translateY(-1px);
+  }
+}
+
+/* ============================================================================
+   5. BOTONES: foco, pulsación y tamaños mínimos (WCAG 2.2 · 2.5.8)
+   La animación de pulsación vive en press.css; aquí solo se unifica el foco y
+   el estado deshabilitado.
+   ============================================================================ */
+:where(.ux-btn, .amp-btn, .gestion-btn, .gestion-ayuda-btn, .gestion-user-btn, .btn,
+       .cg-btn, .asi-boton, .ep-btn, .mp-btn, .rt-btn, .ag-btn, .sy-btn,
+       .br-btn, .uxm-btn):focus-visible {
+  outline: 2px solid var(--uxm-foco);
+  outline-offset: 2px;
+  box-shadow: var(--uxm-foco-anillo);
+}
+:where(.ux-btn, .amp-btn, .gestion-btn, .uxm-btn):disabled,
+:where(.ux-btn, .amp-btn, .gestion-btn, .uxm-btn)[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+/* Botón propio de la capa de adopción */
+.uxm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 32px; padding: 7px 13px;
+  border: 1px solid var(--uxm-borde); border-radius: var(--uxm-r-sm);
+  background: var(--uxm-superficie); color: var(--uxm-azul-1);
+  font: 700 12px/1.2 "Segoe UI", Arial, sans-serif;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background var(--uxm-dur-1) var(--uxm-ease),
+              border-color var(--uxm-dur-1) var(--uxm-ease),
+              color var(--uxm-dur-1) var(--uxm-ease);
+}
+.uxm-btn:hover { background: #eff6ff; border-color: #bfdbfe; color: var(--uxm-azul-2); }
+.uxm-btn--pri { background: var(--uxm-azul-1); border-color: var(--uxm-azul-1); color: #ffffff; }
+.uxm-btn--pri:hover { background: var(--uxm-azul-2); border-color: var(--uxm-azul-2); color: #ffffff; }
+.uxm-btn--texto { border-color: transparent; background: transparent; color: var(--uxm-azul-1); padding: 6px 8px; }
+.uxm-btn--texto:hover { background: #eff6ff; }
+.uxm-btn--icono { min-width: 32px; padding: 6px; }
+
+/* ============================================================================
+   6. FORMULARIOS: foco y estados consistentes
+   ============================================================================ */
+:where(.fld, .campo, .amp-controls, .uxm-campo) :is(input:not([type="checkbox"]):not([type="radio"]),
+                                                   select, textarea):focus-visible,
+:where(input.ux-input, select.ux-select, textarea.ux-textarea):focus-visible {
+  outline: 2px solid var(--uxm-foco);
+  outline-offset: 1px;
+  box-shadow: var(--uxm-foco-anillo);
+}
+:where(.fld, .campo) :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+/* ============================================================================
+   7. PESTAÑAS (barra de áreas y pestañas heredadas)
+   La barra de áreas la construye area.js; aquí se moderniza el acabado sin
+   tocar su posición fija ni sus medidas.
+   ============================================================================ */
+.gestion-tabsbar { border-bottom-color: var(--uxm-borde); }
+.gestion-tabsbar .gestion-tab {
+  border-radius: var(--uxm-r-sm) var(--uxm-r-sm) 0 0;
+  transition: color var(--uxm-dur-1) var(--uxm-ease),
+              background var(--uxm-dur-1) var(--uxm-ease),
+              box-shadow var(--uxm-dur-1) var(--uxm-ease);
+}
+.gestion-tabsbar .gestion-tab:focus-visible {
+  outline: 2px solid var(--uxm-foco);
+  outline-offset: -2px;
+  border-radius: var(--uxm-r-sm);
+}
+.gestion-tabsbar .gestion-tab.on {
+  background: var(--uxm-superficie);
+  box-shadow: 0 -2px 0 var(--uxm-azul-1) inset;
+}
+/* Pestañas heredadas: .ptab, [role="tab"], .tabs a */
+:where(.ptab, [role="tab"], .tabs > a, .tabs > button) {
+  transition: color var(--uxm-dur-1) var(--uxm-ease),
+              background var(--uxm-dur-1) var(--uxm-ease),
+              border-color var(--uxm-dur-1) var(--uxm-ease);
+}
+:where(.ptab, [role="tab"], .tabs > a, .tabs > button):focus-visible {
+  outline: 2px solid var(--uxm-foco);
+  outline-offset: 2px;
+  border-radius: var(--uxm-r-xs);
+}
+:where(.ptab, [role="tab"])[aria-selected="true"] { font-weight: 800; }
+
+/* ============================================================================
+   8. TABLAS: cabecera fija dentro del contenedor con scroll, cebreado suave,
+   números tabulares y foco de fila.
+   No se cambian paddings ni tipografía: la densidad la decide cada vista.
+   ============================================================================ */
+.ux-table thead th,
+.amp-table thead th,
+.uxm-tabla thead th {
+  position: sticky; top: 0; z-index: 1;
+}
+.ux-table tbody tr:nth-child(even) > td,
+.amp-table tbody tr:nth-child(even) > td,
+.uxm-tabla tbody tr:nth-child(even) > td {
+  background: rgba(15, 23, 42, .015);
+}
+.ux-table tbody tr:hover > td,
+.amp-table tbody tr:hover > td,
+.uxm-tabla tbody tr:hover > td {
+  background: rgba(10, 122, 191, .06);
+}
+.ux-table :is(td, th).num,
+.amp-table :is(td, th).num,
+.uxm-tabla :is(td, th).num,
+.ux-table :is(td, th)[data-num] {
+  font-variant-numeric: tabular-nums;
+}
+.uxm-tabla { width: 100%; border-collapse: collapse; font-size: 12px; color: var(--uxm-texto); }
+.uxm-tabla th, .uxm-tabla td { padding: 8px 10px; border-bottom: 1px solid var(--uxm-borde); text-align: left; }
+.uxm-tabla th { background: var(--uxm-superficie-3); color: var(--uxm-azul-2); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; }
+.uxm-tabla caption { caption-side: bottom; padding-top: 6px; font-size: 11px; color: var(--uxm-texto-3); text-align: left; }
+.uxm-tabla tr:focus-within > td { outline: 2px solid var(--uxm-foco); outline-offset: -2px; }
+
+/* Modo tarjeta del shell: se conserva su comportamiento; solo se unifica radio */
+body.has-shell table.gestion-cards tr { border-radius: var(--uxm-r-sm); }
+
+/* ============================================================================
+   9. DISTINTIVOS, ETIQUETAS Y CHIPS (acabado, sin tocar colores)
+   ============================================================================ */
+:where(.badge, .chip, .tag, .pill, .ux-badge, .ux-chip, .b-ok, .b-warn, .b-bad, .b-neu) {
+  border-radius: var(--uxm-r-full);
+  transition: filter var(--uxm-dur-1) var(--uxm-ease);
+}
+
+/* ============================================================================
+   10. ESTADOS VACÍOS — "decir lo mismo, mejor"
+   Cubre las clases de vacío ya presentes en el producto (ux-empty, empty,
+   vacio, b2-vacio, ts-vacio, es-vacio, rc-vacio, a5-empty, lk-vacio,
+   detalle-vacio) y el marcador data-uxm-vacio que añade adopcion_ux.js.
+   ============================================================================ */
+:where(.ux-empty, .empty, .uxm-vacio, [data-uxm-vacio]) {
+  padding: var(--uxm-e6) var(--uxm-e4);
+  text-align: center;
+  color: var(--uxm-texto-3);
+  font-size: 12.5px;
+  line-height: 1.55;
+  border-radius: var(--uxm-r-sm);
+  background: var(--uxm-superficie-2);
+  border: 1px dashed var(--uxm-borde-fuerte);
+}
+:where(.ux-empty, .empty, .uxm-vacio, [data-uxm-vacio])::before {
+  content: '';
+  display: block;
+  width: 34px; height: 26px;
+  margin: 0 auto var(--uxm-e2);
+  border: 2px dashed currentColor;
+  border-radius: 6px;
+  opacity: .45;
+}
+/* Vacíos que viven dentro de una celda de tabla: sin caja ni icono */
+:where(td, th, li, .campo, .fila) :is(.ux-empty, .empty, .vacio, .uxm-vacio, [data-uxm-vacio]) {
+  background: transparent;
+  border: 0;
+  padding: var(--uxm-e2);
+}
+:where(td, th, li, .campo, .fila) :is(.ux-empty, .empty, .vacio, .uxm-vacio, [data-uxm-vacio])::before {
+  display: none;
+}
+/* Vacíos heredados que aparecen como texto suelto */
+:where(.vacio, .b2-vacio, .ts-vacio, .es-vacio, .rc-vacio, .a5-empty, .lk-vacio, .detalle-vacio) {
+  color: var(--uxm-texto-3);
+  font-style: italic;
+}
+
+/* ============================================================================
+   11. ESTADOS DE CARGA
+   - Indicadores ya existentes (.ux42-loading, .ux42-spinner, .loading, .skeleton)
+   - Barra de progreso global de navegación (.uxm-progreso, la maneja
+     adopcion_ux.js al envolver fetch).
+   ============================================================================ */
+:where(.ux42-loading, .loading, .uxm-cargando) {
+  position: relative;
+  color: var(--uxm-texto-3);
+  cursor: progress;
+}
+.ux42-spinner,
+.uxm-spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  vertical-align: -2px;
+  margin-right: 6px;
+  border: 2px solid var(--uxm-borde);
+  border-top-color: var(--uxm-azul-3);
+  border-radius: 50%;
+  animation: uxm-girar .8s linear infinite;
+}
+@keyframes uxm-girar { to { transform: rotate(360deg); } }
+
+[aria-busy="true"] { cursor: progress; }
+
+/* Esqueleto (shimmer) reutilizable; el del shell sigue vigente */
+.uxm-skel {
+  display: block;
+  min-height: 12px;
+  border-radius: var(--uxm-r-xs);
+  background: linear-gradient(90deg, #eef2f7 25%, #e2e8f0 50%, #eef2f7 75%);
+  background-size: 200% 100%;
+  animation: uxm-brillo 1.3s var(--uxm-ease) infinite;
+}
+@keyframes uxm-brillo {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+body.dark .uxm-skel {
+  background: linear-gradient(90deg, #1e293b 25%, #0f172a 50%, #1e293b 75%);
+  background-size: 200% 100%;
+}
+
+/* Barra de progreso global (indeterminada, 2 px) */
+.uxm-progreso {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: var(--uxm-z-progreso);
+  pointer-events: none;
+  background: transparent;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden; /* fuera del árbol de aciertos mientras no hay carga */
+  transition: opacity var(--uxm-dur-1) var(--uxm-ease);
+}
+.uxm-progreso[data-activo="1"] { opacity: 1; visibility: visible; }
+.uxm-progreso::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 38%;
+  background: linear-gradient(90deg, var(--uxm-azul-3), var(--uxm-azul-1));
+  border-radius: 0 2px 2px 0;
+  animation: uxm-progreso 1.1s var(--uxm-ease) infinite;
+}
+@keyframes uxm-progreso {
+  0%   { transform: translateX(-100%); }
+  60%  { transform: translateX(150%); }
+  100% { transform: translateX(320%); }
+}
+body.has-shell .uxm-progreso { top: var(--top-h, 52px); }
+/* En las vistas heredadas la barra global de nav_global.js ocupa los primeros
+   46 px: el progreso se dibuja justo debajo, no detrás. */
+body.ng-con-barra .uxm-progreso { top: 46px; }
+body.has-shell.ng-con-barra .uxm-progreso { top: calc(var(--top-h, 52px) + 46px); }
+
+/* ============================================================================
+   12. MICROANIMACIONES
+   Solo se aplican a elementos que el JS marca como añadidos después del
+   montaje (.uxm-entra) y a los componentes de adopción. Nunca a contenido
+   ya pintado, para no provocar parpadeos.
+   ============================================================================ */
+@keyframes uxm-entra {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+.uxm-entra { animation: uxm-entra var(--uxm-dur-3) var(--uxm-ease) both; }
+@keyframes uxm-entra-lado {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes uxm-entra-abajo {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes uxm-pulso {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(10, 122, 191, .35); }
+  50%      { box-shadow: 0 0 0 6px rgba(10, 122, 191, 0); }
+}
+.uxm-pulso { animation: uxm-pulso 1.8s var(--uxm-ease) 2; }
+
+/* El contenido principal aparece con una transición muy corta (solo si el JS
+   confirmó que el navegador soporta movimiento y el usuario no lo redujo). */
+html.uxm-capa body.uxm-listo > main:not(.uxm-sin-entrada) {
+  animation: uxm-entra-abajo var(--uxm-dur-2) var(--uxm-ease) both;
+}
+
+/* ============================================================================
+   13. CAPA DE ADOPCIÓN · banner de novedades
+   Se coloca en la esquina inferior derecha, por encima del botón flotante de
+   ayuda (bottom 76 px) y en el espacio ya reservado por el shell (padding
+   inferior de 96 px), de modo que no tapa contenido operativo.
+   ============================================================================ */
+.uxm-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: var(--uxm-z-banner);
+  width: min(360px, calc(100vw - 32px));
+  background: var(--uxm-superficie);
+  color: var(--uxm-texto);
+  border: 1px solid var(--uxm-borde);
+  border-left: 4px solid var(--uxm-azul-3);
+  border-radius: var(--uxm-r);
+  box-shadow: var(--uxm-sh-lg);
+  font-family: "Segoe UI", Arial, sans-serif;
+  animation: uxm-entra-lado var(--uxm-dur-3) var(--uxm-ease) both;
+}
+.uxm-banner[hidden] { display: none !important; }
+.uxm-banner__cab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 12px 6px 14px;
+}
+.uxm-banner__ico { font-size: 15px; line-height: 1; flex-shrink: 0; }
+.uxm-banner__tit {
+  margin: 0; flex: 1; min-width: 0;
+  font-size: 12.5px; font-weight: 800; color: var(--uxm-texto);
+}
+.uxm-banner__x {
+  border: 0; background: transparent; cursor: pointer;
+  width: 28px; height: 28px; border-radius: var(--uxm-r-xs);
+  color: var(--uxm-texto-3); font: 700 15px/1 "Segoe UI", Arial, sans-serif;
+  flex-shrink: 0;
+  transition: background var(--uxm-dur-1) var(--uxm-ease), color var(--uxm-dur-1) var(--uxm-ease);
+}
+.uxm-banner__x:hover { background: #f1f5f9; color: var(--uxm-texto); }
+.uxm-banner__cuerpo { padding: 0 14px 10px; }
+.uxm-banner__txt { margin: 0 0 8px; font-size: 12px; line-height: 1.5; color: var(--uxm-texto-2); }
+.uxm-banner__lista { margin: 0 0 10px; padding: 0; list-style: none; display: grid; gap: 5px; }
+.uxm-banner__lista li {
+  display: flex; gap: 7px; align-items: flex-start;
+  font-size: 11.5px; line-height: 1.45; color: var(--uxm-texto-2);
+}
+.uxm-banner__lista li::before {
+  content: '✓'; flex-shrink: 0; color: var(--uxm-ok-fg); font-weight: 800;
+}
+.uxm-banner__acc { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ============================================================================
+   14. CAPA DE ADOPCIÓN · panel de guía / ayuda (no modal, no bloquea)
+   ============================================================================ */
+.uxm-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: var(--uxm-z-panel);
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(580px, calc(100vh - 120px));
+  display: flex; flex-direction: column;
+  background: var(--uxm-superficie);
+  color: var(--uxm-texto);
+  border: 1px solid var(--uxm-borde);
+  border-radius: var(--uxm-r);
+  box-shadow: var(--uxm-sh-lg);
+  font-family: "Segoe UI", Arial, sans-serif;
+  animation: uxm-entra-abajo var(--uxm-dur-3) var(--uxm-ease) both;
+}
+.uxm-panel[hidden] { display: none !important; }
+.uxm-panel__cab {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 12px 10px 16px;
+  border-bottom: 1px solid var(--uxm-borde);
+  flex-shrink: 0;
+}
+.uxm-panel__ico { font-size: 16px; line-height: 1; }
+.uxm-panel__tit { margin: 0; flex: 1; min-width: 0; font-size: 13.5px; font-weight: 800; }
+.uxm-panel__x {
+  border: 0; background: transparent; cursor: pointer;
+  width: 28px; height: 28px; border-radius: var(--uxm-r-xs);
+  color: var(--uxm-texto-3); font: 700 15px/1 "Segoe UI", Arial, sans-serif;
+  flex-shrink: 0;
+}
+.uxm-panel__x:hover { background: #f1f5f9; color: var(--uxm-texto); }
+.uxm-panel__cuerpo {
+  padding: 12px 16px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--uxm-texto-2);
+}
+.uxm-panel__pie {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--uxm-borde);
+  background: var(--uxm-superficie-2);
+  border-radius: 0 0 var(--uxm-r) var(--uxm-r);
+  flex-shrink: 0;
+}
+.uxm-panel__ayuda { margin: 0 0 10px; font-size: 12px; color: var(--uxm-texto-3); }
+
+/* Progreso de la guía de primeros pasos */
+.uxm-progreso-guia { display: grid; gap: 6px; margin: 0 0 12px; }
+.uxm-progreso-guia__barra {
+  height: 6px; border-radius: var(--uxm-r-full);
+  background: var(--uxm-borde); overflow: hidden;
+}
+.uxm-progreso-guia__barra > i {
+  display: block; height: 100%;
+  background: var(--uxm-ok-fg);
+  border-radius: var(--uxm-r-full);
+  transition: width var(--uxm-dur-3) var(--uxm-ease);
+}
+.uxm-progreso-guia__txt { font-size: 11px; color: var(--uxm-texto-3); font-weight: 700; }
+
+/* Pasos de la guía */
+.uxm-paso {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--uxm-borde);
+}
+.uxm-paso:last-child { border-bottom: 0; }
+.uxm-paso__check {
+  width: 22px; height: 22px; flex-shrink: 0;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 2px solid var(--uxm-borde-fuerte);
+  background: var(--uxm-superficie);
+  color: transparent;
+  font: 800 12px/1 "Segoe UI", Arial, sans-serif;
+  display: grid; place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--uxm-dur-1) var(--uxm-ease),
+              border-color var(--uxm-dur-1) var(--uxm-ease),
+              color var(--uxm-dur-1) var(--uxm-ease);
+}
+.uxm-paso__check:hover { border-color: var(--uxm-azul-3); }
+.uxm-paso__check[aria-pressed="true"] {
+  background: var(--uxm-ok-fg); border-color: var(--uxm-ok-fg); color: #ffffff;
+}
+.uxm-paso__txt { flex: 1; min-width: 0; }
+.uxm-paso__tit { display: block; font-size: 12.5px; font-weight: 800; color: var(--uxm-texto); }
+.uxm-paso__des { display: block; font-size: 11.5px; color: var(--uxm-texto-3); margin-top: 1px; }
+.uxm-paso__ir {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 4px;
+  font-size: 11.5px; font-weight: 700; color: var(--uxm-azul-1);
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.uxm-paso__ir:hover { color: var(--uxm-azul-2); }
+
+/* Lista de ayuda contextual */
+.uxm-ayuda-lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.uxm-ayuda-lista li {
+  display: flex; gap: 9px; align-items: flex-start;
+  padding: 7px 9px;
+  border: 1px solid var(--uxm-borde);
+  border-radius: var(--uxm-r-sm);
+  background: var(--uxm-superficie-2);
+  font-size: 11.5px; line-height: 1.45;
+}
+.uxm-ayuda-lista .uxm-ico { flex-shrink: 0; font-size: 13px; line-height: 1.3; }
+.uxm-ayuda-lista b { color: var(--uxm-texto); }
+.uxm-kbd {
+  display: inline-block;
+  min-width: 17px; padding: 0 5px;
+  border: 1px solid var(--uxm-borde-fuerte);
+  border-bottom-width: 2px;
+  border-radius: var(--uxm-r-xs);
+  background: var(--uxm-superficie);
+  color: var(--uxm-texto-2);
+  font: 800 9.5px/1.6 "Cascadia Mono", Consolas, monospace;
+  text-align: center;
+}
+
+/* ============================================================================
+   15. CAPA DE ADOPCIÓN · lanzador flotante para vistas sin shell
+   Se apoya a la izquierda para no chocar con el botón flotante de ayuda de
+   ayuda.js (abajo a la derecha) ni con el botón del asistente.
+   ============================================================================ */
+.uxm-fab {
+  position: fixed;
+  left: calc(var(--rail-w, 0px) + 16px);
+  bottom: 20px;
+  z-index: var(--uxm-z-fab);
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid var(--uxm-borde);
+  border-radius: var(--uxm-r-full);
+  background: var(--uxm-superficie);
+  color: var(--uxm-azul-1);
+  font: 800 11.5px/1 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: var(--uxm-sh-md);
+  transition: transform var(--uxm-dur-1) var(--uxm-ease),
+              box-shadow var(--uxm-dur-1) var(--uxm-ease);
+}
+.uxm-fab:hover { transform: translateY(-1px); box-shadow: var(--uxm-sh-lg); }
+.uxm-fab__punto {
+  position: absolute; top: -2px; right: -2px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--uxm-azul-4);
+  border: 2px solid var(--uxm-superficie);
+}
+.uxm-fab[hidden] { display: none !important; }
+
+/* Botón compacto de la barra superior del shell (lo inserta shell.js) */
+#gestionUxGuiaBtn { position: relative; }
+#gestionUxGuiaBtn .uxm-top-punto {
+  position: absolute; top: 3px; right: 4px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--uxm-azul-4);
+}
+/* Entradas del menú de usuario (las inserta shell.js) */
+.gestion-menu .gestion-ux-entrada { font-weight: 700; }
+
+/* ============================================================================
+   16. MODO OSCURO
+   body.dark es la clave unificada del producto (shell y Configuración).
+   Solo se retematizan los componentes de esta capa y las sombras heredadas.
+   ============================================================================ */
+body.dark {
+  --uxm-superficie: #111a2b;
+  --uxm-superficie-2: #0e1726;
+  --uxm-superficie-3: #16233a;
+  --uxm-borde: #1e293b;
+  --uxm-borde-fuerte: #334155;
+  --uxm-texto: #e2e8f0;
+  --uxm-texto-2: #cbd5e1;
+  --uxm-texto-3: #94a3b8;
+  --uxm-sh-xs: 0 1px 2px rgba(0, 0, 0, .35);
+  --uxm-sh-sm: 0 1px 3px rgba(0, 0, 0, .45);
+  --uxm-sh-md: 0 8px 24px -12px rgba(0, 0, 0, .60);
+  --uxm-sh-lg: 0 24px 64px -24px rgba(0, 0, 0, .75);
+  --uxm-foco-anillo: 0 0 0 3px rgba(96, 165, 250, .35);
+  --uxm-ok-bg: #052e16;  --uxm-ok-fg: #86efac;
+  --uxm-warn-bg: #3a2a0a; --uxm-warn-fg: #fcd34d;
+  --uxm-bad-bg: #3a1a1a; --uxm-bad-fg: #fca5a5;
+  --uxm-info-bg: #1e3a5f; --uxm-info-fg: #93c5fd;
+}
+body.dark .uxm-banner { border-left-color: #60a5fa; }
+body.dark .uxm-banner__x:hover,
+body.dark .uxm-panel__x:hover,
+body.dark .uxm-btn--texto:hover { background: #16233a; }
+body.dark .uxm-btn { background: #0e1726; border-color: #1e293b; color: #93c5fd; }
+body.dark .uxm-btn:hover { background: #16233a; border-color: #334155; color: #bfdbfe; }
+body.dark .uxm-btn--pri,
+body.dark .uxm-btn--pri:hover { background: #00529B; border-color: var(--uxm-azul-3); color: #ffffff; }
+body.dark .uxm-paso__check { background: #0e1726; }
+body.dark .uxm-paso__check[aria-pressed="true"] { background: #166534; border-color: #166534; color: #ffffff; }
+body.dark .uxm-ayuda-lista li { background: #0e1726; }
+body.dark .uxm-kbd { background: #0b1523; border-color: #475569; color: #e2e8f0; }
+body.dark .uxm-fab { background: #111a2b; border-color: #1e293b; color: #93c5fd; }
+body.dark .uxm-fab__punto { border-color: #111a2b; background: #f87171; }
+body.dark .uxm-progreso::after { background: linear-gradient(90deg, #60a5fa, #93c5fd); }
+body.dark :where(.card, .amp-card, .ux-card, .panel, .chart-card) { box-shadow: var(--uxm-sh-xs); }
+body.dark .uxm-tabla th { background: #16233a; color: #93c5fd; }
+body.dark .uxm-tabla :is(th, td) { border-bottom-color: #1e293b; }
+body.dark .gestion-tabsbar .gestion-tab.on { background: #111a2b; box-shadow: 0 -2px 0 #60a5fa inset; }
+
+/* ============================================================================
+   17. MOVIMIENTO REDUCIDO
+   Se desactivan animaciones y transiciones de la capa. Las hojas del producto
+   ya tienen su propio bloque; este es el específico de esta capa.
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .uxm-banner,
+  .uxm-panel,
+  .uxm-fab,
+  .uxm-entra,
+  .uxm-pulso,
+  html.uxm-capa body.uxm-listo > main:not(.uxm-sin-entrada) {
+    animation: none !important;
+  }
+  .uxm-progreso::after { animation: none; width: 100%; background: var(--uxm-azul-3); }
+  .uxm-spinner, .ux42-spinner { animation-duration: 2.4s; }
+  .uxm-skel { animation: none; background: #e2e8f0; }
+  body.dark .uxm-skel { background: #1e293b; }
+  :where(.card, .amp-card, .ux-card, .panel, .chart-card, .kpi, .amp-kpi, .ux-kpi, .sg-kpi),
+  .uxm-card,
+  .uxm-btn,
+  .uxm-paso__check,
+  .uxm-progreso-guia__barra > i {
+    transition: none !important;
+  }
+  :where(.card, .amp-card, .ux-card, .panel, .chart-card, .kpi, .amp-kpi, .ux-kpi):hover,
+  .uxm-card:hover,
+  .uxm-fab:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
+   18. ALTO CONTRASTE FORZADO Y PREFERENCIAS DE CONTRASTE
+   ============================================================================ */
+@media (forced-colors: active) {
+  .uxm-banner,
+  .uxm-panel,
+  .uxm-fab,
+  .uxm-ayuda-lista li,
+  .uxm-btn,
+  .uxm-paso__check {
+    border: 1px solid CanvasText;
+    forced-color-adjust: auto;
+  }
+  .uxm-banner__lista li::before,
+  .uxm-paso__check[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .uxm-progreso::after { background: Highlight; }
+}
+@media (prefers-contrast: more) {
+  :where(.ux-empty, .empty, .uxm-vacio, [data-uxm-vacio]) {
+    border-color: currentColor;
+    border-style: solid;
+  }
+  .uxm-banner,
+  .uxm-panel { border-width: 2px; }
+}
+
+/* ============================================================================
+   19. IMPRESIÓN: la capa de adopción es de pantalla, nunca se imprime
+   ============================================================================ */
+@media print {
+  .uxm-banner,
+  .uxm-panel,
+  .uxm-fab,
+  .uxm-progreso,
+  .uxm-skip,
+  .uxm-migas-ng,
+  #gestionUxGuiaBtn,
+  .uxm-fab__punto,
+  .uxm-top-punto {
+    display: none !important;
+  }
+  :where(.card, .amp-card, .ux-card, .panel, .kpi, .amp-kpi) { box-shadow: none !important; }
+}
+
+/* ============================================================================
+   20. REFUERZO ESTRUCTURAL SIN TOCAR PÁGINAS (docs/159)
+   Acompaña a adopcion_ux.js: skip-link, migas de la barra heredada y
+   legibilidad mínima.
+   ============================================================================ */
+
+/* H-09 · enlace de salto para vistas que no lo heredan del shell */
+.uxm-skip {
+  position: fixed;
+  top: -60px; left: 12px;
+  z-index: 2000;
+  background: #00529B;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 8px;
+  font: 800 12.5px/1.2 "Segoe UI", Arial, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  transition: top .15s var(--uxm-ease);
+}
+.uxm-skip:focus { top: 0; outline: 2px solid #ffffff; outline-offset: -4px; }
+a.uxm-skip:focus-visible { top: 0; }
+
+/* H-02 · migas dentro de la barra global heredada (nav_global.js).
+   Viven en la propia barra: no cambian el layout ni el alto de la página. */
+.uxm-migas-ng {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 46vw;
+  padding: 0 4px 0 10px;
+  border-left: 1px solid rgba(255, 255, 255, .28);
+  color: #e2e8f0;
+  font: 600 11.5px/1.2 "Segoe UI", Arial, sans-serif;
+  white-space: nowrap;
+}
+.uxm-migas-ng__a {
+  color: #dbeafe !important;
+  text-decoration: none;
+  font-weight: 700;
+}
+.uxm-migas-ng__a:hover { text-decoration: underline; }
+.uxm-migas-ng__sep { opacity: .6; flex-shrink: 0; }
+.uxm-migas-ng__mod {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cbd5e1;
+}
+.uxm-migas-ng__act {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #ffffff;
+  font-weight: 800;
+}
+@media (max-width: 700px) {
+  .uxm-migas-ng { max-width: 43vw; font-size: 10.5px; padding-left: 6px; gap: 4px; }
+  .uxm-migas-ng__mod { display: none; }
+}
+
+/* H-05 · legibilidad mínima de la propia capa (≥ 12 px en textos de apoyo) */
+.uxm-banner__lista li,
+.uxm-panel__cuerpo,
+.uxm-ayuda-lista li,
+.uxm-paso__des,
+.uxm-panel__ayuda,
+.uxm-banner__txt { font-size: 12px; }
+.uxm-chip,
+.uxm-banner__tit,
+.uxm-panel__tit { font-size: 11px; }
+.uxm-kbd { font-size: 10.5px; }
+.uxm-btn { font-size: 12px; }
+
+/* Tokens de legibilidad para las utilidades heredadas más repetidas */
+body.uxm-capa .ux-small { font-size: 12px; }
+body.uxm-capa :is(.kpi, .amp-kpi) :is(.l, .lab, .label) { font-size: 11.5px; }
+body.uxm-capa :is(.amp-note, .nota, .hint) { font-size: 12px; }
+
+/* H-13 · acceso público: objetivos táctiles y microtexto del login */
+body.login-page #togglePass {
+  width: 28px; height: 28px;
+  min-width: 24px; min-height: 24px;
+  padding: 4px;
+  border-radius: var(--uxm-r-xs);
+}
+body.login-page #recordar { width: 18px; height: 18px; accent-color: var(--uxm-azul-1); }
+body.login-page .check { font-size: 12px; min-height: 26px; gap: 8px; }
+body.login-page .link { font-size: 12px; }
+body.login-page .brand-sub { font-size: 11px; }
+body.login-page .fact span { font-size: 10.5px; }
+body.login-page .foot { font-size: 11px; }
+body.login-page .brand p { font-size: 11.5px; }
+body.login-page #togglePass:focus-visible,
+body.login-page #recordar:focus-visible {
+  outline: 2px solid var(--uxm-foco);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   21. RESPONSIVE
+   ============================================================================ */
+@media (max-width: 640px) {
+  .uxm-banner,
+  .uxm-panel {
+    right: 8px; left: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: min(70vh, calc(100dvh - 96px));
+  }
+  .uxm-fab {
+    left: 12px;
+    bottom: 12px;
+    min-height: 36px;
+    padding: 7px 11px;
+  }
+  .uxm-fab__txt { display: none; }
+  .uxm-banner__acc .uxm-btn { flex: 1 1 auto; }
+}

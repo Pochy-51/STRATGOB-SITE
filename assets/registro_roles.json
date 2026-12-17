@@ -1,0 +1,55 @@
+{
+  "version": "6.1.0",
+  "nota": "Perfiles de Mi día. Cada perfil declara cómo se detecta, qué fuentes prioriza y qué filtro real aplica sobre los datos. Si no hay coincidencia, se usa «general».",
+  "por_defecto": "general",
+  "perfiles": [
+    {
+      "id": "objetivo",
+      "etiqueta": "Dueño de objetivo",
+      "descripcion": "Tus objetivos estratégicos, sus beneficios y sus riesgos",
+      "criterio": { "con_objetivos_propios": true },
+      "orden": ["cartera", "decision", "vigilancia"],
+      "filtro": "mis-objetivos"
+    },
+    {
+      "id": "riesgo",
+      "etiqueta": "Riesgos y cumplimiento",
+      "descripcion": "Los riesgos e issues de tu unidad, antes que el resto",
+      "criterio": { "unidad_contiene": ["Riesgo", "Cumplimiento", "Auditoría", "Auditoria"] },
+      "orden": ["vigilancia", "decision", "cartera"],
+      "filtro": "mi-unidad"
+    },
+    {
+      "id": "proyecto",
+      "etiqueta": "Jefe de proyecto",
+      "descripcion": "Compuertas y bloqueos de la cartera, listos para decidir",
+      "criterio": { "cargo_contiene": ["Gerente de Proyecto"] },
+      "orden": ["decision", "vigilancia", "cartera"],
+      "filtro": null
+    },
+    {
+      "id": "gestion",
+      "etiqueta": "Director de PLATAFORMA",
+      "descripcion": "Todo el portafolio, decisiones de compuerta primero",
+      "criterio": { "cargo_contiene": ["Director", "Comité", "Comite"], "perfil_incluye": "direccion" },
+      "orden": ["decision", "vigilancia", "cartera"],
+      "filtro": null
+    },
+    {
+      "id": "general",
+      "etiqueta": "General",
+      "descripcion": "La cartera completa, sin filtro personal",
+      "criterio": {},
+      "orden": ["decision", "vigilancia", "cartera"],
+      "filtro": null
+    },
+    {
+      "id": "todo",
+      "etiqueta": "Todo el portafolio",
+      "descripcion": "Vista completa sin filtro de perfil",
+      "criterio": { "solo_manual": true },
+      "orden": ["decision", "vigilancia"],
+      "filtro": null
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+/* V6.1 · ARQ-07: extraído de login (bloque inline) */
+
+:root{
+  --ban-1:#00529B; --ban-2:#003A70; --ban-3:#0A7ABF; --ban-4:#E30613;
+  --text:#0f172a; --muted:#5b6b80; --card:#fff; --border:#e2e8f0;
+  --shadow:0 20px 60px rgba(0,41,90,.18);
+  --pad:clamp(16px,2.6vh,40px);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:"Segoe UI",Arial,sans-serif;color:var(--text);
+  background:linear-gradient(135deg,var(--ban-2) 0%,var(--ban-1) 45%,var(--ban-3) 100%);
+  display:grid;grid-template-columns:minmax(0,100%);
+  align-items:safe center;justify-items:center;
+  padding:clamp(8px,1.6vh,24px);
+  position:relative;
+  overflow:auto;               /* si algo no cupiera, desplazar en vez de recortar */
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.13) 0, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(255,255,255,.10) 0, transparent 45%),
+    radial-gradient(circle at 70% 12%, rgba(227,6,19,.10) 0, transparent 38%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;opacity:.06;
+  background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+
+/* ---------------- Tarjeta principal ---------------- */
+.auth{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;
+  width:min(1180px,100%);
+  /* Sin limite de altura: si el contenido crece, la pagina desplaza */
+  background:var(--card);border-radius:16px;
+  box-shadow:var(--shadow);
+  overflow:visible;
+}
+
+/* ---------------- Panel de marca ---------------- */
+.brand{
+  background:linear-gradient(165deg,var(--ban-2) 0%,var(--ban-1) 55%,var(--ban-3) 100%);
+  color:#fff;padding:var(--pad);display:flex;flex-direction:column;
+  position:relative;min-height:0;overflow:visible;
+}
+.brand::after{
+  content:'';position:absolute;right:-70px;bottom:-70px;width:260px;height:260px;
+  border-radius:50%;background:rgba(255,255,255,.07);
+}
+.brand-top{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-logo{
+  width:clamp(38px,5vh,50px);height:clamp(38px,5vh,50px);
+  border-radius:10px;display:grid;place-items:center;overflow:hidden;
+  flex-shrink:0;background:transparent;
+}
+.brand-logo img{
+  width:clamp(38px,5vh,50px);height:clamp(38px,5vh,50px);
+  object-fit:contain;display:block;
+  filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 3px rgba(255,255,255,.5));
+}
+.brand-name{font-size:14px;font-weight:800;letter-spacing:.2px;line-height:1.2}
+.brand-sub{font-size:9.5px;opacity:.85;letter-spacing:.6px;text-transform:uppercase;margin-top:2px}
+.brand h1{
+  /* Mismo tamano que .brand-sub (9.5px); se conserva la familia y el peso */
+  font-size:9.5px;line-height:1.35;
+  margin:clamp(6px,1.4vh,14px) 0 0;font-weight:800;letter-spacing:.2px;
+  text-transform:none;flex-shrink:0;
+}
+.brand h1 br{display:none}   /* en una sola linea */
+.brand h1 span{color:#9FD4FF}
+/* Mapa de procesos PLATAFORMA: ocupa el espacio central del panel de marca,
+   centrado, con el fondo ya recortado para integrarse con el azul. */
+.brand-mapa{
+  flex:1 1 auto;
+  width:100%;
+  display:flex;align-items:center;justify-content:center;
+  min-height:0;margin:clamp(4px,1.4vh,16px) 0;
+  padding:0;
+}
+.brand-mapa img{
+  width:100%;
+  max-width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;display:block;
+  filter:drop-shadow(0 4px 14px rgba(0,20,50,.35));
+}
+@media (max-height:780px){ .brand-mapa img{max-height:clamp(70px,20vh,140px)} }
+@media (max-height:660px){ .brand-mapa img{max-height:clamp(56px,16vh,110px)} }
+.brand p{
+  font-size:clamp(10.5px,1.45vh,13px);line-height:1.6;opacity:.9;
+  margin:clamp(6px,1.4vh,13px) 0 0;max-width:340px;
+}
+.brand-facts{
+  margin-top:auto;display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(5px,1vh,10px);position:relative;z-index:1;flex-shrink:0;
+}
+.fact{
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  border-radius:9px;padding:clamp(5px,1.1vh,11px) clamp(7px,1vh,13px);
+}
+.fact b{display:block;font-size:clamp(13px,1.9vh,19px);font-weight:800;line-height:1}
+.fact span{font-size:9px;opacity:.85;text-transform:uppercase;letter-spacing:.6px}
+
+/* ---------------- Panel del formulario ---------------- */
+.form-side{
+  padding:var(--pad);
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:0;overflow:visible;
+}
+.form-head{
+  font-size:9px;font-weight:800;letter-spacing:1.3px;
+  text-transform:uppercase;color:var(--ban-3);flex-shrink:0;
+}
+.form-side h2{
+  margin:clamp(3px,.7vh,8px) 0 clamp(3px,.6vh,6px);
+  font-size:clamp(16px,2.3vh,23px);font-weight:800;
+  color:var(--ban-2);letter-spacing:-.3px;flex-shrink:0;
+}
+.form-side .lead{
+  font-size:clamp(10.5px,1.4vh,12.5px);color:var(--muted);
+  margin:0 0 clamp(8px,1.8vh,24px);line-height:1.5;flex-shrink:0;
+}
+
+.field{margin-bottom:clamp(7px,1.5vh,16px)}
+.field label{
+  display:block;font-size:11px;font-weight:700;color:var(--text);
+  margin-bottom:clamp(3px,.7vh,6px);letter-spacing:.3px;
+}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap .ico{position:absolute;left:12px;font-size:13px;opacity:.5;pointer-events:none;line-height:1}
+input[type=text],input[type=password]{
+  width:100%;padding:clamp(8px,1.5vh,12px) 40px clamp(8px,1.5vh,12px) 36px;
+  border:1.5px solid var(--border);border-radius:9px;
+  font-size:clamp(12px,1.5vh,13.5px);font-family:inherit;color:var(--text);
+  background:#fff;transition:border-color .15s,box-shadow .15s;
+}
+input[type=text]:focus,input[type=password]:focus{
+  outline:none;border-color:var(--ban-3);box-shadow:0 0 0 3px rgba(10,122,191,.15);
+}
+input.error{border-color:var(--ban-4);box-shadow:0 0 0 3px rgba(227,6,19,.12)}
+.toggle-pass{
+  position:absolute;right:7px;background:none;border:none;cursor:pointer;
+  font-size:14px;padding:5px;line-height:1;opacity:.55;color:var(--text);
+}
+.toggle-pass:hover{opacity:1}
+
+.row-aux{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:0 0 clamp(8px,1.8vh,20px);gap:10px;flex-wrap:wrap;
+}
+.check{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);cursor:pointer}
+.check input{accent-color:var(--ban-1);width:13px;height:13px;cursor:pointer}
+.link{font-size:11.5px;color:var(--ban-1);font-weight:700;text-decoration:none}
+.link:hover{text-decoration:underline}
+
+.btn{
+  width:100%;background:linear-gradient(90deg,var(--ban-2),var(--ban-1));
+  color:#fff;border:none;padding:clamp(9px,1.6vh,13px);border-radius:9px;
+  font-size:clamp(12px,1.5vh,13.5px);font-weight:800;font-family:inherit;
+  cursor:pointer;letter-spacing:.3px;
+  transition:transform .12s,box-shadow .15s,opacity .15s;
+  box-shadow:0 8px 20px rgba(0,82,155,.28);flex-shrink:0;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,82,155,.36)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.65;cursor:wait;transform:none}
+
+.msg{display:none;margin-top:clamp(6px,1.2vh,13px);padding:9px 12px;border-radius:8px;
+  font-size:11.5px;font-weight:600;line-height:1.45}
+.msg.show{display:block;animation:slide .22s ease}
+.msg.err{background:#fee2e2;color:#991b1b;border-left:3px solid var(--ban-4)}
+.msg.ok{background:#dcfce7;color:#166534;border-left:3px solid #22c55e}
+.msg.warn{background:#fef3c7;color:#92400e;border-left:3px solid #f59e0b}
+@keyframes slide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+.hint{
+  margin-top:clamp(7px,1.5vh,20px);padding:clamp(6px,1.1vh,10px) 12px;
+  background:#f1f5f9;border:1px dashed var(--border);border-radius:8px;
+  font-size:10.5px;color:var(--muted);line-height:1.5;flex-shrink:0;
+}
+.hint b{color:var(--ban-2);font-weight:800}
+.hint code{
+  background:#fff;border:1px solid var(--border);border-radius:4px;
+  padding:1px 5px;font-family:monospace;font-size:10.5px;color:var(--ban-4);font-weight:700;
+}
+.foot{
+  margin-top:clamp(6px,1.3vh,16px);font-size:9.5px;color:#5b6b80;
+  text-align:center;line-height:1.5;flex-shrink:0;
+}
+
+.shake{animation:shake .32s}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-6px)}
+  40%,80%{transform:translateX(6px)}
+}
+
+/* ---------------- Adaptaciones por altura ---------------- */
+@media (max-height:760px){ .brand-mapa img{max-height:clamp(70px,22vh,150px)}
+}
+@media (max-height:640px){ .brand-mapa img{max-height:clamp(60px,18vh,150px)} }
+@media (max-height:520px){ .row-aux{margin-bottom:8px} }
+/* Ventanas estrechas: el panel de marca se compacta */
+@media (max-width:860px){
+  /* La columna del grid del body se dimensiona al contenido minimo
+     (min-width:auto de .hint y textos) impidiendo que la tarjeta encoja.
+     Se fija explicitamente al 100% de la ventana. */
+  body{grid-template-columns:100%;place-items:stretch;align-content:start}
+  .hint,.form-side,.brand{min-width:0}
+  .auth{grid-template-columns:minmax(0,1fr);max-height:none;width:100%;max-width:100%;justify-self:stretch;min-width:0}
+  .brand{padding:clamp(14px,2.4vh,28px)}
+  .brand h1{font-size:clamp(16px,2.6vh,21px);margin-top:clamp(6px,1.4vh,16px)}
+  .brand-facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:clamp(8px,1.6vh,18px)}
+  .fact{padding:5px 6px}
+  .fact b{font-size:12px}
+  .fact span{font-size:7.5px}
+  .form-side{padding:clamp(16px,2.6vh,32px)}
+}
+/* Moviles: los contadores pasan a 2 columnas ANTES de desbordar */
+@media (max-width:700px){
+  .brand-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}
+}
+@media (max-width:520px){
+  .auth{border-radius:12px}
+  .brand{padding:14px 16px}
+  .brand p{font-size:10.5px;line-height:1.45}
+  .brand h1{font-size:17px;margin-top:8px}
+  .brand-sub{font-size:8.5px}
+  .form-side{padding:18px 16px}
+  .form-side .lead{font-size:11px}
+  .foot{font-size:9px}
+}
+/* Evitar cualquier desbordamiento horizontal en todo el documento.
+   min-width:0 es imprescindible: sin el, un hijo con contenido ancho
+   (input, texto largo) desborda el grid y rompe el diseno. */
+html,body{max-width:100%}
+.auth,.brand,.form-side{min-width:0;max-width:100%}
+.brand,.form-side{padding-left:clamp(14px,4vw,40px);padding-right:clamp(14px,4vw,40px)}
+.brand-facts,.fact{max-width:100%;min-width:0}
+input[type=text],input[type=password],form,.field,.input-wrap{min-width:0;max-width:100%}
+.brand-name,.brand-sub,.fact span,.field label,.check,.link{overflow-wrap:anywhere}
+.row-aux{min-width:0}
+
+/* ============================================================
+   Ajuste final de anchos en pantallas estrechas.
+   Se declara al final para ganar por orden de cascada y usa
+   !important porque varias reglas previas compiten por el ancho.
+   ============================================================ */
+@media (max-width:900px){
+  body{grid-template-columns:100% !important;place-items:start stretch !important}
+  .auth{
+    width:100% !important;max-width:100% !important;min-width:0 !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    max-height:none !important;
+  }
+  .brand,.form-side{
+    width:auto !important;max-width:100% !important;min-width:0 !important;
+    padding-left:16px !important;padding-right:16px !important;
+  }
+  .brand *,.form-side *{max-width:100% !important}
+  .brand-facts{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  input[type=text],input[type=password],form,.field,.input-wrap,.row-aux,.btn,.hint{
+    width:100% !important;max-width:100% !important;min-width:0 !important;
+  }
+}
+/* En disposicion apilada el mapa compite por altura con el formulario:
+   se limita a una franja pequena para que todo quepa sin scroll. */
+@media (max-width:860px){
+  .brand-mapa{margin:6px 0;max-height:none}
+  .brand-mapa img{max-height:clamp(58px,11vh,120px)}
+}
+@media (max-width:860px) and (max-height:760px){
+  .brand-mapa img{max-height:clamp(46px,9vh,90px)}
+}
+
+/* ============================================================
+   Mapa del login: SIEMPRE visible.
+   Se adapta a la altura disponible sin desaparecer. En ventanas muy
+   bajas se reduce pero se mantiene; el resto del panel cede espacio.
+   ============================================================ */
+.brand-mapa{
+  flex:1 1 auto;
+  display:flex !important;
+  align-items:center;justify-content:center;
+  min-height:0;margin:clamp(3px,1vh,14px) 0;padding:0;
+}
+.brand-mapa img{
+  max-width:100%;
+  /* de 120px en ventanas bajas a 520px en pantallas altas */
+  max-height:clamp(120px,46vh,520px);
+  width:auto;height:auto;
+  object-fit:contain;display:block;
+  filter:drop-shadow(0 4px 14px rgba(0,20,50,.35));
+}
+/* Ventanas de poca altura: el mapa se mantiene, el resto se comprime */
+@media (max-height:700px){ .brand-mapa img{max-height:clamp(70px,22vh,190px)} }
+@media (max-height:560px){ .brand-mapa img{max-height:clamp(50px,16vh,130px)} }
+@media (max-height:460px){
+  .brand-mapa img{max-height:clamp(44px,18vh,110px)}
+}
+/* En disposicion apilada el mapa ocupa una franja centrada */
+@media (max-width:860px){
+  .brand-mapa{margin:4px 0}
+  .brand-mapa img{max-height:clamp(48px,14vh,150px)}
+}
+
+
+/* ============================================================
+   La pagina de inicio SIEMPRE se ve completa.
+   Nada se oculta. Si el contenido no cabe, aparece la barra de
+   desplazamiento vertical y el usuario puede recorrerlo entero.
+   ============================================================ */
+html{height:auto}
+body{
+  height:auto;
+  min-height:100vh;
+  overflow-y:auto;      /* barra de desplazamiento cuando haga falta */
+  overflow-x:hidden;
+  align-items:safe center;
+  justify-items:center;
+}
+.auth{
+  max-height:none !important;      /* crece todo lo necesario */
+  overflow:visible !important;
+  margin:auto 0;                   /* centrado vertical si sobra espacio */
+}
+.brand,.form-side{overflow:visible !important}
+.brand-facts,.foot,.hint,.lead,.brand p,.brand h1{
+  display:revert !important;       /* nunca se ocultan */
+}
+/* El mapa conserva tamano adaptativo pero siempre visible */
+.brand-mapa{display:flex !important}
+.brand-mapa img{max-height:clamp(60px,24vh,260px)}
+
+/* Contadores siempre en 2 columnas: evita que se apilen en ventanas bajas */
+.brand-facts{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  gap:clamp(5px,1vh,10px) !important;
+  margin-top:auto;
+}
+/* Reserva el espacio de la barra de desplazamiento: al aparecer la barra
+   vertical el ancho disponible no cambia, evitando el scroll horizontal
+   (que ocurria en tablet). */
+html{
+  scrollbar-gutter:stable;
+  overflow-x:hidden;
+}
+body{overflow-x:hidden;max-width:100vw}
+.auth,.brand,.form-side{max-width:100%}/* Barra de desplazamiento visible y usable */
+body::-webkit-scrollbar{width:12px}
+body::-webkit-scrollbar-track{background:rgba(0,20,50,.25)}
+body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:8px}
+body::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.55)}
+
+/* Antes de autenticar no hay asistente: evita que su botón flotante se solape con Ayuda. */
+#gestion-asistente-boton{display:none !important}
+.ay-btn{right:18px !important;bottom:18px !important}
+/* Ajuste final: el mapa sustituye el bloque de eslogan y ocupa el ancho
+   disponible del panel de marca, conservando su proporción. */
+.brand-mapa img{
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  max-height:clamp(120px,46vh,520px) !important;
+  object-fit:contain;
+}
+
+/* ============================================================
+   Acceso federado (OIDC) — «Entrar con el CLIENTE».
+   Oculto por defecto: assets/login_oidc.js lo muestra SOLO si
+   /api/auth/oidc/estado responde disponible:true. Sin login federado
+   configurado la pantalla queda exactamente igual que antes.
+   El aviso (?oidc=<motivo>) es una región viva vacía: no ocupa espacio
+   ni se ve hasta que hay un motivo que contar.
+   ============================================================ */
+[hidden]{display:none !important}
+.oidc-aviso{margin:0;padding:0;border:0}
+.oidc-aviso:not(:empty){
+  margin:0 0 clamp(8px,1.7vh,18px);padding:9px 12px;border-radius:8px;
+  background:#fef3c7;color:#92400e;border-left:3px solid #f59e0b;
+  font-size:11.5px;font-weight:600;line-height:1.45;
+}
+.oidc-acceso{margin:clamp(9px,1.8vh,18px) 0 0;flex-shrink:0}
+.oidc-sep{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 clamp(7px,1.4vh,12px);
+  font-size:9.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
+  color:var(--muted);line-height:1;
+}
+.oidc-sep::before,.oidc-sep::after{content:'';height:1px;flex:1;background:var(--border)}
+.btn-oidc{
+  display:block;width:100%;text-align:center;text-decoration:none;
+  background:#fff;color:var(--ban-2);border:1.5px solid var(--ban-1);
+  padding:clamp(8px,1.5vh,12px);border-radius:9px;
+  font-size:clamp(12px,1.5vh,13.5px);font-weight:800;font-family:inherit;
+  letter-spacing:.3px;
+  transition:background .15s,border-color .15s,box-shadow .15s;
+}
+.btn-oidc:hover{background:#eef6fd;border-color:var(--ban-2);box-shadow:0 4px 12px rgba(0,82,155,.16)}
+.btn-oidc:active{background:#e3f0fa}
+.btn-oidc:focus-visible{outline:3px solid rgba(10,122,191,.55);outline-offset:2px}
+.oidc-nota{
+  margin:clamp(5px,1vh,8px) 0 0;font-size:10.5px;line-height:1.45;
+  color:var(--muted);text-align:center;
+}

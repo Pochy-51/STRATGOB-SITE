@@ -1,0 +1,132 @@
+/* V6.1 · ARQ-07: extraído de gestion_compuertas (bloque inline) */
+
+:root{
+  --ban-1:#00529B; --ban-2:#003A70; --ban-3:#0A7ABF; --ban-4:#E30613;
+  --bg:#f8fafc; --text:#0f172a; --muted:#5b6b80; --card:#fff;
+  --border:#e2e8f0; --shadow:0 2px 8px rgba(0,0,0,.06);
+  --ok:#166534; --ok-bg:#dcfce7; --warn:#92400e; --warn-bg:#fef3c7;
+  --bad:#991b1b; --bad-bg:#fee2e2; --info-bg:#eff6ff;
+}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+main{padding:16px 20px;max-width:1900px;margin:0 auto}
+.a4-card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+.a4-head{padding:12px 16px;border-bottom:1px solid var(--border);background:#fafbfc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.a4-head h1{margin:0;font-size:19px;color:var(--ban-2);letter-spacing:-.3px}
+.a4-head h3{margin:0;font-size:13.5px;color:var(--ban-2)}
+.a4-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+.a4-body{padding:14px 16px}
+.a4-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.a4-kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 13px;box-shadow:var(--shadow)}
+.a4-kpi .v{font-size:20px;font-weight:800;color:var(--ban-1);line-height:1.1;font-variant-numeric:tabular-nums}
+.a4-kpi .l{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.45px;font-weight:700;margin-top:3px}
+.a4-kpi.bad .v{color:var(--ban-4)}
+.a4-tabs{display:flex;gap:4px;padding:0 16px;background:#fff;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.a4-tab{border:0;background:none;padding:11px 14px;font:600 12.5px "Segoe UI",Arial,sans-serif;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.a4-tab[aria-selected="true"]{color:var(--ban-1);border-bottom-color:var(--ban-1)}
+.a4-panel[hidden]{display:none}
+.a4-scroll{overflow:auto;max-height:600px}
+table.a4-grid{width:100%;border-collapse:collapse;font-size:12px}
+table.a4-grid th,table.a4-grid td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+table.a4-grid th{background:#f0f4f8;color:var(--ban-2);font-size:10.5px;text-transform:uppercase;letter-spacing:.35px;position:sticky;top:0;z-index:2;white-space:nowrap}
+table.a4-grid tbody tr:hover td{background:#f8fafc}
+table.a4-grid .num{text-align:right;font-variant-numeric:tabular-nums}
+.a4-btn{font:600 12px "Segoe UI",Arial,sans-serif;padding:6px 11px;border-radius:7px;border:1px solid var(--border);background:#fff;color:var(--ban-1);cursor:pointer}
+.a4-btn:hover{background:#eff6ff;border-color:var(--ban-3)}
+.a4-btn.primary{background:var(--ban-1);border-color:var(--ban-1);color:#fff}
+.a4-btn.primary:hover{background:var(--ban-2)}
+.a4-btn.peligro{color:var(--ban-4);border-color:#fecaca}
+.a4-btn.mini{padding:3px 8px;font-size:11px}
+.a4-btn[disabled]{opacity:.45;cursor:not-allowed}
+.a4-input,.a4-select,.a4-textarea{font:12px "Segoe UI",Arial,sans-serif;padding:6px 8px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--text);max-width:100%}
+.a4-textarea{width:100%;min-height:64px;resize:vertical}
+.a4-input:focus,.a4-select:focus,.a4-textarea:focus{outline:none;border-color:var(--ban-3);box-shadow:0 0 0 3px rgba(10,122,191,.15)}
+.a4-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.a4-form label{display:flex;flex-direction:column;gap:4px;font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.a4-form label.inline{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12px;font-weight:600;color:var(--text)}
+.a4-form .a4-ancho{flex:1 1 220px;min-width:180px}
+.a4-nota{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+.a4-aviso{border-left:3px solid var(--ban-3);background:var(--info-bg);padding:9px 12px;border-radius:8px;font-size:12px;color:#1e3a8a;margin-bottom:12px}
+.a4-aviso.error{border-left-color:var(--ban-4);background:var(--bad-bg);color:var(--bad)}
+.a4-aviso.ok{border-left-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.a4-oculto{display:none !important}
+.a4-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.a4-subcard{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:#fff}
+.a4-subcard h4{margin:0 0 8px;font-size:12.5px;color:var(--ban-2)}
+.a4-prioridad{font-weight:800;font-size:10px;text-transform:uppercase}
+.a4-prioridad.alta{color:var(--ban-4)}.a4-prioridad.media{color:var(--warn)}.a4-prioridad.baja{color:var(--ok)}
+.a4-switch{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--text);min-height:28px;position:relative}
+.a4-switch input{position:absolute;left:0;top:50%;transform:translateY(-50%);width:38px;height:26px;opacity:0;margin:0;cursor:pointer;z-index:2}
+.a4-switch .pista{width:38px;height:20px;border-radius:999px;background:#cbd5e1;position:relative;transition:background .15s;flex:0 0 auto}
+.a4-switch .pista::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.a4-switch input:checked + .pista{background:var(--ok)}
+.a4-switch input:checked + .pista::after{left:20px}
+.a4-switch input:focus-visible + .pista{outline:3px solid var(--ban-3);outline-offset:2px}
+.a4-switch input[disabled] + .pista{opacity:.5}
+.a4-switch .txt{white-space:nowrap}
+.a4-impacto{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#f8fafc;margin:0 0 12px}
+.a4-impacto h4{margin:0 0 6px;font-size:12.5px;color:var(--ban-2)}
+.a4-impacto ul{margin:0;padding-left:18px;font-size:11.5px;line-height:1.6}
+.a4-impacto .malo{color:var(--bad);font-weight:800}
+.a4-motivo{width:100%;min-height:74px}
+.a4-motivo-error{font-size:11.5px;color:var(--bad);font-weight:700;min-height:16px;margin-top:4px}
+.a4-modal.ancho .caja{max-width:720px}
+.a4-historial{max-height:360px}
+body.dark .a4-impacto{background:#0f1826}
+body.dark .a4-switch .pista{background:#334155}
+.a4-quorum{display:flex;align-items:center;gap:6px;min-width:110px}
+.a4-quorum .barra{flex:1;height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.a4-quorum .barra i{display:block;height:100%;background:var(--ban-3)}
+.a4-quorum .barra i.ok{background:var(--ok)}
+.a4-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:grid;place-items:center;z-index:2000;padding:16px}
+.a4-modal[hidden]{display:none}
+.a4-modal .caja{background:#fff;border-radius:14px;max-width:560px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden}
+.a4-modal .caja header{padding:14px 18px;border-bottom:1px solid var(--border);background:#fafbfc}
+.a4-modal .caja header h3{margin:0;font-size:15px;color:var(--ban-2)}
+.a4-modal .caja .cont{padding:14px 18px}
+.a4-modal .caja footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.a4-movil .a4-lista{display:flex;flex-direction:column;gap:10px}
+.a4-tarjeta{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff;box-shadow:var(--shadow)}
+.a4-tarjeta .t{font-weight:700;font-size:13px;color:var(--ban-2)}
+.a4-tarjeta .d{font-size:11.5px;color:var(--muted);margin-top:3px}
+.a4-tarjeta .acciones{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.a4-tarjeta .acciones .a4-btn{flex:1 1 110px;text-align:center}
+body.dark{--bg:#0b1220;--card:#111a2b;--text:#e2e8f0;--border:#1f2b3d;--muted:#5b6b80}
+body.dark .a4-head{background:#0f1826}
+body.dark table.a4-grid th{background:#0f1826;color:#bfdbfe}
+body.dark table.a4-grid tbody tr:hover td{background:#0f1826}
+body.dark .a4-subcard,body.dark .a4-tarjeta{background:var(--card)}
+body.dark .a4-modal .caja{background:var(--card)}
+@media(max-width:1200px){.a4-kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){
+  main{padding:10px}
+  .a4-kpis{grid-template-columns:repeat(2,1fr)}
+  .a4-grid2{grid-template-columns:1fr}
+  .a4-form label{width:100%}
+  .a4-form .a4-ancho{flex-basis:100%}
+  table.a4-grid{font-size:11px}
+  .a4-tab{padding:10px}
+}
+/* Modo móvil/PWA: sólo la bandeja de aprobación, pensada para el teléfono. */
+body.a4-modo-movil .a4-kpis,body.a4-modo-movil .a4-tabs,body.a4-modo-movil .a4-solo-escritorio{display:none !important}
+body.a4-modo-movil main{padding:10px}
+body.a4-modo-movil .a4-head h1{font-size:16px}
+/* Ámbito : Proyecto (G0–G6) o Estrategia (C0–C6).
+   El modo Proyecto conserva intacto el diseñador; el modo Estrategia muestra
+   sólo el panel del ciclo C0–C6 y oculta el flujo de proyecto. */
+.a4-ambito{display:flex;align-items:center;gap:6px;margin:0;font-size:10.5px;
+  font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.a4-ambito .a4-select{text-transform:none;font-weight:600;letter-spacing:0}
+#a4-panel-estrategia{display:none}
+body.a4-ambito-estrategia #a4-panel-estrategia{display:block}
+body.a4-ambito-estrategia .a4-tabs,
+body.a4-ambito-estrategia #a4-kpis,
+body.a4-ambito-estrategia #a4-aviso,
+body.a4-ambito-estrategia #a4-sub,
+body.a4-ambito-estrategia #a4-modo,
+body.a4-ambito-estrategia .a4-solo-proyecto,
+body.a4-ambito-estrategia .a4-panel:not(#a4-panel-estrategia){display:none !important}
+/* Foco visible dentro del modal de decisión (el modal vive fuera de <main>). */
+#a4-modal-estrategia :is(button, input, select, textarea):focus-visible{
+  outline:3px solid var(--ban-3);outline-offset:2px}
+body.dark.a4-ambito-estrategia #a4-panel-estrategia .a4-head{background:#0f1826}

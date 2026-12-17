@@ -1,0 +1,117 @@
+/* V6.1 · ARQ-07: extraído de cambios (bloque inline) */
+
+:root{
+  --ban-1:#00529B; --ban-2:#003A70; --ban-3:#0A7ABF; --ban-4:#E30613;
+  --bg:#f8fafc; --text:#0f172a; --muted:#5b6b80; --card:#fff;
+  --border:#e2e8f0; --shadow:0 2px 8px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(90deg,var(--ban-2) 0%,var(--ban-1) 100%);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow);position:sticky;top:0;z-index:100}
+.logo{width:30px;height:30px;min-width:30px;border-radius:6px;display:grid;place-items:center;overflow:hidden;background:transparent}
+.logo img{width:30px;height:30px;object-fit:cover;display:block}
+h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.4px}
+.sub{font-size:11.5px;opacity:.9}
+.nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;text-decoration:none;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.26)}
+main{padding:20px 24px;max-width:1750px;margin:0 auto}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.card-header{padding:13px 16px;border-bottom:1px solid var(--border);background:#fafbfc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-header h3{margin:0;font-size:14px;font-weight:700;color:var(--ban-2)}
+.card-body{padding:16px}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.1);border-color:var(--ban-3)}
+.kpi.activo{border-color:var(--ban-1);box-shadow:0 0 0 2px rgba(0,82,155,.18)}
+.kpi .v{font-size:23px;font-weight:800;color:var(--ban-1);line-height:1.1}
+.kpi .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.kpi.k-pend .v{color:#92400e}.kpi.k-ok .v{color:#166534}.kpi.k-bad .v{color:var(--ban-4)}.kpi.k-money .v{font-size:19px}
+
+.filtros{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.filter{font-size:12px;padding:5px 9px;border:1px solid var(--border);border-radius:7px;background:#fff;max-width:230px}
+.filter:focus{outline:none;border-color:var(--ban-3);box-shadow:0 0 0 3px rgba(10,122,191,.15)}
+
+.badge{padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap;display:inline-block}
+.b-pend{background:#fef3c7;color:#92400e}
+.b-aprob{background:#dcfce7;color:#166534}
+.b-rech{background:#fee2e2;color:#991b1b}
+.b-diferido{background:#e2e8f0;color:#334155}
+.b-info{background:#dbeafe;color:#1e40af}
+.b-alto{background:#fee2e2;color:#b91c1c}
+.no-ceo{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{background:#f0f4f8;color:var(--ban-2);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;z-index:2}
+tbody tr:hover td{background:#f8fafc}
+tbody tr{cursor:pointer}
+tbody tr.sel td{background:#eff6ff}
+.scroll{max-height:560px;overflow:auto}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.money{font-weight:700;font-variant-numeric:tabular-nums}
+
+.detalle-body{padding:14px}
+.campo{margin-bottom:11px}
+.campo .lab{font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.campo .val{font-size:12.5px;line-height:1.45}
+.campos-2{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.campos-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px}
+.cond{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;font-size:12px;line-height:1.5}
+.lista-alt{margin:0;padding-left:18px;font-size:12px;line-height:1.6}
+
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}.campos-3{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.logo-link{display:inline-flex;align-items:center;text-decoration:none;border-radius:6px;transition:transform .13s,box-shadow .13s;flex-shrink:0}.logo-link:hover{transform:translateY(-1px);box-shadow:0 0 0 3px rgba(255,255,255,.28)}.logo-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* ============================================================
+   P2 v4.4 · Escritura: modal de alta rápida de RFC (F07)
+   Mismo lenguaje visual que admin_usuarios.html: variables de
+   la página, Segoe UI, radios 7 px y modo oscuro (body.dark).
+   ============================================================ */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;place-items:center;z-index:99990;padding:18px;overflow:auto}
+.ov.show{display:grid}
+.modal{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;width:min(800px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.3);animation:modalIn .15s ease-out}
+@keyframes modalIn{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
+.modal-h{padding:14px 17px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-alt)}
+.modal-h h3{margin:0;font-size:14.5px;font-weight:800;color:var(--ban-2)}
+.modal-b{padding:16px 17px;overflow:auto}
+.modal-f{padding:12px 17px;border-top:1px solid var(--border);display:flex;align-items:center;gap:9px;justify-content:flex-end;flex-wrap:wrap;background:var(--surface-alt)}
+.x{background:none;border:none;font-size:19px;cursor:pointer;color:var(--muted);line-height:1;padding:0 5px;border-radius:5px}
+.x:hover{color:var(--ban-4)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.fld{margin-bottom:12px}
+.fld label,.fld .lab{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
+.fld input[type=text],.fld input[type=number],.fld select,.fld textarea{width:100%;font-family:"Segoe UI",Arial,sans-serif;font-size:12.5px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:7px;padding:7px 10px;outline:none}
+.fld textarea{min-height:74px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ban-3);box-shadow:0 0 0 3px rgba(10,122,191,.15)}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.hint.oblig{color:var(--ban-4);font-weight:700}
+.req{color:var(--ban-4)}
+.msg{display:none;margin:0 0 12px;padding:9px 11px;border-radius:8px;font-size:12px;line-height:1.5}
+.msg.show{display:block}
+.msg.err{background:var(--bad-bg);color:var(--bad-fg);border:1px solid #fecaca}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}
+.chk{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:var(--card);transition:.13s;font-size:12px;font-weight:600}
+.chk:hover{border-color:var(--ban-3)}
+.chk input{accent-color:var(--ban-1);width:15px;height:15px;cursor:pointer;flex-shrink:0}
+.chk.sel{border-color:var(--ban-1);box-shadow:0 0 0 2px rgba(0,82,155,.14)}
+body.dark .modal{background:var(--card)}
+body.dark .modal-h,body.dark .modal-f{background:var(--surface-alt)}
+body.dark .modal-h h3{color:#93c5fd}
+body.dark .fld input,body.dark .fld select,body.dark .fld textarea{background:#0d1624;border-color:var(--border);color:var(--text)}
+body.dark .chk{background:var(--card);border-color:var(--border)}
+body.dark .msg.err{background:var(--bad-bg);color:var(--bad-fg);border-color:#7f1d1d}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.modal-f{justify-content:stretch}.modal-f .ux-btn{flex:1}}
+/* v4.4 · Ventana flotante de detalle: reutiliza .ov/.modal del alta de RFC */
+.modal-det{width:min(920px,100%)}
+.modal-b .detalle-body{padding:0}
+body.dark .cond{background:#2b2310;border-color:#5b4a12;color:#fde68a}
+body.dark .lista-alt{color:var(--text)}
+
+/* v4.4 · P4.2 Edición/cierre de RFC (MATRIZ_DECISIONES_EVM_CRUD 2.3 / 2.9):
+   acciones por fila (detalle + editar) y modal de edición. */
+.cb-acciones{display:inline-flex;gap:6px;align-items:center}
+.cb-acc-edit{padding:2px 9px;font-weight:800;line-height:1.4}
+.cb-acc-edit:disabled{opacity:.45;cursor:not-allowed}

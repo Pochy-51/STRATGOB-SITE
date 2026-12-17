@@ -1,0 +1,945 @@
+/* ============================================================================
+   Shell persistente — Plataforma PGE v4.4
+   Rail lateral fijo + barra superior + breadcrumbs + menú de usuario.
+   Resuelve el gap P0 del análisis de diseño: la navegación deja de cambiar
+   de vista en vista y el producto se percibe como un solo sistema.
+   ============================================================================ */
+
+:root{
+  /* Tokens del shell (compartidos con las vistas) */
+  --rail-w: 236px;
+  --rail-w-min: 64px;
+  --top-h: 52px;
+  --shell-bg: #f1f5f9;
+  --rail-bg: #00305c;
+  --rail-bg-2: #00284d;
+  --rail-fg: #c7d8ea;
+  --rail-fg-dim: #8aa6c2;
+  --rail-active: #0A7ABF;
+  --rail-hover: rgba(255,255,255,.08);
+  --top-bg: #ffffff;
+  --top-border: #e2e8f0;
+  --focus: #0A7ABF;
+}
+
+/* ---------- Reset de layout cuando el shell está activo ---------- */
+body.has-shell{
+  margin:0 !important;
+  padding:0 !important;
+  padding-left:var(--rail-w) !important;
+  padding-top:var(--top-h) !important;
+  background:var(--shell-bg) !important;
+  min-height:100vh;
+  transition:padding-left .18s ease;
+}
+body.has-shell.rail-min{
+  padding-left:var(--rail-w-min) !important;
+}
+/* Las vistas ya no dibujan su propio header */
+body.has-shell > header{display:none !important;}
+/* Excepción: consolas y vistas que conservan su cabecera propia bajo el shell */
+body.has-shell.shell-keep-header > header{display:block !important;}
+/* El contenido recupera el ancho completo */
+body.has-shell > main,
+body.has-shell > .wrap,
+body.has-shell > .contenido{
+  max-width:100% !important;
+}
+
+/* Enlace de salto global: oculto hasta recibir foco */
+.gestion-skip{
+  position:fixed;top:8px;left:calc(var(--rail-w) + 12px);z-index:9999;
+  background:#fff;color:var(--rail-bg);border:1px solid var(--top-border);
+  border-radius:8px;padding:8px 12px;font:700 12px "Segoe UI",Arial,sans-serif;
+  text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.18);
+  transform:translateY(-160%);transition:transform .12s ease;
+}
+.gestion-skip:focus{transform:none;outline:2px solid var(--focus);outline-offset:2px;}
+body.rail-min .gestion-skip{left:calc(var(--rail-w-min) + 12px);}
+
+/* ============================ RAIL LATERAL ============================ */
+.gestion-rail{
+  position:fixed;top:0;left:0;bottom:0;
+  width:var(--rail-w);
+  background:linear-gradient(180deg,var(--rail-bg) 0%,var(--rail-bg-2) 100%);
+  color:var(--rail-fg);
+  display:flex;flex-direction:column;
+  z-index:1200;
+  transition:width .18s ease;
+  overflow:hidden;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+body.rail-min .gestion-rail{width:var(--rail-w-min);}
+
+/* Marca */
+.gestion-rail-brand{
+  height:var(--top-h);display:flex;align-items:center;gap:10px;
+  padding:0 14px;flex-shrink:0;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  text-decoration:none;color:#fff;
+}
+.gestion-rail-brand img{width:26px;height:26px;object-fit:contain;flex-shrink:0;display:block;
+  filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 2px rgba(255,255,255,.45));}
+.gestion-rail-brand .rb-txt{min-width:0;overflow:hidden;}
+.gestion-rail-brand .rb-n{display:block;font-size:12px;font-weight:800;line-height:1.15;white-space:nowrap;}
+.gestion-rail-brand .rb-s{display:block;font-size:8.5px;color:var(--rail-fg-dim);letter-spacing:.4px;
+  text-transform:uppercase;white-space:nowrap;}
+body.rail-min .gestion-rail-brand .rb-txt{display:none;}
+
+/* Navegación */
+.gestion-rail-nav{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 0 14px;overflow-anchor:none;scroll-behavior:auto;overscroll-behavior:contain;}
+.gestion-rail-nav::-webkit-scrollbar{width:6px;}
+.gestion-rail-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:4px;}
+
+.gestion-nav-group{padding:10px 14px 5px;font-size:8.5px;font-weight:800;
+  letter-spacing:.9px;text-transform:uppercase;color:var(--rail-fg-dim);white-space:nowrap;}
+body.rail-min .gestion-nav-group{text-align:center;padding:10px 0 5px;font-size:0;}
+body.rail-min .gestion-nav-group::after{content:'···';font-size:11px;}
+
+.gestion-nav-item{
+  display:flex;align-items:center;gap:10px;
+  margin:1px 8px;padding:8px 10px;border-radius:8px;
+  color:var(--rail-fg);text-decoration:none;font-size:12.5px;font-weight:600;
+  white-space:nowrap;position:relative;
+  transition:background .13s,color .13s;
+  border-left:3px solid transparent;
+}
+.gestion-nav-item:hover{background:var(--rail-hover);color:#fff;}
+.gestion-nav-item:focus-visible{outline:2px solid #9FD4FF;outline-offset:-2px;}
+.gestion-nav-item.act{
+  background:rgba(10,122,191,.22);color:#fff;
+  border-left-color:var(--rail-active);font-weight:700;
+}
+.gestion-nav-item.act::before{
+  content:'';position:absolute;left:-8px;top:50%;transform:translateY(-50%);
+  width:3px;height:18px;background:var(--rail-active);border-radius:0 3px 3px 0;
+}
+.gestion-nav-item .ic{width:18px;text-align:center;font-size:14px;flex-shrink:0;line-height:1;}
+.gestion-nav-item .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.gestion-nav-item .cnt{
+  margin-left:auto;background:rgba(255,255,255,.16);color:#fff;
+  font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px;flex-shrink:0;
+}
+.gestion-nav-item .cnt.alerta{background:#E30613;}
+body.rail-min .gestion-nav-item .tx,
+body.rail-min .gestion-nav-item .cnt{display:none;}
+body.rail-min .gestion-nav-item{justify-content:center;padding:9px 0;margin:1px 6px;}
+
+/* Pie del rail: admin */
+.gestion-rail-foot{
+  border-top:1px solid rgba(255,255,255,.09);padding:8px 0;flex-shrink:0;
+}
+
+/* Toggle del rail */
+.gestion-rail-toggle{
+  position:absolute;right:6px;top:calc(var(--top-h) + 8px);
+  width:22px;height:22px;border-radius:6px;border:none;cursor:pointer;
+  background:rgba(255,255,255,.13);color:#cfe3f5;font-size:11px;line-height:1;
+  display:grid;place-items:center;z-index:2;
+}
+.gestion-rail-toggle:hover{background:rgba(255,255,255,.26);}
+
+/* ============================ BARRA SUPERIOR ============================ */
+.gestion-top{
+  position:fixed;top:0;left:var(--rail-w);right:0;height:var(--top-h);
+  background:var(--top-bg);border-bottom:1px solid var(--top-border);
+  display:flex;align-items:center;gap:12px;padding:0 18px;
+  z-index:1100;transition:left .18s ease;
+  font-family:"Segoe UI",Arial,sans-serif;
+  box-shadow:0 1px 3px rgba(15,23,42,.04);
+}
+body.rail-min .gestion-top{left:var(--rail-w-min);}
+
+/* Breadcrumbs */
+.gestion-crumbs{display:flex;align-items:center;gap:7px;min-width:0;flex:1;}
+.gestion-crumbs .sep{color:#cbd5e1;font-size:11px;flex-shrink:0;}
+.gestion-crumbs a{
+  color:#5b6b80;text-decoration:none;font-size:12.5px;font-weight:600;
+  white-space:nowrap;padding:3px 5px;border-radius:5px;transition:.12s;
+}
+.gestion-crumbs a:hover{color:#00529B;background:#eff6ff;}
+.gestion-crumbs .now{color:#0f172a;font-size:12.5px;font-weight:800;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* Acciones de la topbar */
+.gestion-top-act{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+.gestion-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#f8fafc;border:1px solid var(--top-border);color:#334155;
+  padding:6px 11px;border-radius:8px;font-size:11.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;text-decoration:none;white-space:nowrap;
+  transition:.13s;
+}
+.gestion-btn:hover{background:#eff6ff;border-color:#bfdbfe;color:#00529B;}
+.gestion-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.gestion-btn .k{
+  font-size:9.5px;background:#e2e8f0;color:#475569;padding:1px 5px;
+  border-radius:4px;font-weight:800;
+}
+
+/* Buscador de la topbar */
+.gestion-search{
+  display:flex;align-items:center;gap:8px;flex:0 1 300px;
+  background:#f8fafc;border:1px solid var(--top-border);border-radius:8px;
+  padding:6px 10px;cursor:pointer;transition:.13s;
+}
+.gestion-search:hover{background:#eff6ff;border-color:#bfdbfe;}
+.gestion-search:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.gestion-search .si{font-size:12px;opacity:.5;}
+.gestion-search .st{font-size:11.5px;color:#5b6b80;flex:1;text-align:left;}
+
+/* Menú de usuario */
+.gestion-user{position:relative;}
+.gestion-user-btn{
+  display:flex;align-items:center;gap:8px;background:#f8fafc;
+  border:1px solid var(--top-border);border-radius:999px;padding:4px 10px 4px 4px;
+  cursor:pointer;font-family:inherit;transition:.13s;
+}
+.gestion-user-btn:hover{background:#eff6ff;border-color:#bfdbfe;}
+.gestion-user-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.gestion-avatar{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,#00529B,#0A7ABF);color:#fff;
+  display:grid;place-items:center;font-size:10.5px;font-weight:800;
+}
+.gestion-user-meta{text-align:left;line-height:1.15;}
+.gestion-user-meta .un{font-size:11.5px;font-weight:800;color:#0f172a;}
+.gestion-user-meta .ur{font-size:9px;color:#5b6b80;}
+.gestion-user-dot{font-size:9px;color:#5b6b80;margin-left:2px;}
+
+.gestion-menu{
+  position:absolute;top:calc(100% + 8px);right:0;min-width:238px;
+  background:#fff;border:1px solid var(--top-border);border-radius:11px;
+  box-shadow:0 14px 40px rgba(15,23,42,.16);padding:6px;display:none;z-index:1300;
+}
+.gestion-menu.on{display:block;animation:gestionPop .14s ease;}
+@keyframes gestionPop{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:none;}}
+.gestion-menu-head{padding:9px 10px 8px;border-bottom:1px solid #f1f5f9;margin-bottom:4px;}
+.gestion-menu-head .un{font-size:12.5px;font-weight:800;color:#0f172a;}
+.gestion-menu-head .ur{font-size:10.5px;color:#5b6b80;margin-top:1px;}
+.gestion-menu a,.gestion-menu button{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  background:none;border:none;padding:8px 10px;border-radius:7px;
+  font-size:12px;font-weight:600;color:#334155;text-decoration:none;
+  cursor:pointer;font-family:inherit;transition:.12s;
+}
+.gestion-menu a:hover,.gestion-menu button:hover{background:#eff6ff;color:#00529B;}
+.gestion-menu .danger{color:#b91c1c;}
+.gestion-menu .danger:hover{background:#fef2f2;color:#991b1b;}
+.gestion-menu hr{border:none;border-top:1px solid #f1f5f9;margin:5px 2px;}
+
+/* ============================ UTILIDADES ============================ */
+/* Foco visible global (accesibilidad) */
+body.has-shell a:focus-visible,
+body.has-shell button:focus-visible,
+body.has-shell input:focus-visible,
+body.has-shell select:focus-visible,
+body.has-shell textarea:focus-visible,
+body.has-shell [tabindex]:focus-visible{
+  outline:2px solid var(--focus);outline-offset:2px;border-radius:4px;
+}
+
+/* Encabezado de página estándar dentro del shell */
+.gestion-page-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin:0 0 16px;
+}
+.gestion-page-head h1{
+  margin:0;font-size:19px;font-weight:800;color:#0f172a;letter-spacing:-.3px;
+}
+.gestion-page-head .sub{font-size:12px;color:#5b6b80;margin-top:3px;}
+.gestion-page-head .acts{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* Tabla → tarjetas en pantallas estrechas */
+@media (max-width:820px){
+  body.has-shell table.gestion-cards thead{display:none;}
+  body.has-shell table.gestion-cards,
+  body.has-shell table.gestion-cards tbody,
+  body.has-shell table.gestion-cards tr,
+  body.has-shell table.gestion-cards td{display:block;width:100%;}
+  body.has-shell table.gestion-cards tr{
+    background:#fff;border:1px solid #e2e8f0;border-radius:10px;
+    margin-bottom:10px;padding:8px 4px;
+  }
+  body.has-shell table.gestion-cards td{
+    border:none;display:flex;justify-content:space-between;gap:14px;
+    padding:5px 10px;text-align:right;
+  }
+  body.has-shell table.gestion-cards td::before{
+    content:attr(data-label);font-size:9.5px;text-transform:uppercase;
+    letter-spacing:.4px;color:#5b6b80;font-weight:800;flex:0 0 40%;
+    text-align:left;padding-top:1px;
+  }
+}
+
+/* ============================================================================
+   DENSIDAD COMPACTA — preferencia «densidad» de assets/config.js
+   Se activa con body[data-densidad="compacta"]. El valor por defecto
+   («comoda») no se toca, así que la apariencia actual no cambia.
+   Reduce alto de fila, padding de tablas/tarjetas y del rail.
+   ============================================================================ */
+body[data-densidad="compacta"] main{padding-top:12px !important;}
+body[data-densidad="compacta"] table{font-size:11px;}
+body[data-densidad="compacta"] table th,
+body[data-densidad="compacta"] table td{padding-top:3px !important;padding-bottom:3px !important;}
+body[data-densidad="compacta"] table thead th{line-height:1.15;}
+body[data-densidad="compacta"] .card-body{padding:10px 12px !important;}
+body[data-densidad="compacta"] .card-header{padding:8px 12px !important;}
+body[data-densidad="compacta"] .kpi{padding:8px 10px !important;}
+body[data-densidad="compacta"] .kpi .v{font-size:18px;}
+body[data-densidad="compacta"] .gestion-nav-item{padding-top:5px !important;padding-bottom:5px !important;}
+body[data-densidad="compacta"] .gestion-nav-group{padding-top:6px !important;padding-bottom:3px !important;}
+body[data-densidad="compacta"] .detalle-body{padding:10px 12px !important;}
+body[data-densidad="compacta"] .detalle-body .campo{margin-bottom:6px !important;}
+body[data-densidad="compacta"] .ux-table th,
+body[data-densidad="compacta"] .ux-table td{padding-top:3px !important;padding-bottom:3px !important;}
+body[data-densidad="compacta"] .gestion-top{--top-h:52px;}
+
+
+/* Rail colapsado/oculto en móvil */
+@media (max-width:900px){
+  :root{--rail-w:0px;}
+  body.has-shell{padding-left:0 !important;}
+  .gestion-rail{transform:translateX(-100%);transition:transform .2s ease;width:236px;}
+  body.rail-open .gestion-rail{transform:none;box-shadow:0 0 0 100vmax rgba(15,23,42,.45);}
+  .gestion-top{left:0 !important;padding-left:12px;}
+  .gestion-burger{display:inline-flex !important;}
+  .gestion-user-meta{display:none;}
+  .gestion-search{flex:1;min-width:0;}
+  .gestion-search .st{display:none;}
+  .gestion-crumbs{display:none;}
+}
+.gestion-burger{display:none;}
+
+/* Modo oscuro unificado (una sola clave: gestion_tema) */
+body.dark.has-shell{--shell-bg:#0b1220;--top-bg:#111a2b;--top-border:#1e293b;}
+body.dark.has-shell .gestion-top{background:var(--top-bg);border-bottom-color:var(--top-border);}
+body.dark.has-shell .gestion-crumbs a{color:#5b6b80;}
+body.dark.has-shell .gestion-crumbs .now{color:#e2e8f0;}
+body.dark.has-shell .gestion-btn,
+body.dark.has-shell .gestion-search,
+body.dark.has-shell .gestion-user-btn{background:#0b1220;border-color:#1e293b;color:#cbd5e1;}
+body.dark.has-shell .gestion-btn:hover,
+body.dark.has-shell .gestion-search:hover,
+body.dark.has-shell .gestion-user-btn:hover{background:#16233a;border-color:#334155;color:#93c5fd;}
+body.dark.has-shell .gestion-btn .k{background:#1e293b;color:#5b6b80;}
+body.dark.has-shell .gestion-menu{background:#111a2b;border-color:#1e293b;}
+body.dark.has-shell .gestion-menu-head{border-bottom-color:#1e293b;}
+body.dark.has-shell .gestion-menu-head .un{color:#e2e8f0;}
+body.dark.has-shell .gestion-menu a,
+body.dark.has-shell .gestion-menu button{color:#cbd5e1;}
+body.dark.has-shell .gestion-menu a:hover,
+body.dark.has-shell .gestion-menu button:hover{background:#16233a;color:#93c5fd;}
+body.dark.has-shell .gestion-menu hr{border-top-color:#1e293b;}
+body.dark.has-shell .gestion-user-meta .un{color:#e2e8f0;}
+body.dark.has-shell .gestion-page-head h1{color:#e2e8f0;}
+body.dark.has-shell table.gestion-cards tr{background:#111a2b;border-color:#1e293b;}
+
+
+/* ============================================================
+   P5 — Reserva del espacio del shell ANTES del primer pintado.
+   Un script inline añade la clase .shell-boot a <html> en el <head>;
+   con estas reglas el contenido ya nace con el hueco del rail y de la
+   barra superior, de modo que no hay salto de layout al inyectarse el
+   shell real. Se retira al montar (shell.js pone .has-shell en <body>).
+   ============================================================ */
+html.shell-boot body{
+  padding-left:var(--rail-w) !important;
+  padding-top:var(--top-h) !important;
+  margin:0 !important;
+  background:var(--shell-bg);
+}
+html.shell-boot body > header{display:none !important;}
+html.shell-boot body.rail-min{padding-left:var(--rail-w-min) !important;}
+@media (max-width:900px){
+  html.shell-boot body{padding-left:0 !important;}
+}
+/* Placeholder del rail y de la topbar mientras llega el shell real */
+html.shell-boot body::before{
+  content:'';position:fixed;top:0;left:0;bottom:0;width:var(--rail-w);
+  background:linear-gradient(180deg,var(--rail-bg) 0%,var(--rail-bg-2) 100%);
+  z-index:1190;
+}
+html.shell-boot body::after{
+  content:'';position:fixed;top:0;left:var(--rail-w);right:0;height:var(--top-h);
+  background:var(--top-bg);border-bottom:1px solid var(--top-border);z-index:1090;
+}
+@media (max-width:900px){
+  html.shell-boot body::before{display:none;}
+  html.shell-boot body::after{left:0;}
+}
+/* Cuando el shell ya está montado, el placeholder desaparece */
+body.has-shell::before,body.has-shell::after{content:none !important;}
+body.has-shell > header{display:none !important;}
+
+/* ============================================================
+   Skip-link (accesibilidad): invisible hasta recibir foco
+   ============================================================ */
+.gestion-skip{
+  position:fixed;top:-60px;left:12px;z-index:2000;
+  background:#00529B;color:#fff;text-decoration:none;
+  padding:10px 16px;border-radius:0 0 8px 8px;font-size:12.5px;font-weight:800;
+  transition:top .15s ease;box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.gestion-skip:focus{top:0;outline:2px solid #fff;outline-offset:-4px;}
+
+/* ============================================================
+   Botón de Ayuda integrado en la topbar (ya no flota)
+   ============================================================ */
+.gestion-ayuda-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#f8fafc;border:1px solid var(--top-border);color:#334155;
+  padding:6px 11px;border-radius:8px;font-size:11.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;white-space:nowrap;transition:.13s;
+  box-shadow:none;
+}
+.gestion-ayuda-btn:hover{background:#eff6ff;border-color:#bfdbfe;color:#00529B;}
+body.dark .gestion-ayuda-btn{background:#0b1220;border-color:#1e293b;color:#cbd5e1;}
+body.dark .gestion-ayuda-btn:hover{background:#16233a;color:#93c5fd;}
+@media (max-width:700px){
+  .gestion-ayuda-btn .lbl{display:none;}
+  .gestion-ayuda-btn{padding:6px 9px;}
+}
+
+
+/* ============================================================
+   Paleta de comandos global (Ctrl+K)
+   ============================================================ */
+.gestion-pal-ov{
+  position:fixed;inset:0;z-index:3000;display:none;
+  background:rgba(15,23,42,.45);backdrop-filter:blur(2px);
+  padding-top:12vh;justify-content:center;align-items:flex-start;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+.gestion-pal-ov.on{display:flex;}
+.gestion-pal{
+  width:min(620px,92vw);background:#fff;border-radius:14px;
+  box-shadow:0 24px 70px rgba(15,23,42,.4);overflow:hidden;
+  display:flex;flex-direction:column;max-height:70vh;
+  animation:gestionPalIn .16s ease;
+}
+@keyframes gestionPalIn{from{opacity:0;transform:translateY(-10px) scale(.98);}to{opacity:1;transform:none;}}
+.gestion-pal-in{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;
+  border-bottom:1px solid #e2e8f0;flex-shrink:0;
+}
+.gestion-pal-in input{
+  flex:1;border:none;outline:none;font-size:15px;font-family:inherit;
+  color:#0f172a;background:transparent;
+}
+.gestion-pal-in input::placeholder{color:#5b6b80;}
+.gestion-pal-in .k{
+  font-size:9.5px;font-weight:800;background:#f1f5f9;color:#5b6b80;
+  padding:2px 6px;border-radius:4px;border:1px solid #e2e8f0;
+}
+.gestion-pal-list{overflow-y:auto;flex:1;padding:6px;}
+.gestion-pal-grp{
+  font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  color:#5b6b80;padding:9px 10px 4px;
+}
+.gestion-pal-row{
+  display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:8px;
+  cursor:pointer;transition:background .1s;
+}
+.gestion-pal-row .ico{font-size:14px;flex-shrink:0;width:18px;text-align:center;}
+.gestion-pal-row .txt{flex:1;min-width:0;display:flex;flex-direction:column;}
+.gestion-pal-row .t{font-size:12.5px;font-weight:700;color:#0f172a;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gestion-pal-row .s{font-size:10px;color:#5b6b80;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gestion-pal-row .tag{
+  font-size:8.5px;font-weight:800;color:#5b6b80;background:#f1f5f9;
+  padding:2px 7px;border-radius:999px;flex-shrink:0;text-transform:uppercase;
+  letter-spacing:.3px;
+}
+.gestion-pal-row.sel{background:#eff6ff;}
+.gestion-pal-row.sel .tag{background:#dbeafe;color:#00529B;}
+.gestion-pal-empty{padding:30px 16px;text-align:center;color:#5b6b80;font-size:12px;}
+.gestion-pal-foot{
+  display:flex;gap:16px;padding:9px 16px;border-top:1px solid #e2e8f0;
+  background:#f8fafc;flex-shrink:0;
+}
+.gestion-pal-foot span{font-size:10px;color:#5b6b80;display:flex;gap:4px;align-items:center;}
+.gestion-pal-foot b{
+  font-size:9px;background:#fff;border:1px solid #e2e8f0;border-radius:4px;
+  padding:1px 5px;color:#475569;
+}
+/* Modo oscuro */
+body.dark .gestion-pal{background:#111a2b;}
+body.dark .gestion-pal-in{border-bottom-color:#1e293b;}
+body.dark .gestion-pal-in input{color:#e2e8f0;}
+body.dark .gestion-pal-in .k{background:#0b1220;border-color:#1e293b;color:#5b6b80;}
+body.dark .gestion-pal-row .t{color:#e2e8f0;}
+body.dark .gestion-pal-row.sel{background:#16233a;}
+body.dark .gestion-pal-row .tag{background:#0b1220;color:#5b6b80;}
+body.dark .gestion-pal-row.sel .tag{background:#1e3a5f;color:#93c5fd;}
+body.dark .gestion-pal-foot{background:#0b1220;border-top-color:#1e293b;}
+body.dark .gestion-pal-foot b{background:#111a2b;border-color:#1e293b;color:#cbd5e1;}
+
+
+/* ============================================================
+   Vistas guardadas en el menú de usuario
+   ============================================================ */
+.gestion-menu-etq{
+  font-size: 8.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  color:#5b6b80;padding:8px 10px 4px;
+}
+.gestion-vista-fila{display:flex;align-items:center;gap:2px;}
+.gestion-vista-ir{
+  display:flex;align-items:center;gap:8px;flex:1;min-width:0;
+  padding:7px 10px;border-radius:7px;font-size:12px;font-weight:600;
+  color:#334155;text-decoration:none;transition:.12s;
+}
+.gestion-vista-ir:hover{background:#eff6ff;color:#00529B;}
+.gestion-vista-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gestion-vista-del{
+  border:none;background:none;color:#cbd5e1;cursor:pointer;
+  font-size:11px;padding:5px 7px;border-radius:6px;line-height:1;
+  font-family:inherit;transition:.12s;flex-shrink:0;
+}
+.gestion-vista-del:hover{background:#fef2f2;color:#b91c1c;}
+body.dark .gestion-vista-ir{color:#cbd5e1;}
+body.dark .gestion-vista-ir:hover{background:#16233a;color:#93c5fd;}
+body.dark .gestion-vista-del{color:#475569;}
+body.dark .gestion-vista-del:hover{background:#3a1a1a;color:#f87171;}
+
+
+/* ============================================================
+   Vistas guardadas — corrección de layout
+   `.gestion-vista-ir{flex:1}` daba flex-basis:0 y, junto con
+   `.gestion-menu a{width:100%}`, colapsaba el enlace a 20px: el nombre
+   quedaba con width 0 y no se veía. Se fuerza el crecimiento por
+   contenido.
+   ============================================================ */
+.gestion-vista-fila .gestion-vista-ir{
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100%;
+}
+.gestion-vista-fila .gestion-vista-n{
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gestion-vista-fila .gestion-vista-del{
+  flex: 0 0 auto;
+}
+
+
+/* ============================================================
+   Vistas guardadas — layout definitivo en GRID
+   El flex anidado dejaba el enlace en 20px y el nombre en width:0
+   (el texto existía pero no se veía). Con grid el reparto es
+   determinista: el nombre ocupa el espacio restante y aplica elipsis.
+   ============================================================ */
+.gestion-vista-fila{
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px;
+}
+.gestion-vista-fila .gestion-vista-ir{
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: none !important;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  text-decoration: none;
+  transition: background .12s, color .12s;
+}
+.gestion-vista-fila .gestion-vista-ir:hover{background:#eff6ff;color:#00529B;}
+.gestion-vista-fila .gestion-vista-n{
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gestion-vista-fila .gestion-vista-del{flex: none;}
+body.dark .gestion-vista-fila .gestion-vista-ir{color:#cbd5e1;}
+body.dark .gestion-vista-fila .gestion-vista-ir:hover{background:#16233a;color:#93c5fd;}
+
+
+/* ============================================================
+   P2 — chip de «datos modificados» en el menú de usuario
+   ============================================================ */
+.gestion-chip-altas{
+  margin-top: 7px;
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  padding: 2px 9px;
+  line-height: 1.5;
+}
+.gestion-chip-altas[hidden]{display:none;}
+body.dark .gestion-chip-altas{color:#fcd34d;background:#3a2a0a;border-color:#5a4210;}
+
+/* El botón de reinicio no debe parecer destructivo como el de salir */
+.gestion-menu #gestionReset:hover{background:#fef3c7;color:#92400e;}
+body.dark .gestion-menu #gestionReset:hover{background:#3a2a0a;color:#fcd34d;}
+
+
+/* ============================================================
+   SKELETON LOADING — tablas mientras cargan datos
+   Clase .skeleton en <tr> o <tbody> para animación shimmer.
+   ============================================================ */
+@keyframes gestionSkel {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+.gestion-cards.skeleton tbody tr,
+tbody.skeleton tr {
+  background: linear-gradient(90deg, #eef2f7 25%, #e2e8f0 50%, #eef2f7 75%);
+  background-size: 200% 100%;
+  animation: gestionSkel 1.2s infinite;
+}
+.gestion-cards.skeleton td,
+tbody.skeleton td {
+  border-color: transparent !important;
+}
+body.dark .gestion-cards.skeleton tbody tr,
+body.dark tbody.skeleton tr {
+  background: linear-gradient(90deg, #1e293b 25%, #0f172a 50%, #1e293b 75%);
+  background-size: 200% 100%;
+}
+
+/* ============================================================
+   Densidad de la barra superior en anchos intermedios
+   El informe detecta que con buscador + ⭐ + tema + Ayuda + usuario
+   + breadcrumb la topbar se aprieta entre 1024 y 1280 px.
+   Se degrada por pasos: primero el texto de Ayuda, luego el rol del
+   usuario y el ancho del buscador.
+   ============================================================ */
+@media (max-width:1280px){
+  .gestion-ayuda-btn .lbl{display:none;}        /* solo el «?» */
+  .gestion-asistente-btn .lbl{display:none;}    /* solo el destello */
+  .gestion-top-act{gap:6px;}
+  .gestion-search{flex:0 1 190px;}
+  .gestion-btn{padding:6px 9px;}
+}
+@media (max-width:1100px){
+  .gestion-user-meta .ur{display:none;}         /* se mantiene el nombre */
+  .gestion-search{flex:0 1 150px;}
+  .gestion-crumbs .sep{opacity:.6;}
+}
+@media (max-width:960px){
+  .gestion-search .k{display:none;}             /* el atajo ya no cabe */
+}
+
+/* ============================================================================
+   Remediación UI/UX V6.1 — shell usable en móvil, raíl visible y ayudas.
+   (Hallazgos P0-01, P1-05, P1-09, P2-02, P2-03 de docs/57.)
+   ============================================================================ */
+
+/* --- P0-01: barra de pestañas con scroll táctil y etiquetas cortas -------- */
+.gestion-tabsbar{
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;
+}
+.gestion-tabsbar::-webkit-scrollbar{height:4px;}
+.gestion-tabsbar::-webkit-scrollbar-track{background:transparent;}
+.gestion-tabsbar::-webkit-scrollbar-thumb{background:rgba(15,23,42,.25);border-radius:4px;}
+.gestion-tab{scroll-snap-align:start;flex:0 0 auto;}
+.gestion-tab .lbl-corto{display:none;}
+@media (max-width:760px){
+  .gestion-tabsbar{padding:0 10px;gap:4px;}
+  .gestion-tab{padding:10px 12px;font-size:12px;gap:6px;}
+  .gestion-tab .lbl-largo{display:none;}
+  .gestion-tab .lbl-corto{display:inline;}
+}
+@media (max-width:340px){
+  .gestion-tab{padding:10px 9px;font-size:11.5px;}
+}
+
+/* --- P0-01: selector de las 3 áreas dentro del menú hamburguesa ---------- */
+.gestion-rail-areas{display:none;}
+@media (max-width:900px){
+  .gestion-rail-areas{
+    display:flex;flex-wrap:wrap;gap:5px;padding:9px 10px;flex-shrink:0;
+    border-bottom:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.10);
+  }
+  .gestion-rail-areas a{
+    display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border-radius:8px;
+    color:#e2e8f0;text-decoration:none;font-size:11.5px;font-weight:700;
+    background:rgba(255,255,255,.10);
+  }
+  .gestion-rail-areas a:hover,.gestion-rail-areas a:focus-visible{background:rgba(255,255,255,.22);color:#fff;}
+  .gestion-rail-areas a.on{background:#0A7ABF;color:#fff;}
+}
+
+/* --- P1-05: el raíl de Gestión (32 ítems) muestra su desplazamiento ------ */
+.gestion-rail-nav{
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.45) rgba(255,255,255,.07);
+  overscroll-behavior:contain;
+}
+.gestion-rail-nav::-webkit-scrollbar{width:8px;}
+.gestion-rail-nav::-webkit-scrollbar-track{background:rgba(255,255,255,.07);}
+.gestion-rail-nav::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.42);border-radius:6px;border:1px solid rgba(0,0,0,.18);
+}
+.gestion-rail-nav::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.62);}
+
+/* --- P1-09: barra superior en una sola fila; sin solape con las pestañas - */
+@media (max-width:640px){
+  .gestion-top{flex-wrap:nowrap !important;gap:6px !important;padding:0 10px !important;}
+  .gestion-top-act{gap:5px;}
+  .gestion-search{flex:0 1 auto;min-width:34px;padding:6px 8px;}
+  .gestion-search .st{display:none;}
+  #gestionGuardarVista{display:none;}       /* acción secundaria: queda en escritorio */
+  .gestion-user-btn{padding:4px;}
+  .gestion-user-meta{display:none;}
+  .gestion-avatar{width:24px;height:24px;}
+  .gestion-back{margin-right:0;padding:0 6px;}
+}
+
+/* --- P2-03: reserva de espacio para el botón flotante del Asistente ------ */
+body.has-shell > main,
+body.has-shell > .wrap,
+body.has-shell > .contenido{
+  padding-bottom:96px !important;
+}
+@media (max-width:640px){
+  body.has-shell > main,
+  body.has-shell > .wrap,
+  body.has-shell > .contenido{padding-bottom:120px !important;}
+}
+
+/* --- P2-02: skip-link único (el del módulo de accesibilidad) ------------- */
+a.skip-link,.gestion-skip{
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+/* --- Utilidad para captions y textos solo-lector ------------------------- */
+.sr-only{
+  position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* --- Estado de error de página reutilizable (P0-04) ---------------------- */
+.gestion-error-banner{
+  display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #b91c1c;
+  color:#7f1d1d;border-radius:10px;padding:12px 14px;margin-bottom:16px;
+  font-size:13px;line-height:1.5;
+}
+.gestion-error-banner[hidden]{display:none;}
+.gestion-error-banner b{color:#991b1b;}
+.gestion-error-banner .gestion-error-fecha{font-size:12px;color:#7f1d1d;opacity:.9;}
+.gestion-error-banner .gestion-error-acciones{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.gestion-error-banner button{
+  font:700 12px "Segoe UI",Arial,sans-serif;padding:7px 12px;border-radius:8px;
+  border:1px solid #b91c1c;background:#fff;color:#991b1b;cursor:pointer;
+}
+.gestion-error-banner button:hover{background:#fee2e2;}
+.gestion-error-banner button:focus-visible{outline:3px solid #0A7ABF;outline-offset:2px;}
+body.dark .gestion-error-banner{background:#3a1a1a;border-color:#7f1d1d;color:#fecaca;}
+body.dark .gestion-error-banner b{color:#fca5a5;}
+body.dark .gestion-error-banner button{background:#111a2b;color:#fca5a5;border-color:#7f1d1d;}
+
+/* --- Modo oscuro: pestañas y raíl ---------------------------------------- */
+body.dark .gestion-tabsbar::-webkit-scrollbar-thumb{background:rgba(148,163,184,.4);}
+
+/* --- P1-10: la miga de pan recupera el ancho que le quitaba el selector --- */
+@media (min-width:901px){
+  .gestion-crumbs{flex:1 1 300px !important;min-width:150px;}
+  .gestion-top-act{flex-shrink:1;}
+  .gestion-search{flex:0 1 220px;}
+  .gestion-crumbs .now{display:inline-block;max-width:100%;}
+}
+/* --- P2-09: fijar la fuente de emoji para que los iconos no cambien de
+   forma/color según el sistema operativo del usuario. --- */
+.gestion-tab .ctx-i,
+.gestion-nav-item .ic,
+.gestion-rail-areas a{
+  font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Segoe UI",Arial,sans-serif;
+  font-style:normal;
+}
+
+/* ============================================================================
+   V6.1 · task-73 · SHELL MODERNO (aditivo)
+   Refina el acabado del armazón con los tokens globales de ux_moderna.css.
+   Solo se redefinen radios, sombras, transiciones, foco y estados; la
+   estructura, las medidas y el comportamiento del rail no cambian.
+   ============================================================================ */
+:root{
+  /* Tokens de acabado del shell (compartidos con la capa global) */
+  --shell-radius: 10px;
+  --shell-radius-sm: 8px;
+  --shell-shadow-top: 0 1px 2px rgba(15,23,42,.06), 0 1px 8px -6px rgba(15,23,42,.18);
+  --shell-shadow-menu: 0 18px 48px -18px rgba(15,23,42,.38);
+  --shell-shadow-pal: 0 28px 80px -28px rgba(15,23,42,.5);
+  --shell-ease: cubic-bezier(.2,.7,.2,1);
+  --shell-dur: 160ms;
+}
+
+/* --- Rail: ítem activo tipo píldora con indicador lateral ------------------ */
+.gestion-rail{box-shadow:inset -1px 0 0 rgba(255,255,255,.06);}
+.gestion-rail-brand{transition:background var(--shell-dur) var(--shell-ease);}
+.gestion-rail-brand:hover{background:rgba(255,255,255,.05);}
+.gestion-nav-item{
+  border-radius:var(--shell-radius-sm);
+  transition:background var(--shell-dur) var(--shell-ease),
+             color var(--shell-dur) var(--shell-ease),
+             box-shadow var(--shell-dur) var(--shell-ease);
+}
+.gestion-nav-item .ic{transition:transform var(--shell-dur) var(--shell-ease);}
+.gestion-nav-item:hover .ic{transform:translateY(-1px);}
+.gestion-nav-item.act{box-shadow:inset 0 0 0 1px rgba(159,212,255,.18);}
+.gestion-nav-item:focus-visible{
+  outline:2px solid #9FD4FF;
+  outline-offset:-2px;
+  box-shadow:0 0 0 3px rgba(159,212,255,.25);
+}
+.gestion-nav-group{letter-spacing:.85px;}
+.gestion-rail-toggle{
+  border-radius:var(--shell-radius-sm);
+  transition:background var(--shell-dur) var(--shell-ease),
+             color var(--shell-dur) var(--shell-ease),
+             transform var(--shell-dur) var(--shell-ease);
+}
+.gestion-rail-toggle:hover{transform:scale(1.06);}
+.gestion-rail-toggle:focus-visible{
+  outline:2px solid #9FD4FF;outline-offset:2px;
+}
+
+/* --- Barra superior -------------------------------------------------------- */
+.gestion-top{
+  box-shadow:var(--shell-shadow-top);
+  transition:left .18s var(--shell-ease), background var(--shell-dur) var(--shell-ease);
+}
+.gestion-btn,.gestion-ayuda-btn,.gestion-asistente-btn{
+  border-radius:var(--shell-radius-sm);
+  transition:background var(--shell-dur) var(--shell-ease),
+             border-color var(--shell-dur) var(--shell-ease),
+             color var(--shell-dur) var(--shell-ease),
+             box-shadow var(--shell-dur) var(--shell-ease);
+}
+.gestion-search{border-radius:var(--shell-radius-sm);}
+.gestion-user-btn{border-radius:var(--uxm-r-full,999px);}
+.gestion-avatar{box-shadow:0 1px 4px rgba(15,23,42,.18);}
+.gestion-crumbs a{border-radius:6px;}
+
+/* Botón «Guía» que inyecta la capa de adopción (adopcion_ux.js). */
+#gestionUxGuiaBtn{
+  position:relative;
+  border-radius:var(--shell-radius-sm);
+}
+#gestionUxGuiaBtn .uxm-top-punto{
+  position:absolute;top:4px;right:4px;
+  width:7px;height:7px;border-radius:50%;
+  background:#E30613;
+  box-shadow:0 0 0 2px var(--top-bg,#fff);
+  pointer-events:none;
+}
+@media (max-width:1400px){
+  #gestionUxGuiaBtn .lbl{display:none;}
+  #gestionUxGuiaBtn{padding:6px 9px;}
+}
+@media (max-width:640px){
+  #gestionUxGuiaBtn{padding:6px 8px;}
+}
+
+/* --- Menú de usuario y paleta de comandos --------------------------------- */
+.gestion-menu{
+  border-radius:var(--shell-radius);
+  box-shadow:var(--shell-shadow-menu);
+  transform-origin:top right;
+}
+.gestion-menu a,.gestion-menu button{border-radius:7px;}
+.gestion-menu .gestion-ux-entrada::before{content:'';display:none;}
+.gestion-menu hr{margin:6px 2px;}
+.gestion-pal{border-radius:14px;box-shadow:var(--shell-shadow-pal);}
+.gestion-pal-in .k,.gestion-pal-row .tag{border-radius:6px;}
+.gestion-pal-row:focus-visible{
+  outline:2px solid var(--uxm-foco,#0A7ABF);
+  outline-offset:-2px;
+  border-radius:8px;
+}
+
+/* --- Pestañas de área: foco y transición (la base vive en area.js) -------- */
+.gestion-tabsbar .gestion-tab{border-radius:var(--shell-radius-sm) var(--shell-radius-sm) 0 0;}
+
+/* --- Modo oscuro: sombras y separadores ----------------------------------- */
+body.dark.has-shell{
+  --shell-shadow-top:0 1px 2px rgba(0,0,0,.5), 0 1px 10px -6px rgba(0,0,0,.8);
+  --shell-shadow-menu:0 18px 48px -18px rgba(0,0,0,.8);
+  --shell-shadow-pal:0 28px 80px -28px rgba(0,0,0,.9);
+}
+body.dark #gestionUxGuiaBtn .uxm-top-punto{box-shadow:0 0 0 2px #111a2b;}
+body.dark .gestion-menu .gestion-ux-entrada{color:#cbd5e1;}
+
+/* --- Movimiento reducido: el armazón tampoco anima ------------------------ */
+@media (prefers-reduced-motion: reduce){
+  .gestion-rail,
+  .gestion-top,
+  .gestion-nav-item,
+  .gestion-nav-item .ic,
+  .gestion-rail-toggle,
+  .gestion-btn,
+  .gestion-ayuda-btn,
+  .gestion-menu,
+  .gestion-pal,
+  .gestion-rail-brand{
+    transition:none !important;
+    animation:none !important;
+  }
+  .gestion-nav-item:hover .ic,
+  .gestion-rail-toggle:hover{transform:none !important;}
+}
+
+/* --- Alto contraste forzado ---------------------------------------------- */
+@media (forced-colors: active){
+  .gestion-rail,.gestion-top,.gestion-nav-item.act,.gestion-menu,.gestion-pal{
+    border:1px solid CanvasText;
+  }
+  .gestion-nav-item.act{outline:2px solid Highlight;outline-offset:-2px;}
+}
+
+/* --- Impresión: el armazón no se imprime --------------------------------- */
+@media print{
+  .gestion-rail,.gestion-top,.gestion-tabsbar,#gestionUxGuiaBtn{display:none !important;}
+  body.has-shell{padding-left:0 !important;padding-top:0 !important;}
+}
+
+/* ============================================================================
+   V6.1 · task-73 · LEGIBILIDAD DEL ARMAZÓN (docs/159 · H-05)
+   Los rótulos de 8,5–9,5 px suben a 10–11,5 px. No se llega aún al mínimo de
+   12 px en todos los rótulos del riel porque eso exige revisar con diseño el
+   ancho de la columna; el resto de la capa sí usa 12 px como base.
+   ============================================================================ */
+.gestion-nav-group{font-size:10.5px;}
+.gestion-rail-brand .rb-s{font-size:10px;}
+.gestion-nav-item .cnt{font-size:10.5px;}
+.gestion-btn .k{font-size:10.5px;}
+.gestion-user-meta .ur{font-size:10.5px;}
+.gestion-chip-altas{font-size:10.5px;}
+.gestion-menu-etq{font-size:10px;}
+.gestion-pal-grp{font-size:10px;}
+.gestion-pal-row .tag{font-size:10.5px;}
+.gestion-pal-foot span{font-size:10.5px;}
+.gestion-pal-in .k{font-size:10.5px;}
+.gestion-ayuda-btn{font-size:12px;}
+.gestion-rail-areas a{font-size:12px;}
+.gestion-nav-item .ic{font-size:15px;}
+

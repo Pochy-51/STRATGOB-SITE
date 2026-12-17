@@ -1,0 +1,236 @@
+/* V6.1 · ARQ-07: extraído de portal (bloque inline) */
+
+:root{
+  --ban-1:#00529B; --ban-2:#003A70; --ban-3:#0A7ABF; --ban-4:#E30613;
+  --ok:#22c55e; --warn:#f59e0b; --bg:#f1f5f9; --text:#0f172a; --muted:#5b6b80;
+  --card:#fff; --border:#e2e8f0; --shadow:0 2px 8px rgba(0,0,0,.06);
+  /* Colores por tipo de proceso (columnas) */
+  --c-estr:#00529B; --c-pred:#7c3aed; --c-agil:#0A7ABF;
+  --c-oper:#059669; --c-param:#b45309; --c-transv:#0f172a;
+  /* Degradados de fila: color institucional muy suave -> casi blanco */
+  --row-naranja-a:#FFF0E2;   /* naranja institucional muy degradado */
+  --row-naranja-b:#FFFDFB;   /* casi blanco */
+  --row-azul-a:#EAF2FB;      /* azul institucional muy degradado */
+  --row-azul-b:#FCFDFF;      /* casi blanco */
+
+  /* --- Offsets de los elementos sticky frente al shell persistente (v4.4) ---
+     La topbar fija del shell mide 52px (token --top-h de assets/shell.css) y el
+     header propio de esta vista lo oculta el shell, asi que ya no aporta offset.
+     Antes eran top:60px / top:108px, heredados del header antiguo: dejaban 8px
+     de banda por la que se veia el contenido al hacer scroll (y el segundo
+     solapaba 7px la barra de busqueda, porque esa barra mide 55px, no 48px). */
+  --shell-top: var(--top-h, 52px);            /* alto de la topbar del shell */
+  --matriz-top: calc(var(--shell-top) + 55px); /* + alto medido de .toolbar */
+}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+
+/* ================= Header ================= */
+header{
+  background:linear-gradient(90deg,var(--ban-2) 0%,var(--ban-1) 62%,var(--ban-3) 100%);
+  color:#fff;padding:13px 22px;display:flex;align-items:center;gap:14px;
+  flex-wrap:wrap;position:sticky;top:0;z-index:90;box-shadow:0 2px 14px rgba(0,40,90,.22);
+}
+.hl{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:34px;height:34px;border-radius:8px;background:transparent;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.logo img{width:34px;height:34px;object-fit:cover;display:block}
+header h1{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+header .sub{font-size:10px;opacity:.85;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.hactions{margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.userbox{
+  display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:4px 12px 4px 5px;
+}
+.avatar{
+  width:27px;height:27px;border-radius:50%;background:#fff;color:var(--ban-1);
+  display:grid;place-items:center;font-weight:800;font-size:11.5px;flex-shrink:0;
+}
+.userbox .un{font-size:11.5px;font-weight:800;line-height:1.15}
+.userbox .ur{font-size:9px;opacity:.85;line-height:1.15}
+.btn-h{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+  padding:6px 11px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;
+  font-family:inherit;white-space:nowrap;text-decoration:none;display:inline-flex;
+  align-items:center;gap:5px;transition:background .15s;
+}
+.btn-h:hover{background:rgba(255,255,255,.27)}
+.sbadge{
+  background:#dcfce7;color:#166534;font-size:9.5px;font-weight:800;padding:2px 8px;
+  border-radius:999px;letter-spacing:.4px;
+}
+
+/* ================= Barra de herramientas ================= */
+.toolbar{
+  background:#fff;border-bottom:1px solid var(--border);padding:10px 22px;
+  display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+  position:sticky;top:var(--shell-top);z-index:80;
+}
+.search{
+  flex:1;min-width:220px;position:relative;display:flex;align-items:center;
+}
+.search input{
+  width:100%;padding:8px 12px 8px 33px;border:1.5px solid var(--border);border-radius:9px;
+  font-size:12.5px;font-family:inherit;transition:border-color .15s,box-shadow .15s;
+}
+.search input:focus{outline:none;border-color:var(--ban-3);box-shadow:0 0 0 3px rgba(10,122,191,.13)}
+.search .si{position:absolute;left:11px;font-size:13px;opacity:.45;pointer-events:none}
+.toggle{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  color:var(--muted);cursor:pointer;user-select:none;background:#f8fafc;
+  border:1px solid var(--border);border-radius:8px;padding:6px 11px;transition:.15s;
+}
+.toggle:hover{border-color:var(--ban-3);color:var(--ban-1)}
+.toggle input{accent-color:var(--ban-1);width:14px;height:14px;cursor:pointer;margin:0}
+.tstat{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+.tstat b{color:var(--ban-1);font-weight:800}
+
+/* ================= Matriz ================= */
+.wrap{padding:18px 22px 34px;max-width:1900px;margin:0 auto}
+/* P1-16: la matriz se desplaza DENTRO de su caja; el documento nunca
+   desborda horizontalmente. */
+.matrix-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
+  padding-bottom:8px;scrollbar-width:thin}
+.matrix-scroll::-webkit-scrollbar{height:9px}
+.matrix-scroll::-webkit-scrollbar-thumb{background:#5b6b80;border-radius:6px}
+.matrix-scroll:focus-visible{outline:3px solid #0A7ABF;outline-offset:2px}
+.matrix{
+  display:grid;
+  grid-template-columns:210px repeat(6,minmax(186px,1fr));
+  gap:8px;align-items:stretch;min-width:0;
+}
+.colhead{
+  border-radius:11px 11px 0 0;padding:11px 11px 10px;color:#fff;
+  /* Fijada justo bajo la barra de busqueda, que a su vez se fija bajo la topbar */
+  position:sticky;top:var(--matriz-top);z-index:70;
+  display:flex;flex-direction:column;gap:4px;min-height:74px;
+  box-shadow:0 4px 10px rgba(0,40,90,.14);
+}
+/* La celda de esquina ("Tipo de usuario") se fija en ambos ejes */
+.colhead.corr{left:0;z-index:75}
+.colhead .ct{font-size:11.5px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;line-height:1.22}
+.colhead .cc{font-size:9.5px;opacity:.9;font-weight:600}
+.colhead .cn{font-size:9px;opacity:.95;background:rgba(255,255,255,.22);border-radius:999px;
+  padding:1px 7px;align-self:flex-start;font-weight:800;margin-top:auto}
+.corr{background:linear-gradient(160deg,#0f172a,#334155)}
+
+.rowhead{
+  background:#fff;border:1px solid var(--border);border-left:4px solid var(--ban-1);
+  border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;
+  justify-content:center;box-shadow:var(--shadow);
+  /* La columna de perfiles queda fija al hacer scroll horizontal */
+  position:sticky;left:0;z-index:60;
+}
+.rowhead .rn{font-size:12px;font-weight:800;color:var(--ban-2);line-height:1.25}
+/* ---- Filas con degradado horizontal ---- */
+.rowhead.rw-naranja{
+  background:linear-gradient(90deg,var(--row-naranja-a) 0%,var(--row-naranja-b) 92%);
+  border-left-color:#E8720C;
+}
+.rowhead.rw-azul{
+  background:linear-gradient(90deg,var(--row-azul-a) 0%,var(--row-azul-b) 92%);
+  border-left-color:var(--ban-1);
+}
+/* Las celdas de la fila heredan el mismo degradado para leerlo como banda */
+.cell.rw-naranja{background:linear-gradient(90deg,var(--row-naranja-a) 0%,var(--row-naranja-b) 96%)}
+.cell.rw-azul{background:linear-gradient(90deg,var(--row-azul-a) 0%,var(--row-azul-b) 96%)}
+.rowhead .rd{font-size:9.5px;color:var(--muted);line-height:1.45}
+.rowhead .rb{
+  font-size:8.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  color:var(--ban-1);background:#eff6ff;border-radius:999px;padding:2px 7px;align-self:flex-start;
+}
+
+.cell{
+  background:#fff;border:1px solid var(--border);border-radius:11px;padding:9px;
+  display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);
+  min-height:96px;transition:border-color .15s,box-shadow .15s;
+}
+.cell:hover{border-color:#cbd5e1;box-shadow:0 4px 14px rgba(0,0,0,.09)}
+.cell.hl{border-color:var(--ban-3);box-shadow:0 0 0 2px rgba(10,122,191,.22)}
+.cell .empty{font-size:10px;color:#cbd5e1;font-style:italic;text-align:center;margin:auto;padding:8px 4px}
+
+.lk{
+  display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--text);
+  font-size:10.5px;font-weight:600;line-height:1.3;padding:5px 7px;border-radius:7px;
+  /* Translucido: deja ver el degradado de la fila en lugar de taparlo */
+  background:rgba(255,255,255,.52);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 0 0 1px rgba(15,23,42,.035);
+  transition:background .13s,border-color .13s,box-shadow .13s,transform .13s;
+}
+.lk:hover{
+  background:#eff6ff;
+  border-color:#bfdbfe;
+  box-shadow:inset 0 0 0 1px rgba(10,122,191,.08),0 2px 6px rgba(0,82,155,.10);
+  color:var(--ban-1);
+  transform:translateX(2px);
+}
+.lk .ic{font-size:11px;flex-shrink:0;line-height:1;width:14px;text-align:center}
+.lk .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk .ar{font-size:8.5px;color:#5b6b80;flex-shrink:0;opacity:0;transition:opacity .13s}
+.lk:hover .ar{opacity:1}
+
+/* Lista agrupada por seccion dentro de la celda */
+.grp{display:flex;flex-direction:column;gap:3px}
+.grp-t{
+  font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  color:#7C8DA6;padding:3px 2px 1px;display:flex;align-items:center;gap:5px;
+}
+.grp-t::after{content:'';flex:1;height:1px;background:rgba(148,163,184,.22)}
+
+/* Sin resultados */
+.none{
+  display:none;background:#fff;border:1px dashed var(--border);border-radius:12px;
+  padding:34px;text-align:center;color:var(--muted);font-size:12.5px;margin-top:14px;
+}
+.none.show{display:block}
+
+/* Leyenda inferior */
+.legend{
+  margin-top:16px;background:#fff;border:1px solid var(--border);border-radius:11px;
+  padding:11px 14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  font-size:10.5px;color:var(--muted);
+}
+.legend .li{display:flex;align-items:center;gap:6px;font-weight:600}
+.legend .dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+
+/* Modo oscuro */
+body.dark{--bg:#0b1220;--text:#e2e8f0;--muted:#5b6b80;--card:#111a2b;--border:#1e293b}
+body.dark header{background:linear-gradient(90deg,#0b1220,#003A70)}
+body.dark .toolbar{background:#111a2b;border-bottom-color:#1e293b}
+body.dark .search input{background:#0b1220;color:#e2e8f0;border-color:#1e293b}
+body.dark .toggle{background:#0b1220;border-color:#1e293b;color:#5b6b80}
+body.dark .rowhead,body.dark .cell,body.dark .legend,body.dark .none{
+  background:var(--card);border-color:#1e293b}
+/* En modo oscuro los degradados se atenuan a tonos profundos */
+body.dark .rowhead.rw-naranja,body.dark .cell.rw-naranja{
+  background:linear-gradient(90deg,#3A2413 0%,#14100C 96%)}
+body.dark .rowhead.rw-azul,body.dark .cell.rw-azul{
+  background:linear-gradient(90deg,#12253C 0%,#0E1622 96%)}
+body.dark .lk{background:#0b1220;border-color:#1e293b;color:#cbd5e1}
+body.dark .lk:hover{background:#16233a;border-color:#334155;color:#93c5fd}
+body.dark .grp-t{color:#475569}
+body.dark .grp-t::after{background:#1e293b}
+
+@media (max-width:1500px){
+  .matrix{grid-template-columns:180px repeat(6,minmax(160px,1fr));gap:7px}
+  .lk{font-size:10px}
+}
+@media (max-width:1180px){
+  .matrix{grid-template-columns:1fr 1fr;gap:10px}
+  .colhead{display:none}
+  .cell::before{
+    content:attr(data-col);display:block;font-size:9px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.5px;color:var(--ban-1);
+    padding-bottom:4px;margin-bottom:2px;border-bottom:1px solid var(--border);
+  }
+}
+@media (max-width:680px){
+  .matrix{grid-template-columns:1fr}
+  header h1{font-size:13px;white-space:normal}
+}
+@media print{
+  header,.toolbar,.legend,.btn-h{display:none!important}
+  body{background:#fff}
+  .matrix{grid-template-columns:150px repeat(6,1fr)}
+  .cell{break-inside:avoid;box-shadow:none}
+}

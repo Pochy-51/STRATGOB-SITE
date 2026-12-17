@@ -1,0 +1,66 @@
+/* Vista Kanban del cronograma (V6.1). Se activa desde el botón «Vista en Kanban». */
+#cg-kanban{padding:0 18px 30px;font-family:"Segoe UI",Arial,sans-serif;color:#0f172a}
+#cg-kanban[hidden]{display:none!important}
+.kb-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
+.kb-head h2{margin:0;font-size:18px;color:#003A70}
+.kb-head .kb-sub{font-size:11.5px;color:#5b6b80}
+.kb-estado{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kb-chip{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e8f1f9;color:#00529B;white-space:nowrap}
+.kb-chip.ok{background:#e8f7ef;color:#0f766e}
+.kb-chip.warn{background:#fffbeb;color:#92400e}
+.kb-chip.err{background:#fdecec;color:#b91c1c}
+.kb-acciones{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.kb-btn{font-family:inherit;font-size:12px;font-weight:700;border:1px solid #e2e8f0;background:#fff;color:#003A70;border-radius:8px;padding:8px 12px;cursor:pointer}
+.kb-btn:hover{border-color:#0A7ABF}
+.kb-btn.primary{background:#00529B;border-color:#00529B;color:#fff}
+.kb-btn.ghost{background:#f8fafc}
+.kb-filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}
+.kb-filtros label{font-size:10.5px;font-weight:700;color:#003A70;text-transform:uppercase;letter-spacing:.35px;display:flex;flex-direction:column;gap:3px}
+.kb-filtros input,.kb-filtros select{font-family:inherit;font-size:12px;padding:7px 9px;border:1px solid #e2e8f0;border-radius:7px;background:#fff;color:#0f172a;min-width:130px}
+.kb-filtros .kb-check{flex-direction:row;align-items:center;gap:6px;font-size:11.5px;color:#334155;text-transform:none;letter-spacing:0}
+.kb-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.kb-kpi{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px}
+.kb-kpi b{display:block;font-size:18px;color:#003A70}
+.kb-kpi span{font-size:10px;color:#5b6b80;text-transform:uppercase;letter-spacing:.35px}
+.kb-board{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;align-items:flex-start;min-height:320px}
+.kb-col{flex:0 0 280px;min-width:260px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;display:flex;flex-direction:column;max-height:calc(100vh - 320px)}
+.kb-col.over{outline:2px dashed #0A7ABF;outline-offset:-4px;background:#eaf3fb}
+.kb-col-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e2e8f0}
+.kb-col-h .n{font-size:11px;font-weight:800;color:#fff;background:#00529B;border-radius:999px;padding:1px 7px;min-width:20px;text-align:center}
+.kb-col-h .t{font-size:12px;font-weight:800;color:#003A70;text-transform:uppercase;letter-spacing:.4px}
+.kb-col-h .wip{font-size:10px;color:#92400e;font-weight:700;margin-left:auto}
+.kb-col-h .wip.excedido{color:#b91c1c}
+.kb-cards{padding:9px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1}
+.kb-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;cursor:grab;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.kb-card:active{cursor:grabbing}
+.kb-card.dragging{opacity:.45}
+.kb-card .wbs{font-family:monospace;font-size:10px;font-weight:700;color:#0A7ABF}
+.kb-card .nombre{font-size:12.5px;font-weight:700;color:#0f172a;line-height:1.3;margin:2px 0 4px}
+.kb-card .fase{font-size:10.5px;color:#5b6b80;margin-bottom:5px}
+.kb-card .meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:5px}
+.kb-tag{font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#f1f5f9;color:#475569}
+.kb-tag.alta{background:#fdecec;color:#b91c1c}
+.kb-tag.media{background:#fffbeb;color:#92400e}
+.kb-tag.baja{background:#e8f7ef;color:#0f766e}
+.kb-tag.crit{background:#fdecec;color:#b91c1c}
+.kb-tag.jira{background:#e8f1f9;color:#00529B}
+.kb-tag.bloq{background:#fdecec;color:#991b1b}
+.kb-card .fechas{font-size:10px;color:#64748b;display:flex;justify-content:space-between;gap:6px}
+.kb-bar{height:4px;background:#e2e8f0;border-radius:999px;margin-top:6px;overflow:hidden}
+.kb-bar i{display:block;height:100%;background:#0A7ABF}
+.kb-vacio{padding:26px 12px;text-align:center;color:#94a3b8;font-size:11.5px}
+.kb-msg{padding:9px 12px;border-radius:9px;font-size:12px;margin-bottom:10px;display:none}
+.kb-msg.show{display:block}
+.kb-msg.ok{background:#ecfdf5;color:#065f46;border-left:4px solid #0f766e}
+.kb-msg.err{background:#fdecec;color:#b91c1c;border-left:4px solid #E30613}
+.kb-msg.warn{background:#fffbeb;color:#92400e;border-left:4px solid #f59e0b}
+dialog.kb-dialogo{border:1px solid #e2e8f0;border-radius:12px;padding:0;max-width:520px;width:94%}
+dialog.kb-dialogo form{padding:18px 20px}
+dialog.kb-dialogo h3{margin:0 0 4px;font-size:16px;color:#003A70}
+dialog.kb-dialogo p{margin:0 0 12px;font-size:11.5px;color:#5b6b80;line-height:1.45}
+dialog.kb-dialogo .fila{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
+dialog.kb-dialogo label{font-size:11px;font-weight:700;color:#003A70;text-transform:uppercase;letter-spacing:.3px}
+dialog.kb-dialogo input,dialog.kb-dialogo select,dialog.kb-dialogo textarea{font-family:inherit;font-size:12.5px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px}
+dialog.kb-dialogo textarea{min-height:70px;resize:vertical}
+dialog.kb-dialogo .pie{display:flex;justify-content:flex-end;gap:9px;margin-top:6px}
+@media print{#cg-kanban{display:none!important}}

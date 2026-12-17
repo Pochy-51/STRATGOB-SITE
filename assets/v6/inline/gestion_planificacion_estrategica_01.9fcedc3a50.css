@@ -1,0 +1,204 @@
+/* V6.1 · ARQ-07: extraído de gestion_planificacion_estrategica (bloque inline) */
+
+:root{--ep-azul:#00529B;--ep-azul2:#003A70;--ep-borde:#e2e8f0;--ep-fondo:#f8fafc;--ep-texto:#0f172a;--ep-muted:#5b6b80;--ep-ok:#166534;--ep-okbg:#dcfce7;--ep-bad:#991b1b;--ep-badbg:#fee2e2;--ep-warn:#92400e;--ep-warnbg:#fef3c7}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:var(--ep-fondo);color:var(--ep-texto)}
+main{padding:16px 20px;max-width:1900px;margin:0 auto}
+.ep-cabecera{background:linear-gradient(120deg,#003A70,#00529B);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ep-cabecera h1{margin:0;font-size:21px}.ep-cabecera p{margin:5px 0 0;font-size:11.5px;opacity:.88}
+.ep-cabecera .ep-acciones{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ep-select{font:600 12px "Segoe UI",Arial,sans-serif;padding:6px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff}
+.ep-select option{color:#0f172a}
+.ep-badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:800;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.ep-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:14px}
+.ep-kpi{background:#fff;border:1px solid var(--ep-borde);border-radius:10px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.ep-kpi .v{font-size:19px;font-weight:800;color:var(--ep-azul);line-height:1.1;font-variant-numeric:tabular-nums}
+.ep-kpi .l{font-size:9px;color:var(--ep-muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700;margin-top:3px}
+.ep-aviso{border-left:3px solid #0A7ABF;background:#eff6ff;padding:9px 12px;border-radius:8px;font-size:12px;color:#1e3a8a;margin-bottom:12px}
+.ep-aviso.error{border-left-color:var(--ep-bad);background:var(--ep-badbg);color:var(--ep-bad)}
+.ep-seccion{margin-bottom:16px;scroll-margin-top:110px}
+.ep-card{background:#fff;border:1px solid var(--ep-borde);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);overflow:hidden}
+.ep-card-cab{padding:11px 14px;border-bottom:1px solid var(--ep-borde);background:#fafbfc;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ep-card-cab h2,.ep-card-cab h3{margin:0;font-size:14px;color:var(--ep-azul2)}
+.ep-card-cab .sub{font-size:10.5px;color:var(--ep-muted);margin-top:3px}
+.ep-card-cuerpo{padding:14px}
+.ep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ep-perspectiva{border:1px solid var(--ep-borde);border-radius:10px;padding:10px;background:#fbfdff}
+.ep-perspectiva h3{margin:0 0 2px;font-size:12.5px;color:var(--ep-azul2)}
+.ep-perspectiva .peso{font-size:10px;color:var(--ep-muted);margin-bottom:7px}
+.ep-obj-mini{border-left:3px solid #0A7ABF;background:#fff;border-radius:6px;padding:7px 8px;margin-top:6px}
+.ep-obj-mini b{display:block;font-size:11px;line-height:1.35}
+.ep-obj-mini span{font-size:10px;color:var(--ep-muted)}
+.ep-barra{height:7px;background:#e2e8f0;border-radius:4px;overflow:hidden;min-width:80px}.ep-barra i{display:block;height:100%;background:#0A7ABF}
+.ep-barra.verde i{background:#16a34a}.ep-barra.ambar i{background:#d97706}.ep-barra.rojo i{background:#dc2626}.ep-barra.sin_dato i{background:#5b6b80}
+table.ep-tab{width:100%;border-collapse:collapse;font-size:11.5px}
+table.ep-tab th,table.ep-tab td{padding:6px 7px;border-bottom:1px solid var(--ep-borde);text-align:left;vertical-align:top}
+table.ep-tab th{background:#f0f4f8;color:var(--ep-azul2);font-size:10px;text-transform:uppercase;letter-spacing:.3px;position:sticky;top:0;z-index:2}
+table.ep-tab tbody tr:hover td{background:#f8fafc}
+table.ep-tab .num{text-align:right;font-variant-numeric:tabular-nums}
+table.ep-tab .cod{font-family:Consolas,monospace;font-size:10.5px;color:var(--ep-azul2);font-weight:700}
+.ep-pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;white-space:nowrap}
+.p-ok{background:var(--ep-okbg);color:var(--ep-ok)}.p-bad{background:var(--ep-badbg);color:var(--ep-bad)}.p-warn{background:var(--ep-warnbg);color:var(--ep-warn)}.p-info{background:#e0f2fe;color:#075985}
+.ep-btn{font:700 11.5px "Segoe UI",Arial,sans-serif;padding:7px 10px;border-radius:7px;border:1px solid var(--ep-borde);background:#fff;color:var(--ep-azul);cursor:pointer}
+.ep-btn:hover{background:#eff6ff}.ep-btn.primary{background:var(--ep-azul);color:#fff;border-color:var(--ep-azul)}.ep-btn.primary:hover{background:var(--ep-azul2)}.ep-btn.sec{color:#475569}
+.ep-btn:disabled{opacity:.55;cursor:not-allowed}
+.ep-vacio{padding:18px;text-align:center;color:var(--ep-muted);font-size:12px}
+.ep-nota{font-size:10.5px;color:var(--ep-muted);line-height:1.55;margin-top:8px}
+.ep-gobernanza{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ep-gobernanza div{background:#f8fafc;border:1px solid var(--ep-borde);border-radius:8px;padding:10px;font-size:11.5px;line-height:1.55}
+.ep-gobernanza b{color:var(--ep-azul2)}
+.ep-modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:18px}
+.ep-modal.on{display:flex}
+.ep-modal-caja{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.ep-modal-caja h2{margin:0 0 4px;font-size:17px;color:var(--ep-azul2)}
+.ep-modal-caja .sub{font-size:11px;color:var(--ep-muted);margin-bottom:12px}
+.ep-campo{margin-bottom:10px}.ep-campo label{display:block;font-size:10.5px;font-weight:800;color:#475569;margin-bottom:3px;text-transform:uppercase;letter-spacing:.3px}
+.ep-campo input,.ep-campo select,.ep-campo textarea{width:100%;font:12px "Segoe UI",Arial,sans-serif;padding:7px 8px;border:1px solid var(--ep-borde);border-radius:6px;background:#fff}
+.ep-campo textarea{min-height:70px;resize:vertical}
+.ep-modal-acciones{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
+.ep-error{font-size:11px;color:var(--ep-bad);min-height:16px;margin-top:4px}
+@media(max-width:1200px){.ep-kpis{grid-template-columns:repeat(3,1fr)}.ep-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.ep-kpis,.ep-grid,.ep-gobernanza{grid-template-columns:1fr}.ep-cabecera{align-items:flex-start}}
+body.dark{--ep-fondo:#0b1220;--ep-texto:#e2e8f0;--ep-borde:#1f2b3d;--ep-muted:#5b6b80}
+body.dark .ep-card,body.dark .ep-kpi{background:#111a2b}body.dark .ep-card-cab{background:#0f1826}body.dark table.ep-tab th{background:#0f1826;color:#bfdbfe}body.dark .ep-perspectiva{background:#0f1826}body.dark .ep-obj-mini{background:#111a2b}body.dark .ep-btn{background:#111a2b;color:#93c5fd}body.dark .ep-modal-caja{background:#111a2b}body.dark .ep-campo input,body.dark .ep-campo select,body.dark .ep-campo textarea{background:#0f1826;color:#e2e8f0}body.dark .ep-gobernanza div{background:#0f1826}
+
+/* ============================================================================
+   Remediación UI/UX  — tipografía, contraste, tablas y estados.
+   (P1-01, P1-03, P1-07, P1-08, P1-13, P1-18, P2-01, P2-13, P2-15.)
+   ============================================================================ */
+/* P1-07: escala tipográfica alineada con el shell (mínimo 12 px) */
+main{padding:16px 20px 28px}
+.ep-cabecera h1{font-size:23px;line-height:1.2}
+.ep-cabecera p{font-size:12.5px}
+.ep-kpi .v{font-size:24px}
+.ep-kpi .l{font-size:11px}
+.ep-card-cab h2,.ep-card-cab h3{font-size:16px}
+.ep-card-cab .sub{font-size:12px}
+table.ep-tab{font-size:12.5px}
+table.ep-tab th{font-size:11.5px;letter-spacing:.2px}
+table.ep-tab th,table.ep-tab td{padding:7px 8px}
+table.ep-tab .cod{font-size:11.5px;white-space:nowrap}
+.ep-nota{font-size:11.5px}
+.ep-pill{font-size:11px}
+.ep-btn{font-size:12.5px;padding:8px 12px;border-radius:8px}
+.ep-vacio{font-size:12.5px}
+.ep-campo label{font-size:11.5px}
+.ep-campo input,.ep-campo select,.ep-campo textarea{font-size:12.5px}
+.ep-modal-caja h2{font-size:19px}
+.ep-modal-caja .sub{font-size:12px}
+.ep-error{font-size:12px}
+
+/* P2-01: 7 tarjetas KPI sin huérfanas ni desbordes */
+.ep-kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ep-kpi{min-width:0}
+.ep-kpi .v{overflow-wrap:anywhere}
+
+/* P1-08: la acción más delicada se distingue del degradado de la cabecera */
+.ep-cabecera .ep-btn.primary{
+  background:#fff;color:#003A70;border:2px solid #fff;font-weight:800;
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+}
+.ep-cabecera .ep-btn.primary:hover{background:#e0f2fe;color:#00284d;border-color:#e0f2fe}
+.ep-cabecera .ep-btn.sec{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.6)}
+.ep-cabecera .ep-btn.sec:hover{background:rgba(255,255,255,.28);color:#fff}
+
+/* Filtros con etiqueta visible (P2-16) */
+.ep-filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+.ep-filtro{display:flex;flex-direction:column;gap:3px;min-width:150px;margin:0}
+.ep-filtro>span{font-size:11.5px;font-weight:800;color:var(--ep-muted);text-transform:uppercase;letter-spacing:.3px}
+.ep-filtro select,.ep-filtro input{
+  font:12.5px "Segoe UI",Arial,sans-serif;padding:7px 9px;border:1px solid var(--ep-borde);
+  border-radius:7px;background:#fff;color:#0f172a;min-width:150px;
+}
+.ep-filtro-contador{align-self:center;font-size:12px;font-weight:700;color:var(--ep-muted);
+  background:#f1f5f9;border-radius:999px;padding:4px 10px}
+body.dark .ep-filtro select,body.dark .ep-filtro input{background:#0f1826;color:#e2e8f0}
+
+/* Tablas: scroll dentro de la tarjeta, nunca en el documento (P1-16) */
+.ep-tabla-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.ep-tabla-scroll:focus-visible{outline:3px solid #0A7ABF;outline-offset:2px}
+
+/* P1-07: detalle secundario de objetivos (fila expandible) */
+.ep-detalle-btn{padding:5px 9px;font-size:11.5px}
+.ep-detalle-fila td{background:#f8fafc;border-top:1px dashed #cbd5e1}
+.ep-detalle-grid{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ep-detalle-chip{font-size:12px;background:#fff;border:1px solid var(--ep-borde);
+  border-radius:999px;padding:3px 9px;color:#334155}
+.ep-detalle-chip b{color:var(--ep-azul2)}
+body.dark .ep-detalle-fila td{background:#0f1826}
+body.dark .ep-detalle-chip{background:#111a2b;color:#cbd5e1;border-color:#1f2b3d}
+.ep-fila-destacada td{background:#fef9c3 !important;transition:background .2s}
+body.dark .ep-fila-destacada td{background:#3a2a0a !important}
+
+/* P2-06: acordeón de decisiones */
+.ep-acordeon summary{cursor:pointer;font-size:12px;font-weight:700;color:#00529B}
+.ep-acordeon summary:focus-visible{outline:3px solid #0A7ABF;outline-offset:2px}
+.ep-acordeon .ep-nota{margin-top:6px;max-width:80ch}
+
+/* Tarjetas del mapa como botones (P1-04) */
+.ep-obj-mini{display:block;width:100%;text-align:left;border:0;border-left:3px solid #0A7ABF;
+  background:#fff;border-radius:6px;padding:7px 8px;margin-top:6px;font-family:inherit;cursor:pointer}
+.ep-obj-mini:hover{background:#eff6ff}
+.ep-obj-mini:focus-visible{outline:3px solid #0A7ABF;outline-offset:1px}
+.ep-obj-mini b{display:block;font-size:12px;line-height:1.35;color:#0f172a}
+.ep-obj-mini span{font-size:11px;color:var(--ep-muted)}
+body.dark .ep-obj-mini{background:#111a2b}
+body.dark .ep-obj-mini b{color:#e2e8f0}
+body.dark .ep-obj-mini:hover{background:#16233a}
+
+/* P1-11: subtítulo sin «cargando» contradictorio y badges */
+#ep-sub{line-height:1.4}
+.ep-kpi-error{border-color:#fecaca;background:#fef2f2}
+.ep-kpi-error .v{color:#b91c1c}
+body.dark .ep-kpi-error{background:#3a1a1a;border-color:#7f1d1d}
+
+/* P1-01/P2-13: skeletons de carga */
+.ep-skel{overflow:hidden}
+.ep-skel .skel-v,.ep-skel .skel-l{height:16px;border-radius:5px;
+  background:linear-gradient(90deg,#eef2f7 25%,#e2e8f0 50%,#eef2f7 75%);
+  background-size:200% 100%;animation:gestionSkel 1.2s infinite}
+.ep-skel .skel-v{height:26px;width:60%}
+.ep-skel .skel-l{margin-top:8px;width:80%}
+.ep-skel-bloque{height:110px;border-radius:10px;
+  background:linear-gradient(90deg,#eef2f7 25%,#e2e8f0 50%,#eef2f7 75%);
+  background-size:200% 100%;animation:gestionSkel 1.2s infinite}
+body.dark .ep-skel .skel-v,body.dark .ep-skel .skel-l,body.dark .ep-skel-bloque{
+  background:linear-gradient(90deg,#1e293b 25%,#0f172a 50%,#1e293b 75%);background-size:200% 100%;
+}
+
+/* P1-18: resumen del versionado y casilla alineada */
+.ep-resumen-version{background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;
+  padding:10px 12px;font-size:12.5px;line-height:1.6;color:#1e3a8a;margin-bottom:10px}
+.ep-resumen-version b{color:#003A70}
+.ep-check-label{display:flex !important;align-items:flex-start;gap:8px;text-transform:none !important;
+  font-weight:600 !important;font-size:12px !important;letter-spacing:0 !important;cursor:pointer}
+.ep-check-label input[type="checkbox"]{width:auto;margin-top:2px;accent-color:#00529B}
+body.dark .ep-resumen-version{background:#16233a;border-color:#1e3a5f;color:#bfdbfe}
+body.dark .ep-resumen-version b{color:#93c5fd}
+
+/* P2-07: título de comparación */
+.ep-comp-titulo{margin:0 0 8px;color:#003A70;font-size:14px}
+body.dark .ep-comp-titulo{color:#bfdbfe}
+
+/* Modal por encima del shell (P1-03) y contraste de acciones */
+.ep-modal{z-index:1400}
+.ep-modal-caja:focus{outline:none}
+.ep-modal.on + *{pointer-events:none}
+
+/* Filtros y cabeceras de tarjeta en pantallas estrechas */
+@media(max-width:760px){
+  .ep-filtros{flex-direction:column;align-items:stretch}
+  .ep-filtro{min-width:0}
+  .ep-filtro select,.ep-filtro input{min-width:0;width:100%}
+  .ep-cabecera .ep-acciones{width:100%}
+}
+@media (prefers-reduced-motion: reduce){
+  .ep-skel .skel-v,.ep-skel .skel-l,.ep-skel-bloque{animation:none !important}
+}
+
+/* Contraste del encabezado sobre el degradado azul. */
+.ep-cabecera .ep-btn, .ep-cabecera .ep-btn.sec, .ep-cabecera .ep-badge, .ep-cabecera .ep-select { color:#fff !important; }
+.ep-cabecera .ep-btn.sec { background:rgba(255,255,255,.20) !important; border-color:rgba(255,255,255,.72) !important; }
+.ep-cabecera .ep-btn.sec:hover { background:rgba(255,255,255,.32) !important; }
+.ep-cabecera .ep-badge { background:rgba(255,255,255,.22) !important; border-color:rgba(255,255,255,.6) !important; }
+.ep-cabecera .ep-select option { color:#0f172a !important; }

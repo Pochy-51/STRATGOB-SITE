@@ -1,0 +1,154 @@
+/* V6.1 · ARQ-07: extraído de gestion_lineal (bloque inline) */
+
+/* ============================================================================
+   Cronograma lineal — línea de balance.
+   El tiempo va en el eje X y la «ubicación» (los tramos del proyecto) en el
+   eje Y: cada fase del EDT es un tramo y sus actividades se dibujan como
+   barras de inicio a fin. Dos líneas cruzan la vista: el plan (discontinua) y
+   el avance real (sólida); la separación entre ambas es el corrimiento.
+   Sólo lectura: consume GET /api/cronograma. Sin dependencias externas.
+   ============================================================================ */
+:root{
+  --ban-1:#00529B; --ban-2:#003A70; --ban-3:#0A7ABF; --ban-4:#E30613;
+  --bg:#f8fafc; --text:#0f172a; --muted:#5b6b80; --card:#fff;
+  --border:#e2e8f0; --shadow:0 2px 8px rgba(0,0,0,.06);
+  --ok:#15803d; --ok-bg:#dcfce7; --warn:#b45309; --warn-bg:#fef3c7;
+  --risk:#b91c1c; --risk-bg:#fee2e2;
+  --lin-banda:#f8fafc; --lin-banda-alt:#f1f5f9; --lin-grid:#e2e8f0;
+}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+main{padding:20px 24px;max-width:1800px;margin:0 auto}
+h1,h2,h3{margin:0}
+
+/* Cabecera propia (el shell la oculta cuando está montado) */
+header{background:linear-gradient(90deg,var(--ban-2) 0%,var(--ban-1) 100%);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.logo{width:30px;height:30px;min-width:30px;border-radius:6px;display:grid;place-items:center;overflow:hidden;background:transparent}
+.logo img{width:30px;height:30px;object-fit:cover;display:block}
+header h1{font-size:19px;font-weight:700;letter-spacing:-.4px}
+.sub{font-size:11.5px;opacity:.9}
+.nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;text-decoration:none;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.26)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.card-header{padding:13px 16px;border-bottom:1px solid var(--border);background:#fafbfc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-header h3{margin:0;font-size:14px;font-weight:700;color:var(--ban-2)}
+.card-body{padding:16px}
+.lin-nota{font-size:11px;color:var(--muted);font-weight:600}
+
+/* KPIs */
+.lin-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.lin-kpi{background:var(--card);border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow);padding:12px 14px}
+.lin-kpi .lbl{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.55px}
+.lin-kpi .val{font-size:23px;font-weight:800;color:var(--ban-2);line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums}
+.lin-kpi .pie{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.lin-kpi.alerta .val{color:var(--ban-4)}
+
+/* Cabecera de la tarjeta del gráfico */
+.lin-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--border)}
+.lin-cab-txt{min-width:0}
+.lin-h2{font-size:17px;font-weight:800;color:var(--ban-2);letter-spacing:-.2px}
+.lin-proy{font-size:12.5px;font-weight:700;color:var(--ban-1);margin-top:3px;overflow-wrap:anywhere}
+.lin-rango{font-size:11.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.lin-cab-acc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+
+/* Botones (patrón de las vistas de gestión) */
+.btn{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:8px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;transition:.13s;font-family:inherit}
+.btn:hover{background:#f1f5f9}
+.btn.mini{padding:5px 10px;font-size:11.5px}
+.btn:focus-visible,.lin-campo input:focus-visible,.lin-campo select:focus-visible{outline:2px solid var(--ban-3);outline-offset:2px}
+
+/* Filtros */
+.lin-filtros{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--border);background:#fafbfc}
+.lin-campo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lin-campo label{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.lin-campo select{border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:12.5px;background:#fff;color:var(--text);font-family:inherit;min-width:230px;max-width:330px}
+.lin-campo select:focus-visible{border-color:var(--ban-3)}
+.lin-contador{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+/* Leyenda */
+.lin-leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:10px;font-size:10.5px;color:var(--muted);font-weight:700}
+.lin-lg{display:inline-flex;align-items:center;gap:6px}
+.lin-lg-i{width:14px;height:9px;border-radius:3px;display:inline-block;flex:0 0 14px;background:var(--ban-3);border:1px solid #0A7ABF}
+.lin-lg-i.crit{background:var(--ban-4);border-color:#a10c17}
+.lin-lg-i.hito{width:9px;height:9px;flex:0 0 9px;border-radius:1px;transform:rotate(45deg);background:#475569;border:0}
+.lin-lg-l{width:22px;height:0;flex:0 0 22px;border-top:2px solid #5b6b80;display:inline-block}
+.lin-lg-l.real{border-top:2.5px solid var(--ban-1)}
+.lin-lg-l.plan{border-top:2px dashed #5b6b80}
+.lin-lg-l.corte{border-top:2px dashed var(--ban-4)}
+.lin-lg-dato{margin-left:auto;font-weight:700;color:var(--muted)}
+
+/* Lienzo del gráfico */
+.lin-scroll{overflow-x:auto;overflow-y:hidden;padding:0 4px}
+.lin-svg{display:block;width:100%;min-width:960px;height:auto;font-family:"Segoe UI",Arial,sans-serif}
+.lin-svg text{fill:var(--muted);font-size:10px}
+.lin-svg .lin-mes{fill:#475569;font-size:10.5px;font-weight:800;letter-spacing:.3px}
+.lin-svg .lin-anio{fill:var(--muted);font-size:9px;font-weight:700}
+.lin-svg .lin-fase-txt{fill:var(--text);font-size:11px;font-weight:800}
+.lin-svg .lin-fase-av{fill:var(--muted);font-size:9.5px}
+.lin-svg .lin-grid{stroke:var(--lin-grid);stroke-width:1}
+.lin-svg .lin-eje{stroke:#cbd5e1;stroke-width:1}
+.lin-svg .lin-banda{fill:var(--lin-banda)}
+.lin-svg .lin-banda.alt{fill:var(--lin-banda-alt)}
+.lin-svg .lin-guia{stroke:#cbd5e1;stroke-width:1;stroke-dasharray:2 3;fill:none}
+.lin-svg .lin-bar{fill:var(--ban-3);stroke:none}
+.lin-svg .lin-bar.crit{fill:var(--ban-4)}
+.lin-svg .lin-bar:hover{stroke:#0f172a;stroke-width:1.2}
+.lin-svg .lin-plan{fill:none;stroke:#5b6b80;stroke-width:1.7;stroke-dasharray:6 4;stroke-linecap:round}
+.lin-svg .lin-real{fill:none;stroke:var(--ban-1);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lin-svg .lin-punto{fill:var(--ban-1)}
+.lin-svg .lin-corte{stroke:var(--ban-4);stroke-width:1.4;stroke-dasharray:4 4}
+.lin-svg .lin-corte-t{fill:var(--ban-4);font-size:9.5px;font-weight:800}
+.lin-svg .lin-hito{fill:#5b6b80}
+.lin-svg .lin-hito.ok{fill:#15803d}
+.lin-svg .lin-hito-lbl{fill:var(--text);font-size:10px;font-weight:800}
+
+/* Tabla de tramos */
+.lin-tabla{width:100%;border-collapse:collapse;font-size:11.5px}
+.lin-tabla th{background:#f1f5f9;color:#334155;text-align:left;padding:8px 9px;font-size:10px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);white-space:nowrap}
+.lin-tabla td{padding:7px 9px;border-bottom:1px solid #eef2f7;vertical-align:middle;white-space:nowrap}
+.lin-tabla td.num,.lin-tabla th.num{text-align:right;font-variant-numeric:tabular-nums}
+.lin-tabla tr:last-child td{border-bottom:0}
+.lin-tabla .nom{font-weight:700;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+.barra{position:relative;width:92px;height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;display:inline-block;vertical-align:middle}
+.barra i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--ban-3),var(--ban-1));border-radius:999px}
+.barra.plan i{background:#5b6b80}
+.pct{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;min-width:44px;display:inline-block;text-align:right}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.2px}
+.chip.risk{background:var(--risk-bg);color:var(--risk)}
+.chip.gris{background:#f1f5f9;color:#475569}
+
+.vacio{padding:26px;text-align:center;color:var(--muted);font-size:12px}
+.aviso{border-radius:9px;padding:9px 12px;font-size:11.5px;margin-bottom:12px;display:none}
+.aviso.show{display:block}
+.aviso.ok{background:var(--ok-bg);color:#166534;border:1px solid #86efac}
+.aviso.err{background:var(--risk-bg);color:#991b1b;border:1px solid #fca5a5}
+.lin-pie{font-size:11px;color:var(--muted);line-height:1.55;margin:10px 0 0}
+
+/* Responsive */
+@media (max-width:900px){
+  main{padding:14px}
+  .lin-campo select{min-width:190px}
+  .lin-contador{margin-left:0}
+  .btn{padding:7px 11px}
+}
+
+/* Modo oscuro */
+body.dark{--bg:#0b1220;--text:#e6edf6;--muted:#94a3b8;--card:#111a2b;--border:#1f2b3d;
+  --shadow:0 2px 10px rgba(0,0,0,.45);--lin-banda:#0f1826;--lin-banda-alt:#131f31;--lin-grid:#1f2b3d}
+body.dark .card-header,body.dark .lin-filtros{background:#0f1826}
+body.dark .card-header h3,body.dark .lin-h2{color:#93c5fd}
+body.dark .lin-proy{color:#93c5fd}
+body.dark .btn,body.dark .lin-campo select,body.dark .lin-contador{background:#0e1a2b;border-color:#2b3a52;color:#e2e8f0}
+body.dark .btn:hover{background:#16294a}
+body.dark .lin-kpi .val{color:#93c5fd}
+body.dark .lin-svg .lin-mes{fill:#bfdbfe}
+body.dark .lin-svg .lin-fase-txt{fill:#e2e8f0}
+body.dark .lin-svg .lin-eje{stroke:#334155}
+body.dark .lin-svg .lin-guia{stroke:#334155}
+body.dark .lin-svg .lin-banda{fill:#0f1826}
+body.dark .lin-svg .lin-banda.alt{fill:#131f31}
+body.dark .lin-tabla th{background:#16213a;color:#bfdbfe;border-color:var(--border)}
+body.dark .lin-tabla td{border-color:var(--border)}
+body.dark .barra{background:#1e293b}
